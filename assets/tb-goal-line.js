@@ -235,19 +235,35 @@
       var msg = message();
       root.classList.toggle('is-done', msg.done);
 
-      // Markers: reached (red, check), the next discount step's marker pulses, a marker reached by this cart
-      // update pops with a ring burst.
+     
+      // Markers: reached checkpoints turn red; the first unreached visual checkpoint glows.
+      // A marker reached by this cart update pops with a ring burst.
+      var nextMarkerSet = false;
+
       marks.forEach(function (m) {
         var on = !m.step || bottles >= m.step.n;
-        m.goals.forEach(function (g) { if (total < g.amount) on = false; });
+
+        m.goals.forEach(function (g) {
+          if (total < g.amount) on = false;
+        });
+
         var was = m.el.classList.contains('is-reached');
+
         m.el.classList.toggle('is-reached', on);
-        m.el.classList.toggle('is-next', !!(msg.next && m.step === msg.next));
+
+        // Glow the first unreached marker, including Kite-only markers.
+        var isNext = !on && !nextMarkerSet;
+        m.el.classList.toggle('is-next', isNext);
+
+        if (isNext) nextMarkerSet = true;
+
         if (animate && on && !was && !reduceMotion) {
           m.el.classList.remove('is-pop');
           void m.el.offsetWidth;
           m.el.classList.add('is-pop');
-          setTimeout(function () { m.el.classList.remove('is-pop'); }, 800);
+          setTimeout(function () {
+            m.el.classList.remove('is-pop');
+          }, 800);
         }
       });
 
