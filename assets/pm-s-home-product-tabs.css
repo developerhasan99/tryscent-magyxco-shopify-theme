@@ -145,9 +145,20 @@
 
 .pm-scope .pm-ptabs .swiper-button-prev,
 .pm-scope .pm-ptabs .swiper-button-next {
+  --swiper-navigation-size: 14px;
   top: auto;
   bottom: -20px;
+  width: 40px;
+  height: 40px;
   margin-top: 0;
+  padding: 0;
+  border: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: var(--pm-radius-pill);
+  background: var(--pm-white);
+  color: var(--pm-ink);
+  box-shadow: var(--pm-shadow-float);
   pointer-events: auto;
 }
 
