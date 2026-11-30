@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "seo-top": {
@@ -141,12 +150,17 @@
         "show_secondary_image": true,
         "show_vendor": false,
         "show_rating": true,
-        "quick_add": "standard",
+        "quick_add": "none",
         "enable_filtering": true,
         "filter_type": "vertical",
         "enable_sorting": true,
         "enable_search": true,
         "search_placeholder": "Search by brand, scent, or number",
+        "search_results_text": "[count] results for “[query]”",
+        "search_result_text": "1 result for “[query]”",
+        "search_empty_text": "No match for “[query]”. Try the brand or the name of the original.",
+        "search_loading_text": "Searching all scents…",
+        "search_clear_label": "Clear search",
         "padding_top": 16,
         "padding_bottom": 24
       }
@@ -188,7 +202,8 @@
           "type": "review",
           "settings": {
             "label": "For all-day wear",
-            "quote": "I put it on in the morning, and when I take my shirt off in the evening I can still smell it."
+            "quote": "I put it on in the morning, and when I take my shirt off in the evening I can still smell it.",
+            "product": ""
           }
         },
         "faq_1": {
@@ -258,14 +273,14 @@
           "type": "tab",
           "settings": {
             "title": "How to choose",
-            "content": "<h3>Start with the original you love</h3><p>Every card names the designer scent it is inspired by. Search by brand, scent, or number, or use the Designer brand filter, to find the one you already wear.</p><h3>Choose a scent family</h3><div class=\"mgx-seo__table-wrap\"><table><thead><tr><th>Scent family</th><th>Common notes</th><th>Wear it for</th><th>Try</th></tr></thead><tbody><tr><td>Amber (oriental)</td><td>Vanilla, Jasmine, Amber</td><td>Evening and special occasions</td><td>Tobacco Vanille</td></tr><tr><td>Floral</td><td>Jasmine, Rose, Vanilla</td><td>Everyday and evening</td><td>Mademoiselle Intense</td></tr><tr><td>Gourmand</td><td>Vanilla, Tonka Bean, Jasmine</td><td>Evening and special occasions</td><td>Good Girl Velvet Fatale</td></tr><tr><td>Woody</td><td>Jasmine, Bergamot, Rose</td><td>Evening and everyday</td><td>Born in Roma</td></tr><tr><td>Fresh</td><td>Jasmine, Bergamot, Rose</td><td>Everyday and office</td><td>MY WAY</td></tr></tbody></table></div><h3>Match the occasion and season</h3><p>Choose fresh and floral scents for daytime, the office, and warm weather, and warm amber or gourmand scents for evenings, date nights, and cold weather. Still not sure? Take the <a href=\"/pages/scent-quiz\">scent quiz</a> to find a match in a few questions.</p>"
+            "content": "<h3>Start with the original you love</h3><p>Every card names the designer scent it is inspired by. Search by brand, scent, or number, or use the Designer brand filter, to find the one you already wear.</p><h3>Choose a scent family</h3><div class=\"mgx-seo__table-wrap\"><table>\n<thead><tr>\n<th>Scent family</th>\n<th>Common notes</th>\n<th>Wear it for</th>\n<th>Try</th>\n</tr></thead>\n<tbody>\n<tr>\n<td>Amber (oriental)</td>\n<td>Vanilla, Jasmine, Amber</td>\n<td>Evening and special occasions</td>\n<td>Tobacco Vanille</td>\n</tr>\n<tr>\n<td>Floral</td>\n<td>Jasmine, Rose, Vanilla</td>\n<td>Everyday and evening</td>\n<td>Mademoiselle Intense</td>\n</tr>\n<tr>\n<td>Gourmand</td>\n<td>Vanilla, Tonka Bean, Jasmine</td>\n<td>Evening and special occasions</td>\n<td>Good Girl Velvet Fatale</td>\n</tr>\n<tr>\n<td>Woody</td>\n<td>Jasmine, Bergamot, Rose</td>\n<td>Evening and everyday</td>\n<td>Born in Roma</td>\n</tr>\n<tr>\n<td>Fresh</td>\n<td>Jasmine, Bergamot, Rose</td>\n<td>Everyday and office</td>\n<td>MY WAY</td>\n</tr>\n</tbody>\n</table></div><h3>Match the occasion and season</h3><p>Choose fresh and floral scents for daytime, the office, and warm weather, and warm amber or gourmand scents for evenings, date nights, and cold weather. Still not sure? Take the <a href=\"/pages/scent-quiz\">scent quiz</a> to find a match in a few questions.</p>"
           }
         },
         "tab_2": {
           "type": "tab",
           "settings": {
             "title": "Guides",
-            "content": "<h3>How to wear it</h3><p>Start with two sprays on your neck or wrists and add more only if you want a stronger trail. Choose the stronger version of a scent if perfume fades quickly on your skin.</p><h3>Buying more than one</h3><p>Order two scents together, one for day and one for evening, and use the free exchange if one isn't right.</p><h3>Helpful pages</h3><ul><li><a href=\"/pages/scent-quiz\">Find your scent quiz</a></li><li><a href=\"/collections/best-sellers-for-women\">Best sellers for women</a></li><li><a href=\"/policies/refund-policy\">60-Day Scent Satisfaction Guarantee</a></li></ul>"
+            "content": "<h3>How to wear it</h3><p>Start with two sprays on your neck or wrists and add more only if you want a stronger trail. Choose the stronger version of a scent if perfume fades quickly on your skin.</p><h3>Buying more than one</h3><p>Order two scents together, one for day and one for evening, and use the free exchange if one isn't right.</p><h3>Helpful pages</h3><ul>\n<li><a href=\"/pages/scent-quiz\">Find your scent quiz</a></li>\n<li><a href=\"/collections/best-sellers-for-women\">Best sellers for women</a></li>\n<li><a href=\"/policies/refund-policy\">60-Day Scent Satisfaction Guarantee</a></li>\n</ul>"
           }
         },
         "tab_3": {
@@ -326,7 +341,17 @@
         "link_3",
         "link_4"
       ],
-      "settings": {}
+      "settings": {
+        "show_sold_out": true,
+        "sold_out_heading": "Recently sold out",
+        "notify_label": "Notify me",
+        "reviews_heading": "What customers say",
+        "faq_heading": "Frequently asked questions",
+        "guide_heading": "How to choose your perfume",
+        "related_heading": "Shop more scents",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
     }
   },
   "order": [
