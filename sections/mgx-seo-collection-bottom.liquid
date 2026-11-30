@@ -33,35 +33,35 @@
 
   {%- assign reviews = section.blocks | where: 'type', 'review' -%}
   {%- if reviews.size > 0 -%}
-    <div class="mgx-seo__block">
+    <div class="mgx-seo__sec">
       <h2>{{ section.settings.reviews_heading }}</h2>
-      <ul class="mgx-seo__row" role="list">
+      <div class="mgx-seo__reviews" tabindex="0" aria-label="Customer reviews">
         {%- for block in reviews -%}
-          <li class="mgx-seo__review" {{ block.shopify_attributes }}>
-            <p class="mgx-seo__review-label">{{ block.settings.label }}</p>
-            <div class="mgx-seo__stars" aria-label="5 out of 5 stars">★★★★★</div>
-            <blockquote>“{{ block.settings.quote }}”</blockquote>
-            <p class="mgx-seo__review-src">
+          <figure class="mgx-seo__rev" {{ block.shopify_attributes }}>
+            <span class="mgx-seo__who">{{ block.settings.label }}</span>
+            <span class="mgx-seo__stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <blockquote>"{{ block.settings.quote }}"</blockquote>
+            <figcaption>
               {%- if block.settings.product != blank -%}
                 Reviewed: <a href="{{ block.settings.product.url }}">{{ block.settings.product.title }}</a>
               {%- else -%}
                 Verified buyer
               {%- endif -%}
-            </p>
-          </li>
+            </figcaption>
+          </figure>
         {%- endfor -%}
-      </ul>
+      </div>
     </div>
   {%- endif -%}
 
   {%- assign faqs = section.blocks | where: 'type', 'faq' -%}
   {%- if faqs.size > 0 -%}
-    <div class="mgx-seo__block mgx-seo__faq">
+    <div class="mgx-seo__sec">
       <h2>{{ section.settings.faq_heading }}</h2>
       {%- for block in faqs -%}
-        <details {{ block.shopify_attributes }}>
+        <details class="mgx-seo__faq" {{ block.shopify_attributes }}>
           <summary>{{ block.settings.question }}</summary>
-          <div class="rte">{{ block.settings.answer }}</div>
+          {{ block.settings.answer }}
         </details>
       {%- endfor -%}
     </div>
