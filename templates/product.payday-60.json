@@ -84,29 +84,6 @@
             "show_gift_card_recipient": true
           }
         },
-        "subscribfy_block_product_page_vip_widget_PRD4ch": {
-          "type": "shopify://apps/subscribfy/blocks/block-product-page-Vip-widget/92b2aa79-0e8b-44a2-8415-48904e56b61e",
-          "settings": {
-            "join_title": "10% off with Tryscent+",
-            "join_you_save_label": "Buy more, save more • Monthly store credit • Early access to drops • Free perfumes",
-            "join_body_text": "<p>Buy more, save more • Monthly store credit • Early access to drops • Free perfumes</p>",
-            "non-member_title": "Shop at regular price",
-            "active_member_title": "10% off with Tryscent+",
-            "active_member_you_save_label": "You save",
-            "active_member_body_text": "<p>Buy more, save more • Monthly store credit • Early access to drops • Free perfumes</p>",
-            "custom_form_id": "product-form-[section.id]",
-            "color_member_price": "#000000",
-            "default_join": false,
-            "widget_template": "3",
-            "template3_control_style": "checkbox",
-            "member_badge_image": "shopify://shop_images/cGLuWmsD6gNb.png",
-            "always_show_widget": true,
-            "hide_discount_badge": true,
-            "hide_price": true,
-            "cart_item_title": "",
-            "cart_item_text": ""
-          }
-        },
         "atc_bundle_builder_aLJUaV": {
           "type": "atc_bundle_builder",
           "settings": {
@@ -243,7 +220,7 @@
           "settings": {
             "heading": "COMPARATIVE ADVERTISING DISCLAIMER",
             "icon": "star",
-            "content": "<p>Please be aware that products mentioned throughout our site are a mere guide and in no circumstance should be mistaken for the actual high street, designer or Niche brand. Names and copyrights, used or unused, are properties of their respective manufacturers and/or designers. <br/><br/>These are simply inspirations, and are not ‘identical’ to any other fragrance or original.<br/><br/>Tryscent perfumes are not to be confused with originals and we have no affiliation with the manufacturers of these unnamed designer brands. <br/><br/>All ‘Trademarks’, used or unused, are property of their respective owners. We are not endorsed by, directly affiliated with, maintained, authorised, or sponsored by any trademark holder referenced or unreferenced herein. <br/><br/>The use of any product name is for identification and reference purposes only, and does not imply any association with the trademark holder.</p>",
+            "content": "<p>Please be aware that products mentioned throughout our site are a mere guide and in no circumstance should be mistaken for the actual high street, designer or Niche brand. Names and copyrights, used or unused, are properties of their respective manufacturers and/or designers. <br/><br/>These are simply inspirations, and are not ‘identical’ to any other fragrance or original.<br/><br/>MAGYX perfumes are not to be confused with originals and we have no affiliation with the manufacturers of these unnamed designer brands. <br/><br/>All ‘Trademarks’, used or unused, are property of their respective owners. We are not endorsed by, directly affiliated with, maintained, authorised, or sponsored by any trademark holder referenced or unreferenced herein. <br/><br/>The use of any product name is for identification and reference purposes only, and does not imply any association with the trademark holder.</p>",
             "page": ""
           }
         },
@@ -269,7 +246,6 @@
         "text_GrNJKg",
         "quantity_selector",
         "buy_buttons",
-        "subscribfy_block_product_page_vip_widget_PRD4ch",
         "atc_bundle_builder_aLJUaV",
         "money_back_cEqkRK",
         "dialect_notes_NHiwen",
