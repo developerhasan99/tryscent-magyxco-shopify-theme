@@ -1,0 +1,171 @@
+{%- comment -%}
+  SEO category page, top: breadcrumb, H1, intro line, Read more, trust stats, quick links,
+  plus BreadcrumbList + CollectionPage/ItemList structured data.
+  Spec: 180 Marketing "Category Page Redesign" (Nov 2026), items 1-4 and Structured data.
+  The intro line prints [count] and [price] from the collection: in-stock products and the
+  lowest in-stock price, so they always match the grid.
+{%- endcomment -%}
+{{ 'mgx-seo-collection.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  # ponytail: collection.products outside paginate caps at 50, fine for ~46 perfumes; paginate the loop if a collection grows past 50
+  assign in_stock = 0
+  assign min_price = nil
+  for p in collection.products
+    if p.available
+      assign in_stock = in_stock | plus: 1
+      if min_price == nil or p.price_min < min_price
+        assign min_price = p.price_min
+      endif
+    endif
+  endfor
+  assign price_text = min_price | money_without_trailing_zeros
+  assign lead = section.settings.lead | replace: '[count]', in_stock | replace: '[price]', price_text
+  assign heading = section.settings.heading | default: collection.title
+  assign more = section.settings.read_more | default: collection.description
+-%}
+
+<div class="mgx-seo page-width" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <nav class="mgx-seo__crumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="{{ routes.root_url }}">Home</a></li>
+      <li aria-current="page">{{ section.settings.crumb | default: collection.title }}</li>
+    </ol>
+  </nav>
+
+  <h1 class="mgx-seo__h1">{{ heading }}</h1>
+  {%- if lead != blank -%}<p class="mgx-seo__lead">{{ lead }}</p>{%- endif -%}
+
+  {%- if more != blank -%}
+    <details class="mgx-seo__more">
+      <summary>{{ section.settings.read_more_label }}</summary>
+      <div class="rte">{{ more }}</div>
+    </details>
+  {%- endif -%}
+
+  {%- assign stats = section.blocks | where: 'type', 'stat' -%}
+  {%- if stats.size > 0 -%}
+    <ul class="mgx-seo__row mgx-seo__stats" role="list">
+      {%- for block in stats -%}
+        <li class="mgx-seo__stat" {{ block.shopify_attributes }}>
+          <button type="button" aria-describedby="tip-{{ block.id }}">{{ block.settings.title }}</button>
+          <span class="mgx-seo__tip" role="tooltip" id="tip-{{ block.id }}">{{ block.settings.detail }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  {%- assign links = section.blocks | where: 'type', 'link' -%}
+  {%- if links.size > 0 -%}
+    <nav aria-label="{{ section.settings.links_label | escape }}">
+      <ul class="mgx-seo__row" role="list">
+        {%- for block in links -%}
+          {%- assign c = block.settings.collection -%}
+          {%- if c != blank -%}
+            <li {{ block.shopify_attributes }}>
+              <a class="mgx-seo__pill" href="{{ c.url }}" {% if block.settings.tip != blank %}title="{{ block.settings.tip | escape }}"{% endif %}>
+                {{- block.settings.label | default: c.title -}}
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </nav>
+  {%- endif -%}
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ shop.url | append: routes.root_url | json }} },
+        { "@type": "ListItem", "position": 2, "name": {{ section.settings.crumb | default: collection.title | json }}, "item": {{ shop.url | append: collection.url | json }} }
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": {{ shop.url | append: collection.url | append: '#collection' | json }},
+      "name": {{ heading | json }},
+      "url": {{ shop.url | append: collection.url | json }},
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": {{ in_stock }},
+        "itemListElement": [
+          {%- assign pos = 0 -%}
+          {%- for p in collection.products -%}
+            {%- unless p.available -%}{%- continue -%}{%- endunless -%}
+            {%- assign pos = pos | plus: 1 -%}
+            {%- if pos > 1 -%},{%- endif -%}
+            {
+              "@type": "ListItem",
+              "position": {{ pos }},
+              "item": {
+                "@type": "Product",
+                "name": {{ p.title | json }},
+                "url": {{ shop.url | append: p.url | json }},
+                {%- if p.featured_image -%}"image": {{ p.featured_image | image_url: width: 800 | prepend: 'https:' | json }},{%- endif -%}
+                "brand": { "@type": "Brand", "name": {{ shop.name | json }} },
+                "offers": {
+                  "@type": "Offer",
+                  "price": {{ p.price_min | divided_by: 100.0 | json }},
+                  "priceCurrency": {{ cart.currency.iso_code | json }},
+                  "availability": "https://schema.org/InStock",
+                  "itemCondition": "https://schema.org/NewCondition"
+                }
+              }
+            }
+          {%- endfor -%}
+        ]
+      }
+    }
+  ]
+}
+</script>
+
+{% schema %}
+{
+  "name": "SEO category: top",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": { "templates": ["collection"] },
+  "settings": [
+    { "type": "text", "id": "crumb", "label": "Breadcrumb name", "info": "Blank uses the collection title" },
+    { "type": "text", "id": "heading", "label": "H1 heading", "info": "Blank uses the collection title" },
+    {
+      "type": "textarea",
+      "id": "lead",
+      "label": "Intro line",
+      "info": "[count] = in-stock products, [price] = lowest in-stock price",
+      "default": "Compare [count] designer-inspired perfumes from [price], tracked shipping, and a 60-day scent guarantee."
+    },
+    { "type": "text", "id": "read_more_label", "label": "Read more label", "default": "Read more" },
+    { "type": "richtext", "id": "read_more", "label": "Read more text", "info": "Blank uses the collection description" },
+    { "type": "text", "id": "links_label", "label": "Quick links name (screen readers)", "default": "Shop by occasion and season" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 0 }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Trust stat",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Label", "default": "20% perfume oil" },
+        { "type": "textarea", "id": "detail", "label": "Full sentence (hover / tap)" }
+      ]
+    },
+    {
+      "type": "link",
+      "name": "Quick link",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "label", "label": "Label", "info": "Blank uses the collection title" },
+        { "type": "text", "id": "tip", "label": "Tooltip" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "SEO category: top" }]
+}
+{% endschema %}

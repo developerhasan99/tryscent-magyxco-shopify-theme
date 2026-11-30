@@ -1,0 +1,69 @@
+/* SEO category page (templates/collection.seo-category.json): sections/mgx-seo-collection-top + -bottom */
+.mgx-seo {
+  --seo-ink: #100f0d;
+  --seo-muted: #6b6b6b;
+  --seo-line: #e6e6e6;
+  --seo-soft: #f4f4f4;
+  color: var(--seo-ink);
+}
+.mgx-seo * { box-sizing: border-box; }
+.mgx-seo h2 { font-size: clamp(2.2rem, 2.4vw, 2.8rem); margin: 0 0 1.6rem; }
+.mgx-seo h3 { font-size: 1.7rem; margin: 2rem 0 .6rem; }
+.mgx-seo a { color: inherit; }
+
+/* Breadcrumb, heading, intro */
+.mgx-seo__crumbs ol { display: flex; gap: .6rem; list-style: none; margin: 0 0 1.2rem; padding: 0; font-size: 1.3rem; color: var(--seo-muted); }
+.mgx-seo__crumbs li + li::before { content: "›"; margin-right: .6rem; }
+.mgx-seo__crumbs a { text-decoration: none; }
+.mgx-seo__h1 { font-size: clamp(2.6rem, 3.2vw, 3.8rem); line-height: 1.1; margin: 0 0 .8rem; }
+.mgx-seo__lead { font-size: 1.6rem; margin: 0 0 .6rem; max-width: 80rem; }
+.mgx-seo__more summary { cursor: pointer; text-decoration: underline; font-size: 1.4rem; list-style: none; }
+.mgx-seo__more summary::-webkit-details-marker { display: none; }
+.mgx-seo__more[open] summary { margin-bottom: .8rem; }
+.mgx-seo__more .rte { max-width: 80rem; font-size: 1.5rem; }
+
+/* Swipe rows: CSS scroll snap, every item stays in the page code */
+.mgx-seo__row { display: flex; gap: 1rem; margin: 1.6rem 0 0; padding: 0 0 .4rem; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.mgx-seo__row::-webkit-scrollbar { display: none; }
+.mgx-seo__row > * { flex: 0 0 auto; scroll-snap-align: start; }
+
+/* Trust stats with their full sentence on hover and on tap (focus) */
+.mgx-seo__stat { position: relative; }
+.mgx-seo__stat button { font: inherit; font-size: 1.3rem; font-weight: 600; padding: .8rem 1.4rem; border: 1px solid var(--seo-line); border-radius: 99px; background: var(--seo-soft); color: inherit; cursor: help; }
+.mgx-seo__tip { position: absolute; z-index: 5; top: calc(100% + .6rem); left: 0; width: 26rem; padding: 1rem 1.2rem; font-size: 1.3rem; line-height: 1.45; background: var(--seo-ink); color: #fff; border-radius: .8rem; opacity: 0; visibility: hidden; transition: opacity .15s; }
+.mgx-seo__stat:hover .mgx-seo__tip,
+.mgx-seo__stat:focus-within .mgx-seo__tip { opacity: 1; visibility: visible; }
+.mgx-seo__stats { overflow: visible; flex-wrap: wrap; }
+@media (max-width: 749px) {
+  .mgx-seo__stats { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 9rem; margin-bottom: -9rem; } /* room for the tip inside the scroller */
+}
+
+/* Pill links (quick links, related collections) */
+.mgx-seo__pill { display: inline-block; padding: .8rem 1.6rem; border: 1px solid var(--seo-ink); border-radius: 99px; font-size: 1.4rem; text-decoration: none; white-space: nowrap; }
+.mgx-seo__pill:hover { background: var(--seo-ink); color: #fff; }
+
+/* Bottom blocks */
+.mgx-seo__block { margin: 0 0 5rem; }
+.mgx-seo__soldout summary { cursor: pointer; font-weight: 600; font-size: 1.6rem; }
+.mgx-seo__soldout-item { width: 16rem; font-size: 1.3rem; }
+.mgx-seo__soldout-item img { width: 100%; height: auto; border-radius: .8rem; opacity: .6; display: block; margin-bottom: .6rem; }
+.mgx-seo__review { width: min(32rem, 85vw); padding: 2rem; border: 1px solid var(--seo-line); border-radius: 1.2rem; font-size: 1.4rem; }
+.mgx-seo__review-label { font-weight: 700; margin: 0; }
+.mgx-seo__stars { color: #ffb000; letter-spacing: 2px; margin: .4rem 0 .8rem; }
+.mgx-seo__review blockquote { margin: 0 0 1rem; padding: 0; border: 0; font-style: normal; }
+.mgx-seo__review-src { color: var(--seo-muted); font-size: 1.2rem; margin: 0; }
+.mgx-seo__faq details { border-bottom: 1px solid var(--seo-line); padding: 1.4rem 0; }
+.mgx-seo__faq summary { cursor: pointer; font-weight: 600; font-size: 1.6rem; }
+.mgx-seo__faq .rte { margin-top: .8rem; }
+
+/* Tabs: radio + label, all panels in the page code */
+.mgx-seo__tabs { display: flex; flex-wrap: wrap; gap: 0 2rem; }
+.mgx-seo__tabs > input { position: absolute; opacity: 0; pointer-events: none; }
+.mgx-seo__tabs > label { order: 0; cursor: pointer; padding: 1rem 0; border-bottom: 2px solid transparent; font-weight: 600; font-size: 1.5rem; }
+.mgx-seo__tabs > input:checked + label { border-color: var(--seo-ink); }
+.mgx-seo__tabs > input:focus-visible + label { outline: 2px solid var(--seo-ink); outline-offset: 2px; }
+.mgx-seo__panel { order: 1; width: 100%; display: none; padding-top: 1rem; border-top: 1px solid var(--seo-line); }
+.mgx-seo__tabs > input:checked + label + .mgx-seo__panel { display: block; }
+.mgx-seo__panel table { border-collapse: collapse; width: 100%; font-size: 1.4rem; }
+.mgx-seo__panel th, .mgx-seo__panel td { text-align: left; padding: .8rem 1rem; border-bottom: 1px solid var(--seo-line); }
+.mgx-seo__panel .mgx-seo__table-wrap { overflow-x: auto; }

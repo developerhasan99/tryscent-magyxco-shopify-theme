@@ -1,0 +1,162 @@
+{%- comment -%}
+  SEO category page, bottom: recently sold out, customer reviews, FAQ (+ FAQPage schema kept in
+  step with the visible questions), buying guidance tabs, related collections.
+  Spec: 180 Marketing "Category Page Redesign" (Nov 2026), items 9-13.
+  Every part prints only when it has content, so each can be switched off by emptying it.
+{%- endcomment -%}
+{{ 'mgx-seo-collection.css' | asset_url | stylesheet_tag }}
+
+<div class="mgx-seo page-width" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+
+  {%- if section.settings.show_sold_out -%}
+    {%- comment -%} ponytail: collection.products caps at 50 outside paginate, same ceiling as the top section {%- endcomment -%}
+    {%- assign sold_out_count = 0 -%}
+    {%- for p in collection.products -%}{%- unless p.available -%}{%- assign sold_out_count = sold_out_count | plus: 1 -%}{%- endunless -%}{%- endfor -%}
+    {%- if sold_out_count > 0 -%}
+      <details class="mgx-seo__block mgx-seo__soldout">
+        <summary>{{ section.settings.sold_out_heading }} ({{ sold_out_count }})</summary>
+        <ul class="mgx-seo__row" role="list">
+          {%- for p in collection.products -%}
+            {%- if p.available -%}{%- continue -%}{%- endif -%}
+            <li class="mgx-seo__soldout-item">
+              <a href="{{ p.url }}">
+                {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 320 | image_tag: loading: 'lazy', alt: p.title }}{%- endif -%}
+                {{ p.title }}
+              </a>
+              <br><a class="link" href="{{ p.url }}#notify">{{ section.settings.notify_label }}</a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </details>
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- assign reviews = section.blocks | where: 'type', 'review' -%}
+  {%- if reviews.size > 0 -%}
+    <div class="mgx-seo__block">
+      <h2>{{ section.settings.reviews_heading }}</h2>
+      <ul class="mgx-seo__row" role="list">
+        {%- for block in reviews -%}
+          <li class="mgx-seo__review" {{ block.shopify_attributes }}>
+            <p class="mgx-seo__review-label">{{ block.settings.label }}</p>
+            <div class="mgx-seo__stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“{{ block.settings.quote }}”</blockquote>
+            <p class="mgx-seo__review-src">
+              {%- if block.settings.product != blank -%}
+                Reviewed: <a href="{{ block.settings.product.url }}">{{ block.settings.product.title }}</a>
+              {%- else -%}
+                Verified buyer
+              {%- endif -%}
+            </p>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+
+  {%- assign faqs = section.blocks | where: 'type', 'faq' -%}
+  {%- if faqs.size > 0 -%}
+    <div class="mgx-seo__block mgx-seo__faq">
+      <h2>{{ section.settings.faq_heading }}</h2>
+      {%- for block in faqs -%}
+        <details {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.question }}</summary>
+          <div class="rte">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+      {%- for block in faqs -%}
+        {"@type":"Question","name":{{ block.settings.question | json }},"acceptedAnswer":{"@type":"Answer","text":{{ block.settings.answer | strip_html | strip | json }}}}{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+      ]}
+    </script>
+  {%- endif -%}
+
+  {%- assign tabs = section.blocks | where: 'type', 'tab' -%}
+  {%- if tabs.size > 0 -%}
+    <div class="mgx-seo__block">
+      <h2>{{ section.settings.guide_heading }}</h2>
+      <div class="mgx-seo__tabs">
+        {%- for block in tabs -%}
+          <input type="radio" name="tabs-{{ section.id }}" id="tab-{{ block.id }}" {% if forloop.first %}checked{% endif %}>
+          <label for="tab-{{ block.id }}" {{ block.shopify_attributes }}>{{ block.settings.title }}</label>
+          <div class="mgx-seo__panel rte">{{ block.settings.content }}</div>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- assign links = section.blocks | where: 'type', 'link' -%}
+  {%- if links.size > 0 -%}
+    <nav class="mgx-seo__block" aria-labelledby="related-{{ section.id }}">
+      <h2 id="related-{{ section.id }}">{{ section.settings.related_heading }}</h2>
+      <ul class="mgx-seo__row" role="list">
+        {%- for block in links -%}
+          {%- if block.settings.collection != blank -%}
+            <li {{ block.shopify_attributes }}>
+              <a class="mgx-seo__pill" href="{{ block.settings.collection.url }}">{{ block.settings.label | default: block.settings.collection.title }}</a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </nav>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "SEO category: bottom",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": { "templates": ["collection"] },
+  "settings": [
+    { "type": "checkbox", "id": "show_sold_out", "label": "Show recently sold out", "default": true },
+    { "type": "text", "id": "sold_out_heading", "label": "Sold out heading", "default": "Recently sold out" },
+    { "type": "text", "id": "notify_label", "label": "Notify button", "default": "Notify me" },
+    { "type": "text", "id": "reviews_heading", "label": "Reviews heading", "default": "What customers say" },
+    { "type": "text", "id": "faq_heading", "label": "FAQ heading", "default": "Frequently asked questions" },
+    { "type": "text", "id": "guide_heading", "label": "Guidance heading", "default": "How to choose your perfume" },
+    { "type": "text", "id": "related_heading", "label": "Related heading", "default": "Shop more scents" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 40 }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Who it suits", "default": "For all-day wear" },
+        { "type": "textarea", "id": "quote", "label": "Quote" },
+        { "type": "product", "id": "product", "label": "Reviewed perfume", "info": "Blank shows \"Verified buyer\"" }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer" }
+      ]
+    },
+    {
+      "type": "tab",
+      "name": "Guidance tab",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Tab title" },
+        { "type": "html", "id": "content", "label": "Content", "info": "Use <h3> subheadings; tables allowed" }
+      ]
+    },
+    {
+      "type": "link",
+      "name": "Related collection",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "label", "label": "Label" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "SEO category: bottom" }]
+}
+{% endschema %}
