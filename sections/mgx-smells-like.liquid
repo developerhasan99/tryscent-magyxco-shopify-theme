@@ -12,6 +12,31 @@
     assign hide_p = true
   endif
   assign page_body = page.content | split: '<script type="application/ld+json">' | first
+  if localization.country.iso_code == 'US'
+    assign mgx_parts = page_body | split: '<li>'
+    assign mgx_nb = ''
+    for part in mgx_parts
+      if forloop.first
+        assign mgx_nb = part
+        continue
+      endif
+      assign mgx_drop = false
+      for h in us_off
+        assign mgx_needle = '/products/' | append: h | append: '"'
+        if part contains mgx_needle
+          assign mgx_drop = true
+        endif
+      endfor
+      if mgx_drop
+        assign mgx_li = part | split: '</li>' | first
+        assign mgx_rest = part | remove_first: mgx_li | remove_first: '</li>'
+        assign mgx_nb = mgx_nb | append: mgx_rest
+      else
+        assign mgx_nb = mgx_nb | append: '<li>' | append: part
+      endif
+    endfor
+    assign page_body = mgx_nb
+  endif
 -%}
 
 {%- style -%}

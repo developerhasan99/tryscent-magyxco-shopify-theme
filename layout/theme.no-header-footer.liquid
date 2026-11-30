@@ -8,6 +8,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="">
     <link rel="canonical" href="{{ canonical_url }}">
+    {%- render 'mgx-hreflang' -%}
 
     {%- if settings.favicon != blank -%}
       <link
@@ -29,8 +30,8 @@
         &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
       {%- if current_page != 1 %}
         &ndash; Page {{ current_page }}{% endif -%}
-      {%- unless page_title contains shop.name %}
-        &ndash; {{ shop.name }}{% endunless -%}
+      {%- unless page_title contains 'MAGYX' %}
+        &ndash; MAGYX{% endunless -%}
     </title>
 
     {% if page_description %}

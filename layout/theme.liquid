@@ -10,6 +10,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="">
     <link rel="canonical" href="{{ canonical_url }}">
+    {%- render 'mgx-hreflang' -%}
 
     {%- if settings.favicon != blank -%}
       <link
@@ -25,13 +26,14 @@
         crossorigin>
     {%- endunless -%}
 
+    {%- assign mgx_title = page_title | replace: 'Magyx Perfume', 'MAGYX Perfume' -%}
     <title>
-      {{ page_title }}
+      {{ mgx_title }}
       {%- if current_tags %}
         &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
       {%- if current_page != 1 %}
         &ndash; Page {{ current_page }}{% endif -%}
-      {%- unless page_title contains 'MAGYX' %}
+      {%- unless mgx_title contains 'MAGYX' %}
         &ndash; MAGYX{% endunless -%}
     </title>
 
