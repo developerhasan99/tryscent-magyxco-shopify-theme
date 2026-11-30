@@ -21,7 +21,7 @@
     {%- if section.settings.kicker != blank -%}
       <p class="pm-eyebrow pm-muted pm-compare__kicker">{{ section.settings.kicker }}</p>
     {%- endif -%}
-    <h2 class="pm-h2 pm-compare__heading">{{ section.settings.title }}</h2>
+    <h2 class="pm-h2 pm-compare__heading">{%- if product.title contains 'Inspired by ' -%}{{ product.title | split: ' - ' | first | strip }} vs {{ product.title | split: 'Inspired by ' | last | strip }}: price, oil and longevity{%- else -%}{{ section.settings.title }}{%- endif -%}</h2>
     {%- assign pm_dupes = section.settings.dupes_enable -%}
     <div class="pm-compare__table{% if pm_dupes %} pm-compare__table--3{% endif %}" role="table">
       <div class="pm-compare__row pm-compare__row--head" role="row">
@@ -123,7 +123,7 @@
         "type": "text",
         "id": "ours_note",
         "label": "Our column note",
-        "default": "20% koncentration"
+        "default": "21% koncentration"
       },
       {
         "type": "text",

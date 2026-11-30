@@ -1,6 +1,6 @@
 {% comment %}
   Product card for sections/fm-home-tabs.liquid: the FM redesign card (premium-redesign snippets/product-card.liquid,
-  pm-card.css) with the magicperfume.co grid button ("Se doften", full width, pinned to the bottom of the card)
+  pm-card.css) with the magicperfume.co grid button ("Shop now", full width, pinned to the bottom of the card)
   in place of FM's small arrow square. Whole card stays one link; the button is a span inside it.
 
   Accepts:
@@ -96,6 +96,6 @@
         <s class="pm-card__compare">{{ pm_compare | money }}</s>
       {%- endif -%}
     </div>
-    <span class="pm-btn pm-btn--primary fm-grid-card__btn">{{ button_label | default: 'Se doften' }}</span>
+    <span class="pm-btn pm-btn--primary fm-grid-card__btn">{{ button_label | default: 'Shop now' }}</span>
   </div>
 </a>

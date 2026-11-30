@@ -33,7 +33,7 @@ class="pm-reviews pm-reviews--{{ section.id }}{% if template.suffix == 'custom-b
     section (20px on phones); without it the heading and cards ran edge to edge below 1080px. {%- endcomment -%}
   <div class="page-width">
     <div class="pm-reviews__head">
-      <h2 class="pm-h2 pm-reviews__heading">{{ section.settings.heading }}</h2>
+      <h2 class="pm-h2 pm-reviews__heading">{%- if product.title contains 'Inspired by ' -%}MAGYX reviews: {% endif -%}{{ section.settings.heading }}</h2>
       {%- if section.settings.review_text != blank -%}
         <div class="pm-reviews__rating">
           {% render 'fmx-stars', rating: section.settings.rating_value, size: 12 %}

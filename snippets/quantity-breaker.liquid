@@ -47,7 +47,7 @@
   {% if product.variants.size > 1 %}
     {% comment %} Variant Selector — 30 / 50 / 100 ml {% endcomment %}
     <div class="flex justify-between items-center mb-3 !mt-6">
-      <h2 class="m-0 text-sm md:text-base font-semibold">Select size:</h2>
+      <div class="m-0 text-sm md:text-base font-semibold">Select size:</div>
       <div class="text-xs md:text-sm italic text-gray-500">80% of our customers buy 50 ml or more</div>
     </div>
 
@@ -99,7 +99,7 @@
      single bottle (t1, already the default tier), plain Add to cart {% endcomment %}
   {%- if settings.pm_qb_tiers -%}
   <div class="!mt-[22px] mb-[11px]">
-    <h2 class="m-0 text-[17px] font-extrabold text-black leading-tight">Buy More Save More:</h2>
+    <div class="m-0 text-[17px] font-extrabold text-black leading-tight">Buy More Save More:</div>
     <p class="m-0 mt-0.5 text-[13px] text-gray-500">Buy More &amp; Save More, or buy one at a time.</p>
   </div>
 
@@ -313,7 +313,7 @@
 
       <div class="flex-shrink-0">
         <div class="p-3 pt-5 border-0 border-b border-solid border-gray-200">
-          <h2 class="text-lg font-bold text-gray-900 my-0 text-center tracking-normal">
+          <div class="text-lg font-bold text-gray-900 my-0 text-center tracking-normal">
             <span x-show="$store.qb.remaining === 0">Selection complete!</span>
             <span x-show="$store.qb.remaining > 0">
               <span>Choose </span>
@@ -321,7 +321,7 @@
               <span x-show="$store.qb.remaining === 1">more scent</span>
               <span x-show="$store.qb.remaining > 1">more scents</span>
             </span>
-          </h2>
+          </div>
           <p class="my-0 text-center text-sm text-[#6b7280]">
             <span x-text="$store.qb.selectedTier.total"></span> scents in bundle ·
             Size <span x-text="$store.qb.selectedSizeLabel"></span>
@@ -378,7 +378,7 @@
                   height="56">
                 <div class="text-left flex flex-col gap-1 mr-auto min-w-0">
                   <div class="flex items-center gap-1.5">
-                    <h3 class="my-0 font-bold text-base leading-tight text-black line-clamp-1" x-text="product.name"></h3>
+                    <div class="my-0 font-bold text-base leading-tight text-black line-clamp-1" x-text="product.name"></div>
                     <span
                       x-show="product.tags.some(tag => tag.toLowerCase() === 'bestseller')"
                       class="shrink-0 px-2 py-0.5 rounded-full mgx-badge-amber text-[10px] font-semibold leading-tight">Bestseller</span>

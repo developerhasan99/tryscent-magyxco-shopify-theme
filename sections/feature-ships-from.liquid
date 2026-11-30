@@ -88,7 +88,7 @@
     <div class="mgx-trust__grid">
       <div class="mgx-trust__item">
         <div class="mgx-trust__icon" aria-hidden="true">{% render 'trust-icon', name: section.settings.ships_icon %}</div>
-        <h3 class="mgx-trust__title">Ships from {% render 'ships-from-location' %}</h3>
+        <div class="h3 mgx-trust__title">Ships from {% render 'ships-from-location' %}</div>
         <p class="mgx-trust__text">Carefully packed and delivered to your door in just 5 business days.</p>
       </div>
       {% for block in section.blocks %}
@@ -107,7 +107,7 @@
               {% render 'trust-icon', name: block.settings.icon %}
             {%- endif -%}
           </div>
-          <h3 class="mgx-trust__title">{{ block.settings.perk_title }}</h3>
+          <div class="h3 mgx-trust__title">{{ block.settings.perk_title }}</div>
           <p class="mgx-trust__text">{{ block.settings.perk_content }}</p>
         </div>
       {% endfor %}

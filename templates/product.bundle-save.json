@@ -16,7 +16,7 @@
           "type": "benefit",
           "settings": {
             "icon": "drop",
-            "text": "20% perfume oil (Eau de Parfum)"
+            "text": "21% perfume oil (Eau de Parfum)"
           }
         },
         "b2": {
@@ -273,7 +273,7 @@
           "type": "benefit",
           "settings": {
             "icon": "drop",
-            "title": "20% perfume oil",
+            "title": "21% perfume oil",
             "text": "Eau de Parfum concentration, for a scent people notice."
           }
         },
@@ -310,7 +310,7 @@
         "g6": {
           "type": "ticker_item",
           "settings": {
-            "text": "20% perfume oil"
+            "text": "21% perfume oil"
           }
         },
         "g7": {
@@ -406,8 +406,8 @@
             "is_ours": true,
             "strength": "Noticeable without taking over",
             "longevity": "Over 12 hours",
-            "oil": "20% perfume oil",
-            "summary": "20% perfume oil in every bottle. You pay for the scent, not the name."
+            "oil": "21% perfume oil",
+            "summary": "21% perfume oil in every bottle. You pay for the scent, not the name."
           }
         }
       },
@@ -419,7 +419,7 @@
         "color_scheme": "scheme-1",
         "kicker": "Concentration",
         "title": "Why concentration matters",
-        "subtitle": "Eau de Toilette contains much less perfume oil than Eau de Parfum. Ours have 20%.",
+        "subtitle": "Eau de Toilette contains much less perfume oil than Eau de Parfum. Ours have 21%.",
         "default_tab": 2,
         "row_strength_label": "Strength",
         "row_longevity_label": "Longevity",
@@ -437,7 +437,7 @@
           "type": "our_point",
           "settings": {
             "icon": "drop",
-            "text": "20% perfume oil"
+            "text": "21% perfume oil"
           }
         },
         "v2": {
@@ -629,7 +629,7 @@
           "type": "row",
           "settings": {
             "label": "Fragrance oil",
-            "ours": "20% perfume oil",
+            "ours": "21% perfume oil",
             "theirs": "Depends on the brand and perfume type"
           }
         },
@@ -683,7 +683,7 @@
           "type": "question",
           "settings": {
             "question": "How much perfume oil do the perfumes contain?",
-            "answer": "<p>20% perfume oil, the same level as an Eau de Parfum. The scent is clearly noticeable and lasts a long time without taking over.</p>"
+            "answer": "<p>21% perfume oil, the same level as an Eau de Parfum. The scent is clearly noticeable and lasts a long time without taking over.</p>"
           }
         },
         "q3": {

@@ -34,7 +34,7 @@
               {% assign image_found = true %}
               <img
                 src="{{ image.src | img_url: 'master' }}"
-                alt="{{ image.alt }}"
+                alt="{{ image.alt | default: product.title | escape }}"
                 height="{{ image.height }}"
                 width="{{ image.width }}"
                 class="productSwiperImage swiper-slide md:rounded-lg">
@@ -46,7 +46,7 @@
               {% if img_alt contains "bundle_usd" %}
                 <img
                   src="{{ image.src | img_url: 'master' }}"
-                  alt="{{ image.alt }}"
+                  alt="{{ image.alt | default: product.title | escape }}"
                   height="{{ image.height }}"
                   width="{{ image.width }}"
                   class="productSwiperImage swiper-slide md:rounded-lg">
@@ -57,7 +57,7 @@
             {% for image in marketing_images %}
               <img
                 src="{{ image.src | image_url: width: 1080 }}"
-                alt="{{ image.alt }}"
+                alt="{{ image.alt | default: product.title | escape }}"
                 height="{{ image.height }}"
                 width="{{ image.width }}"
                 class="productSwiperImage swiper-slide md:rounded-lg marketing_image">
@@ -67,7 +67,7 @@
           {% for image in product.images limit: 1 %}
             <img
               src="{{ image.src | img_url: 'master' }}"
-              alt="{{ image.alt }}"
+              alt="{{ image.alt | default: product.title | escape }}"
               height="{{ image.height }}"
               width="{{ image.width }}"
               class="productSwiperImage swiper-slide md:rounded-lg">
@@ -76,7 +76,7 @@
             {% for image in marketing_images %}
               <img
                 src="{{ image.src | image_url: width: 1080 }}"
-                alt="{{ image.alt }}"
+                alt="{{ image.alt | default: product.title | escape }}"
                 height="{{ image.height }}"
                 width="{{ image.width }}"
                 class="productSwiperImage swiper-slide md:rounded-lg marketing_image">
@@ -185,7 +185,7 @@
               <img
                 id="slider-thumbnail-{{ forloop.index0 }}"
                 src="{{ image | image_url: width: 150, height: 150 }}"
-                alt="{{ image.alt }}"
+                alt="{{ image.alt | default: product.title | escape }}"
                 height="150"
                 width="150"
                 class="productThumbnail swiper-slide slide max-w-16 md:max-w-24 opacity-70 border-2 border-solid border-gray-200 rounded-lg cursor-pointer" />
@@ -198,7 +198,7 @@
                 <img
                   id="slider-thumbnail-{{ forloop.index0 }}"
                   src="{{ image | image_url: width: 150, height: 150 }}"
-                  alt="{{ image.alt }}"
+                  alt="{{ image.alt | default: product.title | escape }}"
                   height="150"
                   width="150"
                   class="productThumbnail swiper-slide slide max-w-16 md:max-w-24 opacity-70 border-2 border-solid border-gray-200 rounded-lg cursor-pointer" />
@@ -210,7 +210,7 @@
               <img
                 id="slider-thumbnail-{{ forloop.index0 }}"
                 src="{{ image | image_url: width: 150, height: 150 }}"
-                alt="{{ image.alt }}"
+                alt="{{ image.alt | default: product.title | escape }}"
                 height="150"
                 width="150"
                 class="productThumbnail swiper-slide slide max-w-16 md:max-w-24 opacity-70 border-2 border-solid border-gray-200 rounded-lg cursor-pointer marketing_image" />
@@ -221,7 +221,7 @@
             <img
               id="slider-thumbnail-{{ forloop.index0 }}"
               src="{{ image | image_url: width: 150, height: 150 }}"
-              alt="{{ image.alt }}"
+              alt="{{ image.alt | default: product.title | escape }}"
               height="150"
               width="150"
               class="productThumbnail swiper-slide slide max-w-16 md:max-w-24 opacity-70 border-2 border-solid border-gray-200 rounded-lg cursor-pointer" />
@@ -231,7 +231,7 @@
               <img
                 id="slider-thumbnail-{{ forloop.index0 }}"
                 src="{{ image | image_url: width: 150, height: 150 }}"
-                alt="{{ image.alt }}"
+                alt="{{ image.alt | default: product.title | escape }}"
                 height="150"
                 width="150"
                 class="productThumbnail swiper-slide slide max-w-16 md:max-w-24 opacity-70 border-2 border-solid border-gray-200 rounded-lg cursor-pointer marketing_image" />

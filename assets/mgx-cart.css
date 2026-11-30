@@ -209,7 +209,7 @@
 .mgx-cart .mgx-cart-upsell .mgx-cart-upsell__title {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   overflow: hidden;
   margin: 0;
   font-size: 13px;

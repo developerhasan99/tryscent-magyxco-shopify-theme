@@ -151,7 +151,13 @@
       <div class="pm-scent__inner">
         {%- if has_notes -%}
           {%- if section.settings.heading != blank -%}
-            <h2 class="pm-h2 pm-scent__heading">{{ section.settings.heading }}</h2>
+            {%- if product.title contains 'Inspired by ' -%}
+              {%- assign sn_num = product.title | split: ' - ' | first | strip -%}
+              {%- assign sn_insp = product.title | split: 'Inspired by ' | last | strip -%}
+              <h2 class="pm-h2 pm-scent__heading">{{ sn_num }} fragrance notes ({{ sn_insp }} alternative)</h2>
+            {%- else -%}
+              <h2 class="pm-h2 pm-scent__heading">{{ section.settings.heading }}</h2>
+            {%- endif -%}
           {%- endif -%}
           <ul class="pm-scent__tiles" role="list">
             {{- tiles_html -}}

@@ -19,7 +19,7 @@
         "custom_rating_text_qMgzTM": {
           "type": "custom_rating_text",
           "settings": {
-            "text": "4.9/5 based on over 10,000 reviews"
+            "text": "Rated 4.3 on Trustpilot"
           }
         },
         "short_description_Sd7mQx": {
@@ -266,7 +266,7 @@
             "icon": "bottle",
             "perk_image": "shopify://shop_images/quality_check.webp",
             "perk_title": "French Fragrance Quality",
-            "perk_content": "Made with 20% perfume oil, the same care as leading luxury brands."
+            "perk_content": "Made with 21% perfume oil, the same care as leading luxury brands."
           }
         },
         "perks_yTdgqz": {
@@ -316,14 +316,14 @@
           "type": "collapsible_row",
           "settings": {
             "heading": "Is it perfumed water?",
-            "row_content": "<p>Our scents go far beyond simple perfumed water. At MAGYX we make high-quality Eau de Parfum (EDP) with a 20% perfume oil concentration, for a long-lasting scent with great projection and depth.</p><p>Unlike light body sprays or perfumed waters, our compositions are made to stay on your skin for 12 hours and longer. You get an intense, refined scent at a fraction of the price of luxury brands.</p>"
+            "row_content": "<p>Our scents go far beyond simple perfumed water. At MAGYX we make high-quality Eau de Parfum (EDP) with a 21% perfume oil concentration, for a long-lasting scent with great projection and depth.</p><p>Unlike light body sprays or perfumed waters, our compositions are made to stay on your skin for 12 hours and longer. You get an intense, refined scent at a fraction of the price of luxury brands.</p>"
           }
         },
         "collapsible_row_2": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "What does 20% perfume oil mean?",
-            "row_content": "<p>The percentage is the concentration of pure fragrance oils in the product. In our case, 20% perfume concentration means:</p><p>✔️ It is an Eau de Parfum (EDP), one of the most intense perfume types for everyday wear.</p><p>✔️ The high fragrance oil content lasts. The scent stays noticeable on the skin for 12 hours and longer.</p><p>✔️ Strong projection and depth. The scent unfolds in layers and keeps a rich, lasting character.</p><p>For comparison, a regular Eau de Toilette often contains 5–15% fragrance oils. With 20% you get an intense, long-lasting, high-quality scent at an affordable price.</p>"
+            "heading": "What does 21% perfume oil mean?",
+            "row_content": "<p>The percentage is the concentration of pure fragrance oils in the product. In our case, 21% perfume concentration means:</p><p>✔️ It is an Eau de Parfum (EDP), one of the most intense perfume types for everyday wear.</p><p>✔️ The high fragrance oil content lasts. The scent stays noticeable on the skin for 12 hours and longer.</p><p>✔️ Strong projection and depth. The scent unfolds in layers and keeps a rich, lasting character.</p><p>For comparison, a regular Eau de Toilette often contains 5–15% fragrance oils. With 21% you get an intense, long-lasting, high-quality scent at an affordable price.</p>"
           }
         },
         "collapsible_row_3": {
@@ -337,7 +337,7 @@
           "type": "collapsible_row",
           "settings": {
             "heading": "How long does the scent last?",
-            "row_content": "<p>With 20% perfume oil the scent lasts 12 hours and longer on the skin. How long it lasts depends on your skin type and how you apply it. For the best result, spray it on your pulse points on clean, moisturised skin.</p>"
+            "row_content": "<p>With 21% perfume oil the scent lasts 12 hours and longer on the skin. How long it lasts depends on your skin type and how you apply it. For the best result, spray it on your pulse points on clean, moisturised skin.</p>"
           }
         },
         "collapsible_row_5": {
@@ -474,7 +474,7 @@
         "kicker": "MAGYX vs. original",
         "title": "How MAGYX compares",
         "ours_label": "MAGYX",
-        "ours_note": "20% perfume oil",
+        "ours_note": "21% perfume oil",
         "theirs_label": "Designer brands",
         "dupes_enable": true,
         "dupes_label": "Other dupes",
@@ -605,7 +605,7 @@
         "btn_url": "shopify://collections/best-sellers",
         "btn_scroll_to_atc": true,
         "ours_label": "Magyx",
-        "ours_badge": "20% perfume oil",
+        "ours_badge": "21% perfume oil",
         "dupes_label": "Other dupes",
         "designer_label": "Designer brands",
         "padding_top": 60,

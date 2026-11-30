@@ -587,3 +587,8 @@
     font-size: 14px;
   }
 }
+
+/* Claude 2026-11-30: longer MAGYX names, show full Inspired by */
+.pm-scope .pm-card .pm-card__title.pm-card__title{-webkit-line-clamp:4}
+.pm-scope .pm-card .pm-card__meta.pm-dmeta{display:flex;-webkit-line-clamp:unset;overflow:visible}
+.pm-scope .pm-card .pm-card__meta .pm-dmeta__text.pm-dmeta__text{-webkit-line-clamp:2;line-height:15px}

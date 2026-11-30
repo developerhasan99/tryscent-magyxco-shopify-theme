@@ -15,7 +15,9 @@
     .section-{{ section.id }} {
       padding-top: {{ section.settings.padding_top }}px;
       padding-bottom: {{ section.settings.padding_bottom }}px;
-      background_image: url('{{ section.settings.bg_image | image_url: width: 1920 }}');
+      {%- if section.settings.bg_image != blank -%}
+      background-image: url('{{ section.settings.bg_image | image_url: width: 1920 }}');
+      {%- endif -%}
     }
   }
 {%- endstyle -%}

@@ -137,7 +137,7 @@
     <div class="fuel06-finder fuel06-finder--entry" data-f06-entry>
       <div class="fuel06-finder__band">
         <div class="fuel06-finder__column">
-          <h2 class="fuel06-finder__band-heading">{{ band_heading }}</h2>
+          <div class="h2 fuel06-finder__band-heading">{{ band_heading }}</div>
 
           <label class="fuel06-finder__band-field">
             <span class="visually-hidden">{{ s.fuel06_search_label | escape }}</span>
@@ -194,7 +194,7 @@
           {%- comment -%} State 1 and 2, Figma 154:49 and 154:50. {%- endcomment -%}
           <div class="fuel06-finder__state" data-f06-state="search">
             <div class="fuel06-finder__hd">
-              <h2 class="fuel06-finder__title" id="{{ title_id }}">{{ s.fuel06_modal_title | escape }}</h2>
+              <div class="h2 fuel06-finder__title" id="{{ title_id }}">{{ s.fuel06_modal_title | escape }}</div>
             </div>
 
             <div class="fuel06-finder__search">
@@ -319,7 +319,7 @@
           {%- endcomment -%}
           <div class="fuel06-finder__state fuel06-finder__state--loading" data-f06-state="loading" hidden>
             <div class="fuel06-finder__hd">
-              <h2 class="fuel06-finder__title">{{ s.fuel06_loading_title | escape }}</h2>
+              <div class="h2 fuel06-finder__title">{{ s.fuel06_loading_title | escape }}</div>
               <p class="fuel06-finder__sub">{{ s.fuel06_loading_sub | escape }}</p>
             </div>
             <picture class="fuel06-finder__loading-media">
@@ -348,7 +348,7 @@
           {%- comment -%} State 4, Figma 154:238. {%- endcomment -%}
           <div class="fuel06-finder__state" data-f06-state="result" hidden>
             <div class="fuel06-finder__hd">
-              <h2 class="fuel06-finder__title">{{ s.fuel06_result_title | escape }}</h2>
+              <div class="h2 fuel06-finder__title">{{ s.fuel06_result_title | escape }}</div>
               <p class="fuel06-finder__sub" data-f06-based-on></p>
             </div>
 
@@ -422,7 +422,7 @@
           <div class="fuel06-finder__state" data-f06-state="added" hidden>
             <div class="fuel06-finder__hd fuel06-finder__hd--row">
               {{ icon_check }}
-              <h2 class="fuel06-finder__title">{{ s.fuel06_added_title | escape }}</h2>
+              <div class="h2 fuel06-finder__title">{{ s.fuel06_added_title | escape }}</div>
             </div>
 
             <div class="fuel06-finder__added-row" data-f06-added-row></div>
@@ -453,7 +453,7 @@
           {%- endcomment -%}
           <div class="fuel06-finder__state" data-f06-state="noresult" hidden>
             <div class="fuel06-finder__hd">
-              <h2 class="fuel06-finder__title">{{ s.fuel06_noresult_title | escape }}</h2>
+              <div class="h2 fuel06-finder__title">{{ s.fuel06_noresult_title | escape }}</div>
             </div>
             <p class="fuel06-finder__empty">
               <span data-f06-empty-query></span>

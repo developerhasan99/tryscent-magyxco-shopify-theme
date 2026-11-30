@@ -16,7 +16,7 @@
 {%- if upsell_collection and upsell_collection.all_products.size > 0 -%}
   <div class="mgx-cart-upsells">
     <div class="mgx-cart-upsells__head">
-      <h3 class="mgx-cart-upsells__heading">Pair it with</h3>
+      <div class="h3 mgx-cart-upsells__heading">Pair it with</div>
       <div class="mgx-cart-upsells__nav">
         <button type="button" class="mgx-cart-upsells__arrow" data-mgx-upsell-dir="-1" aria-label="Previous" disabled>
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
@@ -75,7 +75,7 @@
                   src="{{ product.featured_image | image_url: width: 112 }}"
                   srcset="{{ product.featured_image | image_url: width: 56 }} 56w, {{ product.featured_image | image_url: width: 112 }} 112w, {{ product.featured_image | image_url: width: 168 }} 168w"
                   sizes="56px"
-                  alt=""
+                  alt="{{ product.featured_image.alt | default: product.title | escape }}"
                   width="56"
                   height="56"
                   loading="lazy">

@@ -18,7 +18,7 @@
               {% assign image_found = true %}
               <img
                 src="{{ image.src | img_url: 'master' }}"
-                alt="{{ image.alt }}"
+                alt="{{ image.alt | default: product.title | escape }}"
                 height="{{ image.height }}"
                 width="{{ image.width }}"
                 class="productSwiperImage swiper-slide rounded-lg">
@@ -30,7 +30,7 @@
               {% if img_alt contains "bundle_usd" %}
                 <img
                   src="{{ image.src | img_url: 'master' }}"
-                  alt="{{ image.alt }}"
+                  alt="{{ image.alt | default: product.title | escape }}"
                   height="{{ image.height }}"
                   width="{{ image.width }}"
                   class="productSwiperImage swiper-slide rounded-lg">
@@ -42,7 +42,7 @@
             {% unless img_alt contains "bundle_" %}
               <img
                 src="{{ image.src | img_url: 'master' }}"
-                alt="{{ image.alt }}"
+                alt="{{ image.alt | default: product.title | escape }}"
                 height="{{ image.height }}"
                 width="{{ image.width }}"
                 class="productSwiperImage swiper-slide rounded-lg">
@@ -52,7 +52,7 @@
           {% for image in product.images %}
             <img
               src="{{ image.src | img_url: 'master' }}"
-              alt="{{ image.alt }}"
+              alt="{{ image.alt | default: product.title | escape }}"
               height="{{ image.height }}"
               width="{{ image.width }}"
               class="productSwiperImage swiper-slide rounded-lg">
@@ -155,7 +155,7 @@
             <img
               id="slider-thumbnail-{{ forloop.index0 }}"
               src="{{ image | image_url: width: 150, height: 150 }}"
-              alt="{{ image.alt }}"
+              alt="{{ image.alt | default: product.title | escape }}"
               height="150"
               width="150"
               class="productThumbnail swiper-slide slide max-w-20 md:max-w-28 opacity-70 border-2 border-solid border-gray-200 rounded-lg cursor-pointer" />
@@ -168,7 +168,7 @@
               <img
                 id="slider-thumbnail-{{ forloop.index0 }}"
                 src="{{ image | image_url: width: 150, height: 150 }}"
-                alt="{{ image.alt }}"
+                alt="{{ image.alt | default: product.title | escape }}"
                 height="150"
                 width="150"
                 class="productThumbnail swiper-slide slide max-w-20 md:max-w-28 opacity-70 border-2 border-solid border-gray-200 rounded-lg cursor-pointer" />
@@ -181,7 +181,7 @@
             <img
               id="slider-thumbnail-{{ forloop.index0 }}"
               src="{{ image | image_url: width: 150, height: 150 }}"
-              alt="{{ image.alt }}"
+              alt="{{ image.alt | default: product.title | escape }}"
               height="150"
               width="150"
               class="productThumbnail swiper-slide slide max-w-20 md:max-w-28 opacity-70 border-2 border-solid border-gray-200 rounded-lg cursor-pointer" />
@@ -192,7 +192,7 @@
           <img
             id="slider-thumbnail-{{ forloop.index0 }}"
             src="{{ image | image_url: width: 150, height: 150 }}"
-            alt="{{ image.alt }}"
+            alt="{{ image.alt | default: product.title | escape }}"
             height="150"
             width="150"
             class="productThumbnail swiper-slide slide max-w-20 md:max-w-28 opacity-70 border-2 border-solid border-gray-200 rounded-lg cursor-pointer" />

@@ -22,10 +22,10 @@
       aria-label="{{ 'sections.cart.title' | t }}"
       tabindex="-1">
       <div class="drawer__header">
-        <h2 class="drawer__heading mgx-cart__title">
+        <div class="h2 drawer__heading mgx-cart__title">
           {{- 'sections.cart.title' | t -}}
           <span class="mgx-cart__count">{{ cart.item_count }} {{ cart.item_count | pluralize: 'item', 'items' }}</span>
-        </h2>
+        </div>
         <button
           class="drawer__close"
           type="button"
@@ -41,7 +41,7 @@
           <div class="drawer__inner-empty">
             <div class="cart-drawer__warnings center{% if settings.cart_drawer_collection != blank %} cart-drawer__warnings--has-collection{% endif %}">
               <div class="cart-drawer__empty-content">
-                <h2 class="cart__empty-text">{{ 'sections.cart.empty' | t }}</h2>
+                <div class="h2 cart__empty-text">{{ 'sections.cart.empty' | t }}</div>
                 <a href="{{ routes.all_products_collection_url }}" class="button">
                   {{ 'general.continue_shopping' | t }}
                 </a>
@@ -485,14 +485,14 @@
 
           {% if mgx_cart_value > cart.total_price %}
             <div class="totals mgx-cart__row" role="status">
-              <h2 class="original_text mgx-cart__row-label">Subtotal</h2>
+              <div class="h2 original_text mgx-cart__row-label">Subtotal</div>
               <p class="original__total-value mgx-cart__row-value">
                 <s>{{ mgx_cart_value | money_with_currency }}</s>
               </p>
             </div>
 
             <div class="totals mgx-cart__row mgx-cart__row--save" role="status">
-              <h2 class="discount_text mgx-cart__row-label">Discounts</h2>
+              <div class="h2 discount_text mgx-cart__row-label">Discounts</div>
               <p class="discount_value mgx-cart__row-value">
                 <span>-{{ mgx_cart_value | minus: cart.total_price | money_with_currency }}</span>
               </p>
@@ -500,7 +500,7 @@
           {% endif %}
 
           <div class="totals mgx-cart__row mgx-cart__row--total" role="status">
-            <h2 class="totals__total mgx-cart__row-label">Total</h2>
+            <div class="h2 totals__total mgx-cart__row-label">Total</div>
             <p class="totals__total-value mgx-cart__row-value">
               <span>{{ cart.total_price | money_with_currency }}</span>
             </p>

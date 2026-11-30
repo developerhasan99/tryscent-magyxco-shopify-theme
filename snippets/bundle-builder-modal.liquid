@@ -61,7 +61,7 @@
     </button>
     <div class="modal-header flex-shrink-0">
       <div class="p-3 pt-5 border-0 border-b border-solid border-gray-200">
-        <h2 class="text-lg font-bold text-gray-900 my-0 text-center tracking-normal">
+        <div class="text-lg font-bold text-gray-900 my-0 text-center tracking-normal">
           <span x-show="$store.bundleBuilder.selectedProducts.length === $store.bundleBuilder.bundleLength">
             {{ 'bundle.your_bundle_is_ready' | t }}
           </span>
@@ -75,7 +75,7 @@
               {{ 'bundle.add_more_suffix_plural' | t }}
             </span>
           </span>
-        </h2>
+        </div>
         <p class="my-0 text-center text-sm text-[#6b7280]">Build your
           <span x-text="$store.bundleBuilder.bundleLength"></span>-bottle bundle</p>
       </div>
@@ -152,7 +152,7 @@
                     class="mgx-bb-badge"></span>
                 </span>
                 <div class="text-left flex flex-col gap-1 mr-auto">
-                  <h3 class="my-0 font-bold text-base leading-tight text-black line-clamp-1" x-text="product.name"></h3>
+                  <div class="my-0 font-bold text-base leading-tight text-black line-clamp-1" x-text="product.name"></div>
                   <div class="mgx-bb-chips" x-show="$store.bundleBuilder.chips(product).length">
                     <template x-for="chip in $store.bundleBuilder.chips(product)" :key="chip">
                       <span class="mgx-bb-chip" x-text="chip"></span>
