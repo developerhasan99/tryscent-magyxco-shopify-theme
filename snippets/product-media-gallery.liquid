@@ -24,7 +24,7 @@
       </span>
     </div>
     <div id="productSwiper-{{ section.id }}" class="swiper {% unless product.template_suffix == 'draft-three' %}md:w-[calc(100%-144px)]{% endunless %}">
-      <div class="swiper-wrapper">
+      {%- assign mgx_n = 0 -%}<div class="swiper-wrapper">
         {% if product.tags contains "local_image" %}
           {% assign image_found = false %}
           {% for image in product.images %}
@@ -32,8 +32,8 @@
             {% assign img_alt = image.alt | downcase %}
             {% if img_alt contains "bundle_" and img_alt == curr_currency %}
               {% assign image_found = true %}
-              <img
-                src="{{ image.src | img_url: 'master' }}"
+              {%- assign mgx_n = mgx_n | plus: 1 -%}<img
+                src="{{ image.src | image_url: width: 1080 }}" srcset="{{ image.src | image_url: width: 360 }} 360w, {{ image.src | image_url: width: 540 }} 540w, {{ image.src | image_url: width: 720 }} 720w, {{ image.src | image_url: width: 1080 }} 1080w" sizes="(min-width: 990px) 50vw, 100vw" {% if mgx_n == 1 %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %} decoding="async" srcset="{{ image.src | image_url: width: 360 }} 360w, {{ image.src | image_url: width: 540 }} 540w, {{ image.src | image_url: width: 720 }} 720w, {{ image.src | image_url: width: 1080 }} 1080w" sizes="(min-width: 990px) 50vw, 100vw" {% if mgx_n == 1 %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %} decoding="async"
                 alt="{{ image.alt | default: product.title | escape }}"
                 height="{{ image.height }}"
                 width="{{ image.width }}"
@@ -44,8 +44,8 @@
             {% for image in product.images %}
               {% assign img_alt = image.alt | downcase %}
               {% if img_alt contains "bundle_usd" %}
-                <img
-                  src="{{ image.src | img_url: 'master' }}"
+                {%- assign mgx_n = mgx_n | plus: 1 -%}<img
+                  src="{{ image.src | image_url: width: 1080 }}" srcset="{{ image.src | image_url: width: 360 }} 360w, {{ image.src | image_url: width: 540 }} 540w, {{ image.src | image_url: width: 720 }} 720w, {{ image.src | image_url: width: 1080 }} 1080w" sizes="(min-width: 990px) 50vw, 100vw" {% if mgx_n == 1 %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %} decoding="async" srcset="{{ image.src | image_url: width: 360 }} 360w, {{ image.src | image_url: width: 540 }} 540w, {{ image.src | image_url: width: 720 }} 720w, {{ image.src | image_url: width: 1080 }} 1080w" sizes="(min-width: 990px) 50vw, 100vw" {% if mgx_n == 1 %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %} decoding="async"
                   alt="{{ image.alt | default: product.title | escape }}"
                   height="{{ image.height }}"
                   width="{{ image.width }}"
@@ -55,8 +55,8 @@
           {% endif %}
           {% if marketing_images != blank %}
             {% for image in marketing_images %}
-              <img
-                src="{{ image.src | image_url: width: 1080 }}"
+              {%- assign mgx_n = mgx_n | plus: 1 -%}<img
+                src="{{ image.src | image_url: width: 1080 }}" srcset="{{ image.src | image_url: width: 360 }} 360w, {{ image.src | image_url: width: 540 }} 540w, {{ image.src | image_url: width: 720 }} 720w, {{ image.src | image_url: width: 1080 }} 1080w" sizes="(min-width: 990px) 50vw, 100vw" {% if mgx_n == 1 %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %} decoding="async"
                 alt="{{ image.alt | default: product.title | escape }}"
                 height="{{ image.height }}"
                 width="{{ image.width }}"
@@ -65,8 +65,8 @@
           {% endif %}
         {% else %}
           {% for image in product.images limit: 1 %}
-            <img
-              src="{{ image.src | img_url: 'master' }}"
+            {%- assign mgx_n = mgx_n | plus: 1 -%}<img
+              src="{{ image.src | image_url: width: 1080 }}" srcset="{{ image.src | image_url: width: 360 }} 360w, {{ image.src | image_url: width: 540 }} 540w, {{ image.src | image_url: width: 720 }} 720w, {{ image.src | image_url: width: 1080 }} 1080w" sizes="(min-width: 990px) 50vw, 100vw" {% if mgx_n == 1 %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %} decoding="async" srcset="{{ image.src | image_url: width: 360 }} 360w, {{ image.src | image_url: width: 540 }} 540w, {{ image.src | image_url: width: 720 }} 720w, {{ image.src | image_url: width: 1080 }} 1080w" sizes="(min-width: 990px) 50vw, 100vw" {% if mgx_n == 1 %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %} decoding="async"
               alt="{{ image.alt | default: product.title | escape }}"
               height="{{ image.height }}"
               width="{{ image.width }}"
@@ -74,8 +74,8 @@
           {% endfor %}
           {% if marketing_images != blank %}
             {% for image in marketing_images %}
-              <img
-                src="{{ image.src | image_url: width: 1080 }}"
+              {%- assign mgx_n = mgx_n | plus: 1 -%}<img
+                src="{{ image.src | image_url: width: 1080 }}" srcset="{{ image.src | image_url: width: 360 }} 360w, {{ image.src | image_url: width: 540 }} 540w, {{ image.src | image_url: width: 720 }} 720w, {{ image.src | image_url: width: 1080 }} 1080w" sizes="(min-width: 990px) 50vw, 100vw" {% if mgx_n == 1 %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %} decoding="async"
                 alt="{{ image.alt | default: product.title | escape }}"
                 height="{{ image.height }}"
                 width="{{ image.width }}"
@@ -182,7 +182,7 @@
             {% assign img_alt = image.alt | downcase %}
             {% if img_alt contains "bundle_" and img_alt == curr_currency %}
               {% assign image_found = true %}
-              <img
+              <img loading="lazy"
                 id="slider-thumbnail-{{ forloop.index0 }}"
                 src="{{ image | image_url: width: 150, height: 150 }}"
                 alt="{{ image.alt | default: product.title | escape }}"
@@ -195,7 +195,7 @@
             {% for image in product.images %}
               {% assign img_alt = image.alt | downcase %}
               {% if img_alt contains "bundle_usd" %}
-                <img
+                <img loading="lazy"
                   id="slider-thumbnail-{{ forloop.index0 }}"
                   src="{{ image | image_url: width: 150, height: 150 }}"
                   alt="{{ image.alt | default: product.title | escape }}"
@@ -207,7 +207,7 @@
           {% endif %}
           {% if marketing_images != blank %}
             {% for image in marketing_images %}
-              <img
+              <img loading="lazy"
                 id="slider-thumbnail-{{ forloop.index0 }}"
                 src="{{ image | image_url: width: 150, height: 150 }}"
                 alt="{{ image.alt | default: product.title | escape }}"
@@ -218,7 +218,7 @@
           {% endif %}
         {% else %}
           {% for image in product.images limit: 1 %}
-            <img
+            <img loading="lazy"
               id="slider-thumbnail-{{ forloop.index0 }}"
               src="{{ image | image_url: width: 150, height: 150 }}"
               alt="{{ image.alt | default: product.title | escape }}"
@@ -228,7 +228,7 @@
           {% endfor %}
           {% if marketing_images != blank %}
             {% for image in marketing_images %}
-              <img
+              <img loading="lazy"
                 id="slider-thumbnail-{{ forloop.index0 }}"
                 src="{{ image | image_url: width: 150, height: 150 }}"
                 alt="{{ image.alt | default: product.title | escape }}"

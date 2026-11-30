@@ -37,6 +37,8 @@
 
     {% if page_description %}
       <meta name="description" content="{{ page_description | escape }}">
+    {% elsif template.name == 'collection' and collection %}
+      <meta name="description" content="Shop {{ collection.title | escape }} by MAGYX: 50 ml Eau de Parfum inspired by designer scents, 21% perfume oil, 12+ hours wear.">
     {% endif %}
 
     {% render 'meta-tags' %}

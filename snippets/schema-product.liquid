@@ -17,6 +17,7 @@ Namespace/key can be changed below.
 {%- assign rating_value = product.metafields.reviews.rating_value.value | default: product.metafields.reviews.rating_value -%}
 {%- assign rating_count = product.metafields.reviews.rating_count.value | default: product.metafields.reviews.rating_count -%}
 
+{%- assign mgx_ship_countries = 'US,GB,CA,AU,NZ,SG' | split: ',' -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -44,7 +45,29 @@ Namespace/key can be changed below.
       "price": "{{ v.price | divided_by: 100.0 }}",
       "availability": "https://schema.org/{% if v.available %}InStock{% else %}OutOfStock{% endif %}",
       "itemCondition": "https://schema.org/NewCondition",
-      "sku": {{ v.sku | default: v.id | json }}
+      "sku": {{ v.sku | default: v.id | json }},
+      "shippingDetails": [
+        {%- for cc in mgx_ship_countries -%}
+        {
+          "@type": "OfferShippingDetails",
+          "shippingRate": { "@type": "MonetaryAmount", "value": "5.49", "currency": {{ cart.currency.iso_code | default: shop.currency | json }} },
+          "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "{{ cc }}" },
+          "deliveryTime": {
+            "@type": "ShippingDeliveryTime",
+            "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" },
+            "transitTime": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 5, "unitCode": "DAY" }
+          }
+        }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ],
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": {{ mgx_ship_countries | json }},
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 60,
+        "refundType": ["https://schema.org/StoreCreditRefund", "https://schema.org/ExchangeRefund"],
+        "merchantReturnLink": "https://www.magyx.co/policies/refund-policy"
+      }
     }{% unless forloop.last %},{% endunless %}
     {%- endfor -%}
   ]

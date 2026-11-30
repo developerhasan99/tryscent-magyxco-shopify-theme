@@ -36,7 +36,7 @@
       <div class="pm-bsug__head">
         {%- if section.settings.rating_text != blank -%}
           <p class="pm-bsug__rating">
-            {% render 'pm-stars', size: 12 %}
+            {% render 'pm-stars', rating: 4.3, size: 12 %}
             <span class="pm-small">{{ section.settings.rating_text }}</span>
           </p>
         {%- endif -%}
