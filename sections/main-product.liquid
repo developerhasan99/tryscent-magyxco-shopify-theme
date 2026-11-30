@@ -116,7 +116,33 @@
                         <p class="text-sm my-0">Inspired by:</p>
                         <p class="font-semibold my-0 inspiration_heading">{{ product.metafields.custom.inspiration.value.name }}</p>
                         {%- if product.metafields.custom.smells_like_page != blank and pages[product.metafields.custom.smells_like_page.value] != blank -%}
-                          <a class="text-xs underline my-0 inline-block" href="/pages/{{ product.metafields.custom.smells_like_page }}">Compare with the original</a>
+                          <a class="text-xs underline my-0 inline-block" href="{% if routes.root_url != '/' %}{{ routes.root_url }}{% endif %}/pages/{{ product.metafields.custom.smells_like_page }}">Compare with the original</a>
+                        {%- endif -%}
+                        {%- liquid
+                          assign mgx_house = product.metafields.custom.nuta.value | default: '' | strip
+                          case mgx_house
+                            when 'YSL'
+                              assign mgx_house = 'Yves Saint Laurent'
+                            when 'Thierry Mugler'
+                              assign mgx_house = 'Mugler'
+                            when 'Rabanne'
+                              assign mgx_house = 'Paco Rabanne'
+                            when 'Giorgio Armani', 'Emporio Armani'
+                              assign mgx_house = 'Armani'
+                            when 'Lancôme'
+                              assign mgx_house = 'Lancome'
+                          endcase
+                          assign mgx_guide = ''
+                          if mgx_house != blank
+                            assign mgx_guide = mgx_house | replace: '&', 'and' | handleize | prepend: 'best-' | append: '-dupes-2026'
+                            assign mgx_guide_key = 'news/' | append: mgx_guide
+                            if articles[mgx_guide_key] == blank
+                              assign mgx_guide = ''
+                            endif
+                          endif
+                        -%}
+                        {%- if mgx_guide != blank -%}
+                          <a class="text-xs underline my-0 inline-block mgx-guide-link" style="margin-left:10px" href="{% if routes.root_url != '/' %}{{ routes.root_url }}{% endif %}/blogs/news/{{ mgx_guide }}">Best {{ mgx_house }} dupes</a>
                         {%- endif -%}
                         {%- comment -%} Designer price struck through (custom.original_retail_price, money = cents in the shopper's
                           currency), as tryscent.co. Only when the template has no designer_price block, so it never prints twice. {%- endcomment -%}

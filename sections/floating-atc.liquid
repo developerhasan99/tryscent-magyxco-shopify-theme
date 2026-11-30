@@ -55,35 +55,29 @@
 
         if(!atcBtn || !floatingAtc || !floatingAtcBtn) return;
 
-        // Observe the scrollToTarget's bottom crossing the viewport top
+        // MAGYX 30 Nov (Ronnie): show the bar from ~22% scroll depth, or once past the main Add to cart,
+        // and hide it while the main Add to cart is on screen.
+        var mgxAtcVisible = false;
+        function mgxUpdate() {
+            var r = atcBtn.getBoundingClientRect();
+            var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            var depth = window.scrollY / max;
+            var show = !mgxAtcVisible && (depth >= 0.22 || r.bottom < 0);
+            floatingAtc.classList.toggle('active', show);
+            if (quizButton) {
+                quizButton.style.bottom = show ? '90px' : 'calc(env(safe-area-inset-bottom) + 18px)';
+            }
+        }
         const observer = new IntersectionObserver(
             (entries) => {
-                entries.forEach((entry) => {
-                if (entry.boundingClientRect.bottom < 0) {
-                    // scrolled past (above viewport)
-                    floatingAtc.classList.add('active');
-
-                    if (quizButton) {
-                      quizButton.style.bottom = '90px';
-                    }
-                } else {
-                    // partially or fully visible in viewport
-                    floatingAtc.classList.remove('active');
-
-                    if (quizButton) {
-                      quizButton.style.bottom = 'calc(env(safe-area-inset-bottom) + 18px)';
-                    }
-                }
-                });
+                entries.forEach((entry) => { mgxAtcVisible = entry.isIntersecting; });
+                mgxUpdate();
             },
-            {
-                threshold: [0],
-                root: null,
-                rootMargin: '0px',
-            }
+            { threshold: [0], root: null, rootMargin: '0px' }
         );
-
         observer.observe(atcBtn);
+        window.addEventListener('scroll', mgxUpdate, { passive: true });
+        window.addEventListener('resize', mgxUpdate);
 
         floatingAtcBtn.addEventListener('click', () => {
             // Scroll to top
