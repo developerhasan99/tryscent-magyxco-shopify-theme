@@ -505,3 +505,7 @@
     aspect-ratio: 175 / 331;
   }
 }
+
+
+/* 30 Nov: no cut-off names in UGC pills; let them wrap */
+.fuel05-ugc__pill-title, .fuel05-ugc--grid .fuel05-ugc__pill-title, .pm-scope .pm-bsug .fuel05-ugc__pill-title { display: block !important; -webkit-line-clamp: unset !important; line-clamp: unset !important; overflow: visible !important; }

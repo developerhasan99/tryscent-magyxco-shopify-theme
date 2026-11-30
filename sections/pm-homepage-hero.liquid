@@ -63,7 +63,7 @@
   {%- capture hero_copy -%}
     {%- if hero_eyebrow != blank -%}
       <p class="pm-hero__eyebrow pm-eyebrow">
-        {%- render 'pm-stars', size: 12, class: 'pm-hero__stars' -%}
+        {%- render 'pm-stars', rating: 4.3, size: 12, class: 'pm-hero__stars' -%}
         <span>{{ hero_eyebrow | escape }}</span>
       </p>
     {%- endif -%}
