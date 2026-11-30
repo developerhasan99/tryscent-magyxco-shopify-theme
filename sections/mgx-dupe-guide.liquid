@@ -1,0 +1,189 @@
+{%- comment -%}
+  mgx-dupe-guide: shopper-first layout for the "Best <House> dupes" guides (30 Nov 2026).
+  Products come from the article metafield custom.products (list.product_reference, in guide order),
+  the FAQ from custom.faq_json ([{q,a}]). The article body (intro first) stays as the editorial text.
+{%- endcomment -%}
+{%- liquid
+  assign us_off = 'myslf-dupe-no-367,smells-like-lady-million-no-023,smells-like-cherie-no-082,smells-like-ocean-di-gioia-no-191,smells-like-white-night-no-197,smells-like-black-musk-no-457,miss-dior-cherie-dupe-no-082,musc-noir-dupe-no-457' | split: ','
+  assign is_us = false
+  if localization.country.iso_code == 'US'
+    assign is_us = true
+  endif
+  assign prods = article.metafields.custom.products.value
+  assign body = article.content | split: '<script type="application/ld+json">' | first
+  assign intro = body | split: '</p>' | first | append: '</p>'
+  assign rest = body | remove_first: intro
+  if rest contains '</table>'
+    assign rest = rest | split: '</table>' | last
+  endif
+  assign rest = rest | split: '<h2>Frequently asked questions' | first
+  assign faq = article.metafields.custom.faq_json.value
+  assign shown = 0
+-%}
+
+{%- style -%}
+  .mgx-dg{--mgx-line:rgba(var(--color-foreground),.12);--mgx-soft:rgba(var(--color-foreground),.04);--mgx-muted:rgba(var(--color-foreground),.72);--mgx-green:#1f4d3a;padding:12px 0 48px}
+  .mgx-dg *{box-sizing:border-box}
+  .mgx-dg .mgx-wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .mgx-dg h1{font-size:2.2rem;line-height:1.25;margin:0 0 8px;letter-spacing:0}
+  .mgx-dg h2{font-size:2rem;line-height:1.3;margin:0 0 12px;letter-spacing:0}
+  .mgx-dg p{margin:0 0 10px;line-height:1.55}
+  .mgx-dg .mgx-intro p{font-size:1.55rem;color:var(--mgx-muted)}
+  .mgx-trust{list-style:none;padding:0;margin:4px 0 16px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:1.25rem;color:var(--mgx-muted)}
+  .mgx-trust li{display:flex;gap:6px;align-items:center}
+  .mgx-trust svg{color:var(--mgx-green)}
+  .mgx-picks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  .mgx-pick{display:grid;grid-template-columns:104px 1fr;gap:12px;border:1px solid var(--mgx-line);border-radius:12px;padding:10px;align-items:start}
+  .mgx-pick__img{display:block;border-radius:8px;overflow:hidden;background:var(--mgx-soft);aspect-ratio:1/1}
+  .mgx-pick__img img{width:100%;height:100%;object-fit:cover;display:block}
+  .mgx-dg .mgx-pick__rank{font-size:1.2rem;color:var(--mgx-muted);text-transform:uppercase;letter-spacing:.04em;margin:0}
+  .mgx-dg .mgx-pick__name{font-size:1.6rem;font-weight:700;line-height:1.25;margin:2px 0 0;color:rgb(var(--color-foreground))}
+  .mgx-dg .mgx-pick__name a{color:rgb(var(--color-foreground));text-decoration:none}
+  .mgx-dg .mgx-pick__insp{font-size:1.3rem;color:var(--mgx-muted);margin:0 0 4px;line-height:1.35}
+  .mgx-dg .mgx-pick__notes{font-size:1.25rem;margin:0 0 8px;line-height:1.4}
+  .mgx-pick__row{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+  .mgx-pick__price{font-size:1.6rem;font-weight:700}
+  .mgx-pick .button{min-height:44px;min-width:0;padding:0 14px;font-size:1.3rem}
+  .mgx-dg .mgx-pick p{margin:0}
+  .mgx-dg .mgx-pick__cmp{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:1.3rem;color:rgb(var(--color-foreground));text-underline-offset:3px}
+  .mgx-block{margin:28px 0 0}
+  .mgx-body .rte{font-size:1.45rem}
+  .mgx-body .rte h2{font-size:1.7rem;margin:20px 0 6px}
+  .mgx-faq details{border-bottom:1px solid var(--mgx-line)}
+  .mgx-faq summary{list-style:none;cursor:pointer;padding:14px 28px 14px 0;font-weight:600;font-size:1.5rem;position:relative;line-height:1.4}
+  .mgx-faq summary::-webkit-details-marker{display:none}
+  .mgx-faq summary::after{content:'+';position:absolute;right:4px;top:12px;font-size:2rem;font-weight:400}
+  .mgx-faq details[open] summary::after{content:'\2212'}
+  .mgx-faq details p{padding:0 0 14px;color:var(--mgx-muted);font-size:1.45rem}
+  .mgx-links{font-size:1.4rem;margin:18px 0 0}
+  .mgx-links a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px;color:rgb(var(--color-foreground));text-underline-offset:3px}
+  .mgx-disclaimer{font-size:1.2rem;color:var(--mgx-muted);margin:24px 0 0}
+  @media screen and (min-width:750px){
+    .mgx-dg{padding-top:32px}
+    .mgx-dg h1{font-size:3.2rem}
+    .mgx-picks{grid-template-columns:1fr 1fr}
+    .mgx-pick{grid-template-columns:120px 1fr}
+  }
+{%- endstyle -%}
+
+<article class="mgx-dg">
+  <div class="mgx-wrap">
+    <h1>{{ article.title | escape }}</h1>
+    <div class="mgx-intro">{{ intro }}</div>
+    <ul class="mgx-trust">
+      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>21% oil, 12+ hours</li>
+      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Ships in 1–2 days</li>
+      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>60-day money-back guarantee</li>
+      <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>4.3 on Trustpilot</li>
+    </ul>
+
+    {%- if prods != blank -%}
+      <section aria-labelledby="mgx-picks">
+        <h2 id="mgx-picks">Our picks</h2>
+        <ol class="mgx-picks">
+          {%- for p in prods -%}
+            {%- if is_us and us_off contains p.handle -%}{%- continue -%}{%- endif -%}
+            {%- liquid
+              assign shown = shown | plus: 1
+              assign v = p.selected_or_first_available_variant
+              assign no = p.title | split: 'No. ' | last | split: ' ' | first
+              assign insp = p.metafields.custom.inspired_by_scent.value
+              assign top1 = p.metafields.custom.top_notes_text.value | split: ', ' | first
+              assign heart1 = p.metafields.custom.heart_notes_text.value | split: ', ' | first
+              assign base1 = p.metafields.custom.base_notes_text.value | split: ', ' | first
+              assign fam = p.metafields.custom.scent_family.value
+            -%}
+            <li class="mgx-pick">
+              <a class="mgx-pick__img" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
+                {%- if p.featured_image -%}{{ p.featured_image | image_url: width: 300 | image_tag: loading: 'lazy', widths: '150,240,300', sizes: '120px', alt: p.featured_image.alt }}{%- endif -%}
+              </a>
+              <div>
+                <p class="mgx-pick__rank">#{{ shown }}{% if fam != blank %} · {{ fam }}{% endif %}</p>
+                <h3 class="mgx-pick__name"><a href="{{ p.url }}">MAGYX No. {{ no }}</a></h3>
+                {%- if insp != blank -%}<p class="mgx-pick__insp">Inspired by {{ insp }}</p>{%- endif -%}
+                {%- if top1 != blank -%}<p class="mgx-pick__notes">{{ top1 }}, {{ heart1 }}, {{ base1 }}</p>{%- endif -%}
+                <div class="mgx-pick__row">
+                  <span class="mgx-pick__price">{{ v.price | money }}</span>
+                  {%- if v.available -%}
+                    <form method="post" action="{{ routes.cart_add_url }}" data-mgx-atc>
+                      <input type="hidden" name="id" value="{{ v.id }}"><input type="hidden" name="quantity" value="1">
+                      <button type="submit" class="button button--primary" aria-label="Add MAGYX No. {{ no }} to cart">Add to cart</button>
+                    </form>
+                  {%- endif -%}
+                  {%- assign sl = p.metafields.custom.smells_like_page.value -%}
+                  {%- if sl != blank and pages[sl] != blank -%}<a class="mgx-pick__cmp" href="/pages/{{ sl }}">Compare</a>{%- endif -%}
+                </div>
+              </div>
+            </li>
+          {%- endfor -%}
+        </ol>
+      </section>
+    {%- endif -%}
+
+    {%- if rest != blank -%}
+      <section class="mgx-block mgx-body" aria-label="Scent by scent">
+        <div class="rte">{{ rest }}</div>
+      </section>
+    {%- endif -%}
+
+    {%- if faq != blank -%}
+      <section class="mgx-block mgx-faq" aria-labelledby="mgx-faq">
+        <h2 id="mgx-faq">Questions</h2>
+        {%- for f in faq limit: 6 -%}
+          <details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
+        {%- endfor -%}
+      </section>
+      <script type="application/ld+json">
+        {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{%- for f in faq limit: 6 -%}{"@type":"Question","name":{{ f.q | json }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | json }}}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]}
+      </script>
+    {%- endif -%}
+
+    <p class="mgx-links">
+      {%- assign col = article.metafields.custom.collection_handle.value -%}
+      {%- if col != blank -%}<a href="/collections/{{ col }}">Shop all of them</a>{%- endif -%}
+      <a href="/pages/smells-like">All smells-like matches</a>
+    </p>
+    <p class="mgx-disclaimer">MAGYX is not affiliated with any brand we name. We use the names only to describe the scent. Trademarks belong to their owners.</p>
+  </div>
+</article>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":{{ article.title | json }},"datePublished":{{ article.published_at | date: '%Y-%m-%d' | json }},"dateModified":{{ article.updated_at | date: '%Y-%m-%d' | json }},"author":{"@type":"Organization","name":"MAGYX"},"publisher":{"@type":"Organization","name":"MAGYX"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":{{ shop.url | append: routes.root_url | json }}},{"@type":"ListItem","position":2,"name":{{ blog.title | json }},"item":{{ shop.url | append: blog.url | json }}},{"@type":"ListItem","position":3,"name":{{ article.title | json }},"item":{{ shop.url | append: article.url | json }}}]}</script>
+
+<script>
+  (function () {
+    document.querySelectorAll('[data-mgx-atc]').forEach(function (form) {
+      var btn = form.querySelector('button');
+      form.addEventListener('submit', function (e) {
+        if (!window.fetch) return;
+        e.preventDefault();
+        btn.disabled = true; btn.textContent = 'Adding...';
+        fetch((window.Shopify && Shopify.routes ? Shopify.routes.root : '/') + 'cart/add.js', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ items: [{ id: Number(form.id.value), quantity: 1 }] })
+        }).then(function (r) { if (!r.ok) throw r; return r.json(); })
+          .then(function () { window.location.href = '{{ routes.cart_url }}'; })
+          .catch(function () { form.submit(); });
+      });
+    });
+    {%- if is_us -%}
+    var off = {{ us_off | json }};
+    document.querySelectorAll('.mgx-body a[href*="/products/"]').forEach(function (a) {
+      var h = (a.getAttribute('href') || '').split('?')[0].split('/products/')[1];
+      if (off.indexOf(h) === -1) return;
+      var blk = a.closest('p'); var prev = blk && blk.previousElementSibling;
+      if (prev && prev.tagName === 'H2') prev.remove();
+      if (blk) blk.remove();
+    });
+    {%- endif -%}
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "MAGYX dupe guide",
+  "tag": "section",
+  "class": "section",
+  "settings": []
+}
+{% endschema %}

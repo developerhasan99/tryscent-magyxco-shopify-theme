@@ -115,6 +115,9 @@
                       <div>
                         <p class="text-sm my-0">Inspired by:</p>
                         <p class="font-semibold my-0 inspiration_heading">{{ product.metafields.custom.inspiration.value.name }}</p>
+                        {%- if product.metafields.custom.smells_like_page != blank and pages[product.metafields.custom.smells_like_page.value] != blank -%}
+                          <a class="text-xs underline my-0 inline-block" href="/pages/{{ product.metafields.custom.smells_like_page }}">Compare with the original</a>
+                        {%- endif -%}
                         {%- comment -%} Designer price struck through (custom.original_retail_price, money = cents in the shopper's
                           currency), as tryscent.co. Only when the template has no designer_price block, so it never prints twice. {%- endcomment -%}
                         {%- liquid

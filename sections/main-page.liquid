@@ -27,7 +27,7 @@
 <script>
   /* 30 Nov: these 6 scents are not sold in the US market (Ronnie: leave them off), so hide their links for US visitors. */
   (function () {
-    var off = ['myslf-dupe-no-367', 'smells-like-black-musk-no-457', 'smells-like-cherie-no-082', 'smells-like-lady-million-no-023', 'smells-like-ocean-di-gioia-no-191', 'smells-like-white-night-no-197'];
+    var off = ['myslf-dupe-no-367', 'smells-like-black-musk-no-457', 'smells-like-cherie-no-082', 'smells-like-lady-million-no-023', 'smells-like-ocean-di-gioia-no-191', 'smells-like-white-night-no-197', 'miss-dior-cherie-dupe-no-082', 'musc-noir-dupe-no-457'];
     document.querySelectorAll('.rte a[href*="/products/"]').forEach(function (a) {
       var h = (a.getAttribute('href') || '').split('?')[0].split('/products/')[1];
       if (off.indexOf(h) === -1) return;

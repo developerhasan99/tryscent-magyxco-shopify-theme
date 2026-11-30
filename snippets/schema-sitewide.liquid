@@ -3,15 +3,19 @@
     Put in theme.liquid head. 
 {%- endcomment -%}
 
+{%- assign mgx_search_target = shop.url | append: routes.search_url | append: '?q=' | append: '{' | append: 'search_term_string' | append: '}' -%}
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Organization",
-        "@id": "{{ shop.url }} /#organization",
-        "name": {{ shop.name | json }},
+        "@id": "{{ shop.url | strip }}/#organization",
+        "name": "MAGYX",
+        "legalName": "MAGIX GLOBAL PTE. LTD.",
         "url": {{ shop.url | json }},
+        "email": "hello@magyx.co",
+        "contactPoint": { "@type": "ContactPoint", "contactType": "customer service", "email": "hello@magyx.co", "telephone": "+18883736114", "areaServed": ["US","GB","CA","AU","NZ","SG"], "availableLanguage": "en" },
         "logo": {
           "@type": "ImageObject",
           "url": {{ settings.logo | image_url: width: 600 | prepend: "https:" | json }}
@@ -27,54 +31,15 @@
       },
       {
         "@type": "WebSite",
-        "@id": "{{ shop.url }} /#website",
+        "@id": "{{ shop.url | strip }}/#website",
         "url": {{ shop.url | json }},
-        "name": {{ shop.name | json }},
+        "name": "MAGYX",
+        "potentialAction": { "@type": "SearchAction", "target": {{ mgx_search_target | json }}, "query-input": "required name=search_term_string" },
         "publisher": {
-          "@id": "{{ shop.url }} /#organization"
+          "@id": "{{ shop.url | strip }}/#organization"
         },
         "inLanguage": {{ request.locale.iso_code | json }}
       }
     ]
   }
 </script>
-
-{% if template == 'index' %}
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Magyx",
-      "url": "https://magyx.co",
-      "logo": "https://magyx.co/cdn/shop/files/catsoft-logo.svg",
-      "description": "Premium Designer Fragrance Dupes - Creed, Dior & Tom Ford Alternatives",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "113 Jalan Besar",
-        "addressLocality": "Singapore",
-        "postalCode": "08833",
-        "addressCountry": "SG"
-      },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+18883736114",
-        "contactType": "customer service",
-        "email": "hello@magyx.co"
-      }
-    }
-  </script>
-
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Magyx",
-      "url": "https://magyx.co",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://magyx.co/search?q={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
-    }
-  </script>
-{% endif %}

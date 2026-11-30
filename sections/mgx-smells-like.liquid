@@ -1,0 +1,314 @@
+{%- comment -%}
+  mgx-smells-like: shopper-first layout for /pages/smells-like-* (30 Nov 2026).
+  Driven by the page metafield custom.product (product_reference). Everything else comes
+  from that product's metafields, so prices and currency follow the visitor's market.
+  Order: answer + bottle + price + Add to cart, comparison, notes, when to wear, FAQ, related, details.
+{%- endcomment -%}
+{%- liquid
+  assign p = page.metafields.custom.product.value
+  assign us_off = 'myslf-dupe-no-367,smells-like-lady-million-no-023,smells-like-cherie-no-082,smells-like-ocean-di-gioia-no-191,smells-like-white-night-no-197,smells-like-black-musk-no-457,miss-dior-cherie-dupe-no-082,musc-noir-dupe-no-457' | split: ','
+  assign hide_p = false
+  if p != blank and localization.country.iso_code == 'US' and us_off contains p.handle
+    assign hide_p = true
+  endif
+  assign page_body = page.content | split: '<script type="application/ld+json">' | first
+-%}
+
+{%- style -%}
+  .mgx-sl{--mgx-line:rgba(var(--color-foreground),.12);--mgx-soft:rgba(var(--color-foreground),.04);--mgx-muted:rgba(var(--color-foreground),.72);--mgx-green:#1f4d3a;padding:12px 0 48px}
+  .mgx-sl *{box-sizing:border-box}
+  .mgx-sl .mgx-wrap{max-width:880px;margin:0 auto;padding:0 16px}
+  .mgx-sl h1{font-size:2.1rem;line-height:1.25;margin:0 0 10px;letter-spacing:0}
+  .mgx-sl h2{font-size:2rem;line-height:1.3;margin:0 0 12px;letter-spacing:0}
+  .mgx-sl p{margin:0 0 10px;line-height:1.55}
+  .mgx-sl .mgx-answer{font-size:1.6rem;color:var(--mgx-muted);margin:0 0 14px}
+  .mgx-sl .mgx-answer strong{color:rgb(var(--color-foreground))}
+  .mgx-hero{display:grid;grid-template-columns:42% 1fr;gap:14px;align-items:start;border:1px solid var(--mgx-line);border-radius:12px;padding:12px}
+  .mgx-hero__img{display:block;border-radius:8px;overflow:hidden;background:var(--mgx-soft);aspect-ratio:1/1}
+  .mgx-hero__img img{width:100%;height:100%;object-fit:cover;display:block}
+  .mgx-hero__name{font-size:1.7rem;font-weight:700;line-height:1.25;margin:0}
+  .mgx-hero__sub{font-size:1.3rem;color:var(--mgx-muted);margin:0 0 6px;line-height:1.35}
+  .mgx-hero__name a{color:inherit;text-decoration:none}
+  .mgx-rating{display:flex;white-space:nowrap;align-items:center;gap:6px;font-size:1.25rem;color:var(--mgx-muted);margin:0 0 6px}
+  .mgx-rating .pm-stars{display:inline-flex;gap:2px;color:#00b67a}
+  .mgx-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;margin:0 0 8px}
+  .mgx-price__now{font-size:2rem;font-weight:700}
+  .mgx-price__was{font-size:1.3rem;color:var(--mgx-muted);text-decoration:line-through}
+  .mgx-price__vs{font-size:1.25rem;color:var(--mgx-muted);width:100%}
+  .mgx-atc{width:100%;min-height:48px;font-size:1.5rem}
+  .mgx-trust{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px;font-size:1.25rem;color:var(--mgx-muted)}
+  .mgx-trust li{display:flex;gap:6px;align-items:center}
+  .mgx-trust svg{flex:0 0 14px;color:var(--mgx-green)}
+  .mgx-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+  .mgx-chips li{font-size:1.25rem;border:1px solid var(--mgx-line);border-radius:999px;padding:4px 10px;background:var(--mgx-soft)}
+  .mgx-block{margin:28px 0 0}
+  .mgx-table{width:100%;border-collapse:collapse;font-size:1.4rem;table-layout:fixed}
+  .mgx-table th,.mgx-table td{padding:10px 8px;border-bottom:1px solid var(--mgx-line);text-align:left;vertical-align:top;line-height:1.4;overflow-wrap:anywhere}
+  .mgx-table thead th{font-size:1.25rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mgx-muted);font-weight:600}
+  .mgx-table tbody th{font-weight:600;width:30%}
+  .mgx-table td.mgx-us{background:rgba(31,77,58,.06);font-weight:600}
+  .mgx-notes{display:grid;gap:10px}
+  .mgx-notes__row{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start}
+  .mgx-notes__label{font-size:1.25rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mgx-muted);padding-top:5px}
+  .mgx-notes .mgx-chips{margin:0}
+  .mgx-faq details{border-bottom:1px solid var(--mgx-line)}
+  .mgx-faq summary{list-style:none;cursor:pointer;padding:14px 28px 14px 0;font-weight:600;font-size:1.5rem;position:relative;line-height:1.4}
+  .mgx-faq summary::-webkit-details-marker{display:none}
+  .mgx-faq summary::after{content:'+';position:absolute;right:4px;top:12px;font-size:2rem;font-weight:400}
+  .mgx-faq details[open] summary::after{content:'\2212'}
+  .mgx-faq details p{padding:0 0 14px;color:var(--mgx-muted);font-size:1.45rem}
+  .mgx-rel{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none;padding:0;margin:0}
+  .mgx-rel a{display:block;min-height:44px;color:inherit;text-decoration:none;border:1px solid var(--mgx-line);border-radius:10px;overflow:hidden;height:100%}
+  .mgx-rel img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--mgx-soft)}
+  .mgx-rel span{display:block;padding:8px 10px 2px;font-size:1.3rem;line-height:1.35;font-weight:600}
+  .mgx-rel small{display:block;padding:0 10px 10px;font-size:1.25rem;color:var(--mgx-muted)}
+  .mgx-more summary{list-style:none;cursor:pointer;font-weight:600;font-size:1.5rem;padding:14px 28px 14px 0;position:relative;border-top:1px solid var(--mgx-line);border-bottom:1px solid var(--mgx-line)}
+  .mgx-more summary::-webkit-details-marker{display:none}
+  .mgx-more summary::after{content:'+';position:absolute;right:4px;top:12px;font-size:2rem;font-weight:400}
+  .mgx-more[open] summary::after{content:'\2212'}
+  .mgx-more .rte{font-size:1.45rem}
+  .mgx-more .rte table{display:block;overflow-x:auto}
+  .mgx-links{font-size:1.4rem;margin:18px 0 0}
+  .mgx-links a{display:inline-flex;align-items:center;min-height:44px;margin-right:14px;color:rgb(var(--color-foreground));text-underline-offset:3px}
+  .mgx-disclaimer{font-size:1.2rem;color:var(--mgx-muted);margin:24px 0 0}
+  .mgx-sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgb(var(--color-background));border-top:1px solid var(--mgx-line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;transform:translateY(110%);transition:transform .2s}
+  .mgx-sticky.is-on{transform:none}
+  .mgx-sticky__t{flex:1;min-width:0;font-size:1.3rem;line-height:1.3}
+  .mgx-sticky__t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mgx-sticky .button{min-height:44px;padding:0 18px;font-size:1.4rem;white-space:nowrap}
+  @media screen and (min-width:750px){
+    .mgx-sl{padding-top:32px}
+    .mgx-sl h1{font-size:3.2rem}
+    .mgx-sl h2{font-size:2.4rem}
+    .mgx-hero{grid-template-columns:320px 1fr;gap:28px;padding:20px}
+    .mgx-hero__name{font-size:2rem}
+    .mgx-price__now{font-size:2.6rem}
+    .mgx-atc{max-width:360px}
+    .mgx-rel{grid-template-columns:repeat(4,1fr)}
+    .mgx-sticky{display:none}
+  }
+{%- endstyle -%}
+
+<div class="mgx-sl">
+  <div class="mgx-wrap">
+    <h1>{{ page.title | escape }}</h1>
+
+    {%- if p == blank or hide_p -%}
+      <div class="rte">{{ page_body }}</div>
+      {%- if hide_p -%}
+        <p><a href="/pages/smells-like">This scent isn't sold in your country. See all smells-like matches</a></p>
+      {%- endif -%}
+    {%- else -%}
+      {%- liquid
+        assign v = p.selected_or_first_available_variant
+        assign no = p.title | split: 'No. ' | last | split: ' ' | first
+        assign insp = p.metafields.custom.inspired_by_scent.value | default: p.metafields.custom.nuta.value
+        assign fam = p.metafields.custom.scent_family.value | default: p.metafields.custom.fragrance_family.value
+        assign top1 = p.metafields.custom.top_notes_text.value | split: ', ' | first
+        assign heart1 = p.metafields.custom.heart_notes_text.value | split: ', ' | first
+        assign base1 = p.metafields.custom.base_notes_text.value | split: ', ' | first
+        assign orig = p.metafields.custom.original_retail_price.value
+        assign size = p.metafields.custom.size.value | default: '50 ml'
+        assign longevity = p.metafields.custom.longevity.value | default: '12+ hours'
+        if orig != blank
+          if cart.currency.iso_code == orig.currency.iso_code
+            assign orig_txt = orig | money_without_trailing_zeros
+          else
+            assign orig_txt = orig | money_without_trailing_zeros | append: ' ' | append: orig.currency.iso_code
+          endif
+        endif
+      -%}
+
+
+      <div class="mgx-hero">
+        <a class="mgx-hero__img" href="{{ p.url }}">
+          {%- if p.featured_image -%}
+            {{ p.featured_image | image_url: width: 600 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '300,450,600', sizes: '(min-width: 750px) 320px, 42vw', alt: p.featured_image.alt }}
+          {%- endif -%}
+        </a>
+        <div>
+          <p class="mgx-hero__name"><a href="{{ p.url }}">MAGYX No. {{ no }}</a></p><p class="mgx-hero__sub">Inspired by {{ insp }}</p>
+          <p class="mgx-rating">{% render 'fmx-stars', rating: 4.3, size: 13 %}<span>4.3 Trustpilot</span></p>
+          <div class="mgx-price">
+            <span class="mgx-price__now">{{ v.price | money }}</span>
+            {%- if v.compare_at_price > v.price -%}<span class="mgx-price__was">{{ v.compare_at_price | money }}</span>{%- endif -%}
+            {%- if orig != blank -%}<span class="mgx-price__vs">Original: about {{ orig_txt }}</span>{%- endif -%}
+          </div>
+          {%- if v.available -%}
+            <form method="post" action="{{ routes.cart_add_url }}" class="mgx-form" data-mgx-atc>
+              <input type="hidden" name="id" value="{{ v.id }}">
+              <input type="hidden" name="quantity" value="1">
+              <button type="submit" class="button button--primary mgx-atc">Add to cart</button>
+            </form>
+          {%- else -%}
+            <a class="button button--secondary mgx-atc" href="{{ p.url }}">Sold out: see options</a>
+          {%- endif -%}
+        </div>
+      </div>
+      <ul class="mgx-trust">
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Ships in 1–2 days</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>60-day money-back guarantee</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>95% scent similarity to the original</li>
+      </ul>
+      <p class="mgx-answer" style="margin-top:16px">
+        <strong>MAGYX No. {{ no }} is our take on {{ insp }}</strong>{% if fam != blank %}: a {{ fam | downcase }}{% endif %}{% if top1 != blank %} with {{ top1 | downcase }}, {{ heart1 | downcase }} and {{ base1 | downcase }}{% endif %}.
+        {{ size }} Eau de Parfum, 21% perfume oil, lasts {{ longevity }}.
+      </p>
+
+      <section class="mgx-block" aria-labelledby="mgx-cmp">
+        <h2 id="mgx-cmp">MAGYX No. {{ no }} vs {{ insp }}</h2>
+        <table class="mgx-table">
+          <thead><tr><th scope="col"><span class="visually-hidden">Feature</span></th><th scope="col">MAGYX No. {{ no }}</th><th scope="col">{{ insp }}</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Price</th><td class="mgx-us">{{ v.price | money }}</td><td>{% if orig != blank %}About {{ orig_txt }}{% else %}Designer price{% endif %}</td></tr>
+            {%- if fam != blank -%}<tr><th scope="row">Scent family</th><td class="mgx-us">{{ fam }}</td><td>{{ fam }}</td></tr>{%- endif -%}
+            {%- if top1 != blank -%}<tr><th scope="row">Key notes</th><td class="mgx-us">{{ top1 }}, {{ heart1 }}, {{ base1 }}</td><td>Same key accords</td></tr>{%- endif -%}
+            <tr><th scope="row">Size</th><td class="mgx-us">{{ size }}</td><td>Varies</td></tr>
+            <tr><th scope="row">Strength</th><td class="mgx-us">Eau de Parfum, 21% oil</td><td>Varies</td></tr>
+            <tr><th scope="row">Lasts</th><td class="mgx-us">{{ longevity }}</td><td>Varies</td></tr>
+            <tr><th scope="row">Scent match</th><td class="mgx-us">95% similar</td><td>The original</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      {%- if p.metafields.custom.top_notes_text != blank -%}
+        <section class="mgx-block" aria-labelledby="mgx-notes">
+          <h2 id="mgx-notes">What it smells like</h2>
+          <div class="mgx-notes">
+            {%- for tier in (1..3) -%}
+              {%- liquid
+                case tier
+                  when 1
+                    assign lbl = 'Top'
+                    assign txt = p.metafields.custom.top_notes_text.value
+                  when 2
+                    assign lbl = 'Heart'
+                    assign txt = p.metafields.custom.heart_notes_text.value
+                  else
+                    assign lbl = 'Base'
+                    assign txt = p.metafields.custom.base_notes_text.value
+                endcase
+              -%}
+              {%- if txt != blank -%}
+                <div class="mgx-notes__row"><span class="mgx-notes__label">{{ lbl }}</span><ul class="mgx-chips">{%- assign nl = txt | split: ', ' -%}{%- for n in nl -%}<li>{{ n }}</li>{%- endfor -%}</ul></div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          {%- assign g = p.metafields.custom.target_gender.value -%}
+          {%- assign s = p.metafields.custom.wearing_season.value -%}
+          {%- assign o = p.metafields.custom.occasion.value -%}
+          {%- if g != blank or s != blank or o != blank -%}
+            <h3 style="font-size:1.5rem;margin:18px 0 0">When to wear it</h3>
+            <ul class="mgx-chips">
+              {%- if g != blank -%}<li>For {{ g | downcase }}</li>{%- endif -%}
+              {%- if s != blank -%}<li>{{ s }}</li>{%- endif -%}
+              {%- if o != blank -%}<li>{{ o }}</li>{%- endif -%}
+            </ul>
+          {%- endif -%}
+        </section>
+      {%- endif -%}
+
+      {%- assign faq = p.metafields.custom.faq_json.value -%}
+      {%- if faq != blank -%}
+        <section class="mgx-block mgx-faq" aria-labelledby="mgx-faq">
+          <h2 id="mgx-faq">Questions</h2>
+          {%- for f in faq limit: 6 -%}
+            <details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
+          {%- endfor -%}
+        </section>
+        <script type="application/ld+json">
+          {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{%- for f in faq limit: 6 -%}{"@type":"Question","name":{{ f.q | json }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | json }}}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]}
+        </script>
+      {%- endif -%}
+
+      {%- assign rel = p.metafields.custom.recommended_alternative.value -%}
+      {%- if rel != blank -%}
+        <section class="mgx-block" aria-labelledby="mgx-rel">
+          <h2 id="mgx-rel">You might also like</h2>
+          <ul class="mgx-rel">
+            {%- for r in rel limit: 4 -%}
+              {%- if localization.country.iso_code == 'US' and us_off contains r.handle -%}{%- continue -%}{%- endif -%}
+              <li><a href="{{ r.url }}">
+                {%- if r.featured_image -%}{{ r.featured_image | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200,400', sizes: '(min-width: 750px) 200px, 45vw', alt: r.featured_image.alt }}{%- endif -%}
+                <span>{{ r.title | escape }}</span><small>{{ r.price | money }}</small>
+              </a></li>
+            {%- endfor -%}
+          </ul>
+        </section>
+      {%- endif -%}
+
+      {%- if page_body != blank -%}
+        <details class="mgx-block mgx-more">
+          <summary>More about MAGYX No. {{ no }} and {{ insp }}</summary>
+          <div class="rte">{{ page_body }}</div>
+        </details>
+      {%- endif -%}
+
+      <p class="mgx-links"><a href="{{ p.url }}">See full product details</a><a href="/pages/smells-like">All smells-like matches</a></p>
+      <p class="mgx-disclaimer">MAGYX is not affiliated with {{ p.metafields.custom.nuta.value | default: 'the brands we name' }} or any brand we name. We use the names only to describe the scent. Trademarks belong to their owners.</p>
+
+      {%- if v.available -%}
+        <div class="mgx-sticky" data-mgx-sticky aria-hidden="true">
+          <div class="mgx-sticky__t"><b>MAGYX No. {{ no }}</b>{{ v.price | money }}</div>
+          <button type="button" class="button button--primary" data-mgx-sticky-btn tabindex="-1">Add to cart</button>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{%- if p != blank and hide_p == false -%}
+<script>
+  (function () {
+    var form = document.querySelector('[data-mgx-atc]');
+    if (!form) return;
+    var btn = form.querySelector('button');
+    form.addEventListener('submit', function (e) {
+      if (!window.fetch) return;
+      e.preventDefault();
+      btn.disabled = true; btn.textContent = 'Adding...';
+      fetch((window.Shopify && Shopify.routes ? Shopify.routes.root : '/') + 'cart/add.js', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ items: [{ id: Number(form.id.value), quantity: 1 }] })
+      }).then(function (r) { if (!r.ok) throw r; return r.json(); })
+        .then(function () { window.location.href = '{{ routes.cart_url }}'; })
+        .catch(function () { form.submit(); });
+    });
+    var sticky = document.querySelector('[data-mgx-sticky]');
+    if (sticky && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        var on = !es[0].isIntersecting && es[0].boundingClientRect.top < 0;
+        sticky.classList.toggle('is-on', on); sticky.setAttribute('aria-hidden', on ? 'false' : 'true');
+        sticky.querySelector('button').tabIndex = on ? 0 : -1;
+      }).observe(form);
+      sticky.querySelector('[data-mgx-sticky-btn]').addEventListener('click', function () { form.requestSubmit ? form.requestSubmit() : form.submit(); });
+    }
+  })();
+</script>
+{%- endif -%}
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":{{ shop.url | append: routes.root_url | json }}},{"@type":"ListItem","position":2,"name":"Smells like","item":{{ shop.url | append: '/pages/smells-like' | json }}},{"@type":"ListItem","position":3,"name":{{ page.title | json }},"item":{{ shop.url | append: page.url | json }}}]}</script>
+
+
+{%- if localization.country.iso_code == 'US' -%}
+<script>
+  (function () {
+    var off = {{ us_off | json }};
+    document.querySelectorAll('.mgx-more a[href*="/products/"]').forEach(function (a) {
+      var h = (a.getAttribute('href') || '').split('?')[0].split('/products/')[1];
+      if (off.indexOf(h) === -1) return;
+      var li = a.closest('li');
+      if (li) { li.remove(); } else { a.replaceWith.apply(a, Array.prototype.slice.call(a.childNodes)); }
+    });
+  })();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "MAGYX smells-like",
+  "tag": "section",
+  "class": "section",
+  "settings": []
+}
+{% endschema %}

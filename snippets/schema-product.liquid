@@ -46,6 +46,9 @@ Namespace/key can be changed below.
       "availability": "https://schema.org/{% if v.available %}InStock{% else %}OutOfStock{% endif %}",
       "itemCondition": "https://schema.org/NewCondition",
       "sku": {{ v.sku | default: v.id | json }},
+      {%- if v.sku != blank %}"mpn": {{ v.sku | json }},{% endif -%}
+      {%- assign mgx_bc = v.barcode | strip -%}{%- assign mgx_bc_digits = mgx_bc | remove: "0" | remove: "1" | remove: "2" | remove: "3" | remove: "4" | remove: "5" | remove: "6" | remove: "7" | remove: "8" | remove: "9" -%}
+      {%- if mgx_bc.size == 13 and mgx_bc_digits == blank %}"gtin13": {{ mgx_bc | json }},{% endif -%}
       "shippingDetails": [
         {%- for cc in mgx_ship_countries -%}
         {
