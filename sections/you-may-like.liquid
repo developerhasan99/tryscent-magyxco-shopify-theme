@@ -52,9 +52,9 @@
                   class="w-full h-full object-cover">
               </a>
               {% if product.metafields.custom.inspiration.value != blank %}
-                <p class="text-xs text-gray-500 m-0 mb-1 line-clamp-1">Inspired by: {{ product.metafields.custom.inspiration.value.name }}</p>
+                <p class="text-xs text-gray-500 m-0 mb-1">Inspired by: {{ product.metafields.custom.inspiration.value.name }}</p>
               {% endif %}
-              <div class="text-sm font-semibold m-0 mb-2 line-clamp-1">
+              <div class="text-sm font-semibold m-0 mb-2">
                 <a class="text-black no-underline" href="{{ product.url }}">{{ product.title }}</a>
               </div>
               <div class="flex items-center gap-2 mb-2">

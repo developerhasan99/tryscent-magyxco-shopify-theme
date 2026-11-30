@@ -592,3 +592,16 @@
 .pm-scope .pm-card .pm-card__title.pm-card__title{-webkit-line-clamp:4}
 .pm-scope .pm-card .pm-card__meta.pm-dmeta{display:flex;-webkit-line-clamp:unset;overflow:visible}
 .pm-scope .pm-card .pm-card__meta .pm-dmeta__text.pm-dmeta__text{-webkit-line-clamp:2;line-height:15px}
+
+
+/* 30 Nov: no cut-off product titles or "Inspired by" lines on cards; let them wrap */
+.pm-scope .pm-card .pm-card__title.pm-card__title,
+.pm-scope .pm-card__title,
+.pm-scope .product-card-wrapper .card__heading a,
+.inspiration_heading {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
+  white-space: normal;
+}

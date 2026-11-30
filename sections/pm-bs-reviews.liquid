@@ -28,7 +28,7 @@
       <h2 class="pm-h2 pm-reviews__heading">{{ section.settings.heading }}</h2>
       {%- if section.settings.review_text != blank -%}
         <div class="pm-reviews__rating">
-          {% render 'pm-stars', rating: 4.9, size: 12 %}
+          {% render 'pm-stars', rating: 4.3, size: 12 %}
           <span class="pm-small pm-muted">{{ section.settings.review_text }}</span>
         </div>
       {%- endif -%}
@@ -289,7 +289,7 @@
         "id": "review_text",
         "label": "Review Text",
         "info": "Shown next to the stars in the header.",
-        "default": "Rated 4.9 by customers"
+        "default": "Rated 4.3 on Trustpilot"
       },
       {
         "type": "text",

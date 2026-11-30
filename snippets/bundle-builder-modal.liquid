@@ -152,7 +152,7 @@
                     class="mgx-bb-badge"></span>
                 </span>
                 <div class="text-left flex flex-col gap-1 mr-auto">
-                  <div class="my-0 font-bold text-base leading-tight text-black line-clamp-1" x-text="product.name"></div>
+                  <div class="my-0 font-bold text-base leading-tight text-black" x-text="product.name"></div>
                   <div class="mgx-bb-chips" x-show="$store.bundleBuilder.chips(product).length">
                     <template x-for="chip in $store.bundleBuilder.chips(product)" :key="chip">
                       <span class="mgx-bb-chip" x-text="chip"></span>
