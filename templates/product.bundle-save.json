@@ -164,6 +164,7 @@
       ],
       "settings": {
         "bundle_handle": "bundle-and-save",
+        "collection": "best-sellers",
         "bottle_size": "50ml",
         "pricing_mode": "bundle_product",
         "bottle_property": "Bottle",
@@ -209,8 +210,7 @@
         "review_interval": 5,
         "verified_label": "Verified purchase",
         "guarantee_heading": "Try it for 60 days, risk-free",
-        "guarantee_text": "<p>Not convinced? Send your order back within 60 days and get your money back. Fewer than 0.5% of buyers use our money-back guarantee.</p>",
-        "collection": "best-sellers"
+        "guarantee_text": "<p>Not convinced? Send your order back within 60 days and get your money back. Fewer than 0.5% of buyers use our money-back guarantee.</p>"
       }
     },
     "pm_bs_ugc_grid": {
@@ -227,7 +227,7 @@
           "type": "video",
           "settings": {
             "video": "shopify://files/videos/magyx_co_english_only_SergioG_SmelLikeAven_dd25bb7b.mp4",
-            "product": "no-288"
+            "product": "creed-aventus-dupe"
           }
         },
         "video_mx_3": {
@@ -1210,21 +1210,13 @@
     },
     "pm_bs_review_cards": {
       "type": "pm-bs-review-cards",
-      "settings": {
-        "color_scheme": "scheme-1",
-        "rating_text": "Excellent 4.68/5",
-        "heading": "Turn heads everywhere you go",
-        "subheading": "From subtle glances to bold compliments",
-        "padding_top": 80,
-        "padding_bottom": 80
-      },
       "blocks": {
         "card_1": {
           "type": "card",
           "settings": {
             "video": "shopify://files/videos/magyx_co_english_only_OliwiaT_SmelLikeGood_6f9396e5.mp4",
-            "author": "Oliwia T.",
             "quote": "No. 461 is exactly what I was looking for. I reach for it all the time, and this is how I'll buy perfume from now on.",
+            "author": "Oliwia T.",
             "rating": 5,
             "tag_1": "Great value",
             "tag_2": "A scent for every mood"
@@ -1234,9 +1226,9 @@
           "type": "card",
           "settings": {
             "video": "shopify://files/videos/magyx_co_english_only_SergioG_SmelLikeAven_dd25bb7b.mp4",
-            "author": "Sergio G.",
             "headline": "Smells just like Aventus",
             "quote": "I love Creed Aventus, but not the price or how fast it fades. No. 288 smells just like it, and the price is way lower. Try them, they absolutely rock.",
+            "author": "Sergio G.",
             "rating": 5,
             "tag_1": "Spot-on scent",
             "tag_2": "Lower price"
@@ -1246,9 +1238,9 @@
           "type": "card",
           "settings": {
             "video": "shopify://files/videos/magyx_co_english_only_RiiaK_SmelLikeBorn_07b902ed.mp4",
-            "author": "Riia K.",
             "headline": "Why pay Valentino prices?",
             "quote": "This smells just like Born in Roma, for 90% less than retail.",
+            "author": "Riia K.",
             "rating": 5,
             "tag_1": "Spot-on scent",
             "tag_2": "90% less"
@@ -1258,9 +1250,9 @@
           "type": "card",
           "settings": {
             "video": "shopify://files/videos/magyx_co_english_only_AllieK_SmelLikeBlac_ce4e6748.mp4",
-            "author": "Allie K.",
             "headline": "You'd never know",
             "quote": "They smell like all our favourite perfumes at a fraction of the price, so good you'd never know. I can switch up my scent any time and never have to ration it.",
+            "author": "Allie K.",
             "rating": 5,
             "tag_1": "Smells amazing",
             "tag_2": "No rationing"
@@ -1273,7 +1265,15 @@
         "card_3",
         "card_4"
       ],
-      "disabled": true
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-1",
+        "rating_text": "Excellent 4.68/5",
+        "heading": "Turn heads everywhere you go",
+        "subheading": "From subtle glances to bold compliments",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
     },
     "pm_bs_reviews": {
       "type": "pm-bs-reviews",
@@ -1693,6 +1693,7 @@
         "review_31",
         "review_32"
       ],
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-1",
         "heading": "Loved by 10,000+ Customers",
@@ -1705,8 +1706,7 @@
         "loading_text": "Loading reviews...",
         "padding_top": 80,
         "padding_bottom": 80
-      },
-      "disabled": true
+      }
     }
   },
   "order": [
