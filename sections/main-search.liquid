@@ -160,6 +160,7 @@
         {%- endif -%}
       {%- endif -%}
     </div>
+    {%- render 'mgx-price-compare', inline: true -%}
     {%- if search.performed -%}
       {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' and search.filters != empty
       -%}
