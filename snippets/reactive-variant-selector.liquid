@@ -20,7 +20,10 @@
   {% comment %} Variant Selector {% endcomment %}
   <div id="atc_scroll_target" class="flex justify-between items-center mb-3 !mt-6">
     <h2 class="m-0 text-base font-semibold">Choose size:</h2>
+    {%- assign mgx_has100 = false -%}{%- for v in product.variants -%}{%- if v.title contains '100' -%}{%- assign mgx_has100 = true -%}{%- endif -%}{%- endfor -%}
+    {%- if mgx_has100 -%}
     <div class="text-sm italic text-gray-500">100 ml - chosen by 8 out of 10 customers</div>
+    {%- endif -%}
   </div>
 
   {%- comment -%}
@@ -84,7 +87,7 @@
         data-afterpay-price="{{ variant.price |  divided_by: 4 |  money }}"
         data-compare-price="{{ variant.compare_at_price | money }}">
         <div class="text-sm font-semibold">{{ variant.title }}</div>
-        {% if variant.title contains '50' %}
+        {% if variant.title contains '50' and mgx_pop_done != true %}{% assign mgx_pop_done = true %}
           <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] mgx-badge-amber px-2 py-0.5 whitespace-nowrap">Most Popular</span>
         {% endif %}
         {% if variant.title contains '100' %}
