@@ -184,7 +184,7 @@
         {{ size }} Eau de Parfum, 21% perfume oil, lasts {{ longevity }}.
       </p>
 
-      {%- if p.metafields.custom.agent_compare_table != blank or p.metafields.custom.agent_compare_next != blank -%}
+      {%- if p.metafields.custom.agent_compare_table != blank or p.metafields.custom.agent_compare_next != blank or p.metafields.custom.agent_compare_preview != blank -%}
       <section class="mgx-block">{%- render 'mgx-fact-card', p: p, full: true -%}</section>
       {%- else -%}
       <section class="mgx-block" aria-labelledby="mgx-cmp">

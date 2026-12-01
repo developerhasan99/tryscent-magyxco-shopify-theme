@@ -34,7 +34,10 @@
   assign fc_top = p.metafields.custom.top_notes_text.value
   assign fc_heart = p.metafields.custom.heart_notes_text.value
   assign fc_base = p.metafields.custom.base_notes_text.value
-  assign fc_cmp = p.metafields.custom.agent_compare_next.value
+  assign fc_cmp = p.metafields.custom.agent_compare_preview.value
+  if fc_cmp == blank
+    assign fc_cmp = p.metafields.custom.agent_compare_next.value
+  endif
   if fc_cmp == blank
     assign fc_cmp = p.metafields.custom.agent_compare_table.value
   endif
@@ -153,7 +156,7 @@
       </div>
       {%- endif -%}
     </div>
-    <p class="fn">Other prices are approximate US retail, checked {{ fc_cmp.checked | default: 'Dec 2026' }}. EDP = Eau de Parfum, EDT = Eau de Toilette. Not affiliated with these brands.</p>
+    {%- assign fc_mkt = fc_cmp.market | default: fc_cmp.original.market | default: 'US' -%}<p class="fn">Other prices are approximate {% if fc_mkt == 'GB' %}UK{% elsif fc_mkt == 'AU' %}Australian{% else %}US{% endif %} retail, checked {{ fc_cmp.checked | default: 'Dec 2026' }}. EDP = Eau de Parfum, EDT = Eau de Toilette. Not affiliated with these brands.</p>
   </div>
 {%- elsif reviews_only -%}
   <div class="mgx-cmp mgx-rw" data-src="{{ 'mgx-reviews-wall.json' | asset_url }}" data-total="759">
