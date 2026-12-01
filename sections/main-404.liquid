@@ -21,3 +21,99 @@
     {{ 'general.continue_shopping' | t }}
   </a>
 </div>
+
+{%- comment -%} MAGYX: scents not sold in this country keep the 404 status but show a note and close matches. request.path is /404 here, so the browser path picks the group. (SEO batch 6, 1 Dec) {%- endcomment -%}
+<style>
+  .mgx-404{max-width:640px;margin:0 auto;padding:32px 16px 8px;text-align:center}
+  .mgx-404 h2{font-size:1.5rem;margin:0 0 8px}
+  .mgx-404 p{margin:0 0 20px}
+  .mgx-404 ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .mgx-404 a{display:flex;align-items:center;gap:12px;min-height:44px;padding:10px 14px;border:1px solid rgba(0,0,0,.15);border-radius:10px;text-decoration:none;color:inherit;text-align:left}
+  .mgx-404 img{width:48px;height:48px;object-fit:cover;border-radius:6px;flex:none}
+</style>
+<div class="mgx-404s">
+  <div class="mgx-404" data-mgx-keys="myslf|no-367" hidden>
+    <h2>This scent isn't available in your country</h2>
+    <p>These MAGYX scents are close matches and ship to you:</p>
+    <ul>
+      {%- assign mgx_list = 'y-dupe-no-283,bleu-de-chanel-dupe-no-252,born-in-roma-uomo-dupe-no-360' | split: ',' -%}
+      {%- for h in mgx_list -%}
+        {%- assign ap = all_products[h] -%}
+        {%- if ap != blank and ap.available -%}
+          <li><a href="{{ ap.url }}">{%- if ap.featured_image != blank -%}{{ ap.featured_image | image_url: width: 96 | image_tag: width: 48, height: 48, loading: 'lazy', alt: '' }}{%- endif -%}<span>{{ ap.title | escape }}</span></a></li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+  <div class="mgx-404" data-mgx-keys="musc-noir|black-musk|no-457" hidden>
+    <h2>This scent isn't available in your country</h2>
+    <p>These MAGYX scents are close matches and ship to you:</p>
+    <ul>
+      {%- assign mgx_list = 'black-opium-dupe-no-132,good-girl-dupe-no-461,baccarat-rouge-540-dupe-no-466' | split: ',' -%}
+      {%- for h in mgx_list -%}
+        {%- assign ap = all_products[h] -%}
+        {%- if ap != blank and ap.available -%}
+          <li><a href="{{ ap.url }}">{%- if ap.featured_image != blank -%}{{ ap.featured_image | image_url: width: 96 | image_tag: width: 48, height: 48, loading: 'lazy', alt: '' }}{%- endif -%}<span>{{ ap.title | escape }}</span></a></li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+  <div class="mgx-404" data-mgx-keys="cherie|no-082" hidden>
+    <h2>This scent isn't available in your country</h2>
+    <p>These MAGYX scents are close matches and ship to you:</p>
+    <ul>
+      {%- assign mgx_list = 'miss-dior-rose-n-roses-dupe-no-84,la-vie-est-belle-dupe-no-101,chance-dupe-no-6' | split: ',' -%}
+      {%- for h in mgx_list -%}
+        {%- assign ap = all_products[h] -%}
+        {%- if ap != blank and ap.available -%}
+          <li><a href="{{ ap.url }}">{%- if ap.featured_image != blank -%}{{ ap.featured_image | image_url: width: 96 | image_tag: width: 48, height: 48, loading: 'lazy', alt: '' }}{%- endif -%}<span>{{ ap.title | escape }}</span></a></li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+  <div class="mgx-404" data-mgx-keys="lady-million|no-023" hidden>
+    <h2>This scent isn't available in your country</h2>
+    <p>These MAGYX scents are close matches and ship to you:</p>
+    <ul>
+      {%- assign mgx_list = 'rabanne-fame-dupe-no-498,very-good-girl-dupe-no-404,scandal-dupe-no-192' | split: ',' -%}
+      {%- for h in mgx_list -%}
+        {%- assign ap = all_products[h] -%}
+        {%- if ap != blank and ap.available -%}
+          <li><a href="{{ ap.url }}">{%- if ap.featured_image != blank -%}{{ ap.featured_image | image_url: width: 96 | image_tag: width: 48, height: 48, loading: 'lazy', alt: '' }}{%- endif -%}<span>{{ ap.title | escape }}</span></a></li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+  <div class="mgx-404" data-mgx-keys="ocean-di-gioia|no-191" hidden>
+    <h2>This scent isn't available in your country</h2>
+    <p>These MAGYX scents are close matches and ship to you:</p>
+    <ul>
+      {%- assign mgx_list = 'light-blue-dupe-no-272,armani-si-dupe-no-129,chance-dupe-no-6' | split: ',' -%}
+      {%- for h in mgx_list -%}
+        {%- assign ap = all_products[h] -%}
+        {%- if ap != blank and ap.available -%}
+          <li><a href="{{ ap.url }}">{%- if ap.featured_image != blank -%}{{ ap.featured_image | image_url: width: 96 | image_tag: width: 48, height: 48, loading: 'lazy', alt: '' }}{%- endif -%}<span>{{ ap.title | escape }}</span></a></li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+  <div class="mgx-404" data-mgx-keys="white-night|nuit-blanche|no-197" hidden>
+    <h2>This scent isn't available in your country</h2>
+    <p>These MAGYX scents are close matches and ship to you:</p>
+    <ul>
+      {%- assign mgx_list = 'black-opium-dupe-no-132,black-opium-illicit-green-dupe-no-481,libre-dupe-no-34' | split: ',' -%}
+      {%- for h in mgx_list -%}
+        {%- assign ap = all_products[h] -%}
+        {%- if ap != blank and ap.available -%}
+          <li><a href="{{ ap.url }}">{%- if ap.featured_image != blank -%}{{ ap.featured_image | image_url: width: 96 | image_tag: width: 48, height: 48, loading: 'lazy', alt: '' }}{%- endif -%}<span>{{ ap.title | escape }}</span></a></li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+<script>
+(function(){var p=location.pathname.toLowerCase();if(p.indexOf('/products/')<0)return;var seg=p.split('/products/').pop().replace(/\/$/,'');
+document.querySelectorAll('.mgx-404[data-mgx-keys]').forEach(function(d){if(d.dataset.done)return;var ks=d.getAttribute('data-mgx-keys').split('|');
+for(var i=0;i<ks.length;i++){var k=ks[i];var hit=k.indexOf('no-')===0?(seg.slice(-k.length)===k):(seg.indexOf(k)>-1);
+if(hit&&!document.querySelector('.mgx-404:not([hidden])')){d.hidden=false;var t=document.querySelector('.template-404');if(t)t.style.display='none';break;}}});})();
+</script>

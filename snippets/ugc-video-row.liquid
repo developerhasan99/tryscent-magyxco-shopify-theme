@@ -1,3 +1,5 @@
+{%- assign mgx_ugc_utique = false -%}{%- if product != blank -%}{%- if product.handle contains 'utique' or product.title contains 'UTIQUE' -%}{%- assign mgx_ugc_utique = true -%}{%- endif -%}{%- endif -%}
+{%- unless mgx_ugc_utique -%}
 {% comment %}
   Product page UGC video row: block 'ugc_videos' of main-product, after the
   theessencevault.co.uk product page. Up to three clips in one row, each
@@ -220,7 +222,7 @@
                   <img
                     class="ugc-row__product-thumb"
                     src="{{ clip_product.featured_image | image_url: width: 132 }}"
-                    alt=""
+                  alt="{{ clip_title | default: clip_product.title | escape }}"
                     width="44"
                     height="44"
                     loading="lazy">
@@ -298,3 +300,5 @@
     UGC videos: add clips in the block settings (Video 1 to 3). Without clips the row does not show in the store.
   </div>
 {%- endif -%}
+
+{%- endunless -%}

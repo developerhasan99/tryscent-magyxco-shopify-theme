@@ -412,6 +412,7 @@
                   {{- block.settings.text -}}
                 </p>
               {%-  when 'custom_rating_text' -%}
+                {%- if product.handle contains 'utique' or product.title contains 'UTIQUE' -%}{%- continue -%}{%- endif -%}
                 <div class="flex gap-1 items-center" {{ block.shopify_attributes }}>
                   <img src="{{ 'rating-stars.svg' |  asset_url }}" alt="*****" height="16" width="80">
                   <div class="leading-snug tracking-normal">

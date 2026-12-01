@@ -96,7 +96,13 @@
               sizes="100vw"
             >
           {%- endif -%}
-          {{ hero_desktop | image_url: width: 1920 | image_tag: widths: '750, 1100, 1440, 1920, 2880', sizes: '100vw', class: 'pm-hero__img', loading: 'eager', fetchpriority: 'high' }}
+          {%- liquid
+            assign hero_alt = hero_desktop.alt
+            if hero_alt == blank
+              assign hero_alt = section.settings.title | default: 'MAGYX Eau de Parfum 50 ml' | strip
+            endif
+          -%}
+          {{ hero_desktop | image_url: width: 1920 | image_tag: alt: hero_alt, widths: '750, 1100, 1440, 1920, 2880', sizes: '100vw', class: 'pm-hero__img', loading: 'eager', fetchpriority: 'high' }}
         </picture>
       {%- endif -%}
       <div class="pm-hero__overlay" aria-hidden="true"></div>

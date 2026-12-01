@@ -1,3 +1,5 @@
+{%- assign mgx_is_utique = false -%}{%- if product != blank -%}{%- if product.handle contains 'utique' or product.title contains 'UTIQUE' -%}{%- assign mgx_is_utique = true -%}{%- endif -%}{%- endif -%}
+{%- unless mgx_is_utique -%}
 {{ 'fmx-base.css' | asset_url | stylesheet_tag }}
 {{ 'fmx-s-stacks-up.css' | asset_url | stylesheet_tag }}
 {%- style -%}
@@ -90,6 +92,7 @@
 </div>
 </div>
 
+{%- endunless -%}
 {% schema %}
   {
     "name": "FM Comparison (test)",

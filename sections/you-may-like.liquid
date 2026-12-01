@@ -31,7 +31,11 @@
     </div>
     <div class="swiper" id="you-may-like-swiper">
       <div class="swiper-wrapper">
-        {% for product in section.settings.collection.products limit: 5 %}
+        {%- assign mgx_cur_id = product.id | default: 0 -%}
+        {%- assign mgx_shown = 0 -%}
+        {% for product in section.settings.collection.products limit: 7 %}
+          {%- if product.id == mgx_cur_id or mgx_shown >= 5 -%}{%- continue -%}{%- endif -%}
+          {%- assign mgx_shown = mgx_shown | plus: 1 -%}
           {% assign selected_variant = product.selected_or_first_available_variant %}
           {% for variant in product.variants %}
             {% if variant.title contains '100' %}
@@ -59,7 +63,7 @@
               </div>
               <div class="flex items-center gap-2 mb-2">
                 <span class="text-sm font-bold text-gray-900">{{ product.price | money }}</span>
-                <span class="text-xs text-gray-400 line-through">{{ product.compare_at_price | money }}</span>
+                {%- if product.compare_at_price > product.price -%}<span class="text-xs text-gray-400 line-through">{{ product.compare_at_price | money }}</span>{%- endif -%}
               </div>
               {% comment %} Add to cart form {% endcomment %}
               <product-form

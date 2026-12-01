@@ -1,0 +1,14 @@
+{%- comment -%} MAGYX: Shopify default robots rules, plus pointers for AI agents (SEO batch 6, 1 Dec). Rollback = delete this file. {%- endcomment -%}
+{% for group in robots.default_groups %}
+  {{- group.user_agent }}
+
+  {%- for rule in group.rules -%}
+    {{ rule }}
+  {%- endfor -%}
+
+  {%- if group.sitemap != blank %}
+    {{ group.sitemap }}
+  {%- endif %}
+{% endfor %}
+# AI agents: product catalog map at https://www.magyx.co/pages/ai-catalog-map
+# Agentic discovery sitemap: https://www.magyx.co/sitemap_agentic_discovery.xml

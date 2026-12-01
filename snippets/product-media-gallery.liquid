@@ -11,6 +11,7 @@
 
 <div class="sticky top-6">
   <div class="flex -mx-[15px] md:mx-0">
+    {%- unless product.handle contains 'utique' or product.title contains 'UTIQUE' -%}
     <div
       class="doftmatch-tooltip absolute top-1 left-1 z-10 mgx-badge-amber px-2 py-1 text-sm"
       tabindex="0"
@@ -23,6 +24,7 @@
         Based on verified customer ratings of scent similarity.
       </span>
     </div>
+    {%- endunless -%}
     <div id="productSwiper-{{ section.id }}" class="swiper {% unless product.template_suffix == 'draft-three' %}md:w-[calc(100%-144px)]{% endunless %}">
       {%- assign mgx_n = 0 -%}<div class="swiper-wrapper">
         {% if product.tags contains "local_image" %}

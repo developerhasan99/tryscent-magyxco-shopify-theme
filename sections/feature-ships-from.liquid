@@ -1,3 +1,5 @@
+{%- assign mgx_is_utique = false -%}{%- if product != blank -%}{%- if product.handle contains 'utique' or product.title contains 'UTIQUE' -%}{%- assign mgx_is_utique = true -%}{%- endif -%}{%- endif -%}
+{%- unless mgx_is_utique -%}
 {%- style -%}
   .section-{{ section.id }}-padding {
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
@@ -115,6 +117,7 @@
   </div>
 </div>
 
+{%- endunless -%}
 {% schema %}
   {
     "name": "Features Ships from",
