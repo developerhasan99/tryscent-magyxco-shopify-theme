@@ -40,7 +40,12 @@
 
 <div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
   {%- paginate collection.products by section.settings.products_per_page -%}
-    {% comment %} Sort is the first tabbable element when filter type is vertical {% endcomment %}
+    {%- comment -%}
+      Vertical layout: search, product count and sort share one toolbar row above the sidebar and grid
+      (styles in assets/mgx-seo-collection.css, .mgx-toolbar). Search comes first in the row; sort stays
+      the first tabbable filter control.
+    {%- endcomment -%}
+    {%- if section.settings.filter_type == 'vertical' -%}<div class="mgx-toolbar page-width">{%- endif -%}
     {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' -%}
       <facet-filters-form class="facets facets-vertical-sort page-width small-hide">
         <form class="facets-vertical-form" id="FacetSortForm">
@@ -98,6 +103,7 @@
     {%- if section.settings.enable_search and section.settings.filter_type == 'vertical' -%}
       {% render 'collection-search', st: section.settings, section_id: section.id %}
     {%- endif -%}
+    {%- if section.settings.filter_type == 'vertical' -%}</div>{%- endif -%}
 
     <div class="{% if section.settings.filter_type == 'vertical' %} facets-vertical page-width{% endif %}">
       {%- if section.settings.filter_type == 'vertical' -%}

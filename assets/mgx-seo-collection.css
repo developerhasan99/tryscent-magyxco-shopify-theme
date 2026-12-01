@@ -11,32 +11,60 @@
 .mgx-seo h3 { font-size: 1.7rem; margin: 2rem 0 .6rem; }
 .mgx-seo a { color: inherit; }
 
-/* Breadcrumb, heading, intro */
-.mgx-seo__crumbs ol { display: flex; gap: .6rem; list-style: none; margin: 0 0 1.2rem; padding: 0; font-size: 1.3rem; color: var(--seo-muted); }
-.mgx-seo__crumbs li + li::before { content: "›"; margin-right: .6rem; }
+/* Collection header: breadcrumb > H1 > lead > read more > trust facts > shop-by chips.
+   px on purpose: the theme's root font size differs per template. */
+.mgx-seo-head { display: flex; flex-direction: column; }
+.mgx-seo__crumbs ol { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 14px; padding: 0; font-size: 13px; line-height: 1.4; color: var(--seo-muted); }
+.mgx-seo__crumbs li + li::before { content: "/"; margin-right: 6px; opacity: .6; }
 .mgx-seo__crumbs a { text-decoration: none; }
-.mgx-seo__h1 { font-size: clamp(2.6rem, 3.2vw, 3.8rem); line-height: 1.1; margin: 0 0 .8rem; }
-.mgx-seo__lead { font-size: 1.6rem; margin: 0 0 .6rem; max-width: 80rem; }
-.mgx-seo__more summary { cursor: pointer; text-decoration: underline; font-size: 1.4rem; list-style: none; }
+.mgx-seo__crumbs a:hover { color: var(--seo-ink); text-decoration: underline; }
+.mgx-seo__h1 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.15; letter-spacing: -.01em; margin: 0 0 10px; max-width: 22ch; }
+.mgx-seo__lead { font-size: 16px; line-height: 1.55; color: #3d3d3d; margin: 0; max-width: 62ch; }
+.mgx-seo__more { margin-top: 6px; max-width: 62ch; }
+.mgx-seo__more summary { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; list-style: none; font-size: 14px; font-weight: 600; color: var(--seo-ink); text-decoration: underline; text-underline-offset: 3px; }
 .mgx-seo__more summary::-webkit-details-marker { display: none; }
-.mgx-seo__more[open] summary { margin-bottom: .8rem; }
-.mgx-seo__more .rte { max-width: 80rem; font-size: 1.5rem; }
+.mgx-seo__more summary::after { content: "+"; text-decoration: none; display: inline-block; }
+.mgx-seo__more[open] summary::after { content: "\2212"; }
+.mgx-seo__more .rte { margin-top: 8px; font-size: 15px; line-height: 1.6; color: #3d3d3d; }
+.mgx-seo__more .rte p { margin: 0 0 8px; }
 
-/* Swipe rows: CSS scroll snap, every item stays in the page code */
+/* Trust facts: plain text with a check, they inform rather than invite a click */
+.mgx-seo__stats { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; margin: 20px 0 0; padding: 0; }
+.mgx-seo__stat { position: relative; }
+.mgx-seo__stat button { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--seo-ink); cursor: help; }
+.mgx-seo__stat button:hover,
+.mgx-seo__stat button:focus-visible { text-decoration: underline dotted; text-underline-offset: 3px; }
+.mgx-seo__stat svg { flex: none; color: #2e7d32; }
+.mgx-seo__tip { position: absolute; z-index: 5; top: calc(100% + 8px); left: 0; width: 260px; padding: 10px 12px; font-size: 13px; line-height: 1.45; background: var(--seo-ink); color: #fff; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.15); opacity: 0; visibility: hidden; transition: opacity .15s; pointer-events: none; }
+.mgx-seo__stat:hover .mgx-seo__tip,
+.mgx-seo__stat:focus-within .mgx-seo__tip { opacity: 1; visibility: visible; }
+
+/* Shop-by chips: one line, scrolls instead of wrapping */
+.mgx-seo__shopby { display: flex; align-items: center; gap: 14px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--seo-line); min-width: 0; }
+.mgx-seo__shopby-label { flex: none; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--seo-muted); }
+.mgx-seo__chips { display: flex; gap: 8px; list-style: none; margin: 0; padding: 2px 0; min-width: 0; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.mgx-seo__chips::-webkit-scrollbar { display: none; }
+.mgx-seo__chips > li { flex: none; scroll-snap-align: start; }
+.mgx-seo__chip { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border: 1px solid #d4d4d4; border-radius: 99px; font-size: 14px; color: var(--seo-ink); text-decoration: none; white-space: nowrap; transition: border-color .15s, background .15s, color .15s; }
+.mgx-seo__chip:hover { border-color: var(--seo-ink); }
+.mgx-seo__chip:focus-visible { outline: 2px solid var(--seo-ink); outline-offset: 2px; }
+
+@media (max-width: 749px) {
+  .mgx-seo__crumbs ol { margin-bottom: 10px; }
+  .mgx-seo__lead { font-size: 15px; }
+  /* two tidy columns instead of a ragged wrap */
+  .mgx-seo__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin-top: 16px; }
+  .mgx-seo__stat:nth-child(even) .mgx-seo__tip { left: auto; right: 0; }
+  .mgx-seo__tip { width: min(260px, 80vw); }
+  /* chips bleed to the screen edge so the scroll is obvious */
+  .mgx-seo__shopby { flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 18px; padding-top: 16px; }
+  .mgx-seo__chips { width: calc(100% + 3rem); margin-inline: -1.5rem; padding-inline: 1.5rem; scroll-padding-inline: 1.5rem; }
+}
+
+/* Swipe rows (bottom section): CSS scroll snap, every item stays in the page code */
 .mgx-seo__row { display: flex; gap: 1rem; margin: 1.6rem 0 0; padding: 0 0 .4rem; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .mgx-seo__row::-webkit-scrollbar { display: none; }
 .mgx-seo__row > * { flex: 0 0 auto; scroll-snap-align: start; }
-
-/* Trust stats with their full sentence on hover and on tap (focus) */
-.mgx-seo__stat { position: relative; }
-.mgx-seo__stat button { font: inherit; font-size: 1.3rem; font-weight: 600; padding: .8rem 1.4rem; border: 1px solid var(--seo-line); border-radius: 99px; background: var(--seo-soft); color: inherit; cursor: help; }
-.mgx-seo__tip { position: absolute; z-index: 5; top: calc(100% + .6rem); left: 0; width: 26rem; padding: 1rem 1.2rem; font-size: 1.3rem; line-height: 1.45; background: var(--seo-ink); color: #fff; border-radius: .8rem; opacity: 0; visibility: hidden; transition: opacity .15s; }
-.mgx-seo__stat:hover .mgx-seo__tip,
-.mgx-seo__stat:focus-within .mgx-seo__tip { opacity: 1; visibility: visible; }
-.mgx-seo__stats { overflow: visible; flex-wrap: wrap; }
-@media (max-width: 749px) {
-  .mgx-seo__stats { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 9rem; margin-bottom: -9rem; } /* room for the tip inside the scroller */
-}
 
 /* Pill links (quick links, related collections) */
 .mgx-seo__pill { display: inline-block; padding: .8rem 1.6rem; border: 1px solid var(--seo-ink); border-radius: 99px; font-size: 1.4rem; text-decoration: none; white-space: nowrap; }
@@ -82,3 +110,41 @@
 .mgx-seo__panel table { border-collapse: collapse; width: 100%; font-size: 1.4rem; }
 .mgx-seo__panel th, .mgx-seo__panel td { text-align: left; padding: .8rem 1rem; border-bottom: 1px solid var(--seo-line); }
 .mgx-seo__panel .mgx-seo__table-wrap { overflow-x: auto; }
+
+/* Grid toolbar (vertical filter layout of main-collection-product-grid): search left, count + sort right,
+   one row with a divider, so it lines up with the sidebar and grid below instead of floating. */
+.mgx-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 4px; padding-bottom: 16px; margin-bottom: 24px; border-bottom: 1px solid #e6e6e6; }
+.mgx-toolbar > .page-width { max-width: none; margin: 0; padding: 0; }
+.mgx-toolbar .mgx-csearch { order: -1; flex: 0 1 420px; position: relative; padding: 0; }
+.mgx-toolbar .mgx-csearch__inner { max-width: none; margin: 0; }
+.mgx-toolbar .mgx-csearch__field { min-height: 42px; border-color: #d4d4d4; transition: border-color .15s; }
+.mgx-toolbar .mgx-csearch__field:hover,
+.mgx-toolbar .mgx-csearch__field:focus-within { border-color: #100f0d; }
+.mgx-toolbar .mgx-csearch__ico { left: 14px; width: 18px; height: 18px; color: #6b6b6b; }
+.mgx-toolbar .mgx-csearch__input.mgx-csearch__input,
+.mgx-toolbar .mgx-csearch__input.mgx-csearch__input:not(:placeholder-shown) { height: 40px; padding: 0 44px 0 42px; font-size: 14px; font-weight: 400; letter-spacing: 0; text-align: left; }
+.mgx-toolbar .mgx-csearch__input::placeholder { font-size: 14px; letter-spacing: 0; text-transform: none; color: #6b6b6b; opacity: 1; }
+.mgx-toolbar .mgx-csearch__clear { width: 32px; height: 32px; font-size: 18px; }
+/* result line floats under the field so it never pushes the row taller */
+.mgx-toolbar .mgx-csearch__status { position: absolute; left: 14px; top: 100%; margin: 4px 0 0; text-align: left; white-space: nowrap; }
+.mgx-toolbar .mgx-csearch__status:empty { display: none; }
+
+.mgx-toolbar .facets-vertical-sort { flex: none; }
+.mgx-toolbar .facets-vertical-form { display: flex; align-items: center; gap: 20px; }
+.mgx-toolbar .product-count-vertical { order: -1; margin: 0; }
+.mgx-toolbar .product-count__text { margin: 0; font-size: 14px; color: #6b6b6b; }
+.mgx-toolbar .facet-filters { padding: 0; }
+.mgx-toolbar .facet-filters__field { display: flex; align-items: center; gap: 8px; }
+.mgx-toolbar .facet-filters__label { margin: 0; font-size: 14px; color: #6b6b6b; }
+.mgx-toolbar .facet-filters__field .select { width: auto; }
+.mgx-toolbar .facet-filters__field .select::before,
+.mgx-toolbar .facet-filters__field .select::after { display: none; }
+.mgx-toolbar .facet-filters__sort.select__select { height: 40px; min-height: 40px; padding: 0 36px 0 14px; border: 1px solid #d4d4d4; border-radius: 99px; background: #fff; font-size: 14px; font-weight: 500; color: #100f0d; box-shadow: none; cursor: pointer; }
+.mgx-toolbar .facet-filters__sort.select__select:hover,
+.mgx-toolbar .facet-filters__sort.select__select:focus-visible { border-color: #100f0d; outline: none; box-shadow: none; }
+.mgx-toolbar .facet-filters__field .svg-wrapper { right: 14px; pointer-events: none; }
+
+@media (max-width: 749px) {
+  .mgx-toolbar { padding-bottom: 12px; margin-bottom: 16px; }
+  .mgx-toolbar .mgx-csearch { flex: 1 1 100%; }
+}

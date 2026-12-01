@@ -2,30 +2,23 @@
   SEO category page, top: breadcrumb, H1, intro line, Read more, trust stats, quick links,
   plus BreadcrumbList + CollectionPage/ItemList structured data.
   Spec: 180 Marketing "Category Page Redesign" (Nov 2026), items 1-4 and Structured data.
-  The intro line prints [count] and [price] from the collection: in-stock products and the
-  lowest in-stock price, so they always match the grid.
+  The intro line prints [count] and [price] from the collection (product count and lowest
+  price), so they always match the grid.
 {%- endcomment -%}
 {{ 'mgx-seo-collection.css' | asset_url | stylesheet_tag }}
 
 {%- liquid
-  # ponytail: collection.products outside paginate caps at 50, fine for ~46 perfumes; paginate the loop if a collection grows past 50
-  assign in_stock = 0
-  assign min_price = nil
-  for p in collection.products
-    if p.available
-      assign in_stock = in_stock | plus: 1
-      if min_price == nil or p.price_min < min_price
-        assign min_price = p.price_min
-      endif
-    endif
-  endfor
-  assign price_text = min_price | money_without_trailing_zeros
-  assign lead = section.settings.lead | replace: '[count]', in_stock | replace: '[price]', price_text
+  # products_count is the number the grid prints ("82 products"), so the intro always agrees with it.
+  # Looping collection.products here only sees the first 50, which is what made the line say 50.
+  assign price_text = collection.price_min | money_without_trailing_zeros
+  assign lead = section.settings.lead | replace: '[count]', collection.products_count | replace: '[price]', price_text
   assign heading = section.settings.heading | default: collection.title
   assign more = section.settings.read_more | default: collection.description
+  assign stats = section.blocks | where: 'type', 'stat'
+  assign links = section.blocks | where: 'type', 'link'
 -%}
 
-<div class="mgx-seo page-width" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+<div class="mgx-seo mgx-seo-head page-width" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
   <nav class="mgx-seo__crumbs" aria-label="Breadcrumb">
     <ol>
       <li><a href="{{ routes.root_url }}">Home</a></li>
@@ -34,8 +27,8 @@
   </nav>
 
   <h1 class="mgx-seo__h1">{{ heading }}</h1>
-  {%- if lead != blank -%}<p class="mgx-seo__lead">{{ lead }}</p>{%- endif -%}
 
+  {%- if lead != blank -%}<p class="mgx-seo__lead">{{ lead }}</p>{%- endif -%}
   {%- if more != blank -%}
     <details class="mgx-seo__more">
       <summary>{{ section.settings.read_more_label }}</summary>
@@ -43,27 +36,31 @@
     </details>
   {%- endif -%}
 
-  {%- assign stats = section.blocks | where: 'type', 'stat' -%}
   {%- if stats.size > 0 -%}
-    <ul class="mgx-seo__row mgx-seo__stats" role="list">
+    <ul class="mgx-seo__stats" role="list">
       {%- for block in stats -%}
         <li class="mgx-seo__stat" {{ block.shopify_attributes }}>
-          <button type="button" aria-describedby="tip-{{ block.id }}">{{ block.settings.title }}</button>
-          <span class="mgx-seo__tip" role="tooltip" id="tip-{{ block.id }}">{{ block.settings.detail }}</span>
+          <button type="button" aria-describedby="tip-{{ block.id }}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg>
+            {{- block.settings.title -}}
+          </button>
+          {%- if block.settings.detail != blank -%}
+            <span class="mgx-seo__tip" role="tooltip" id="tip-{{ block.id }}">{{ block.settings.detail }}</span>
+          {%- endif -%}
         </li>
       {%- endfor -%}
     </ul>
   {%- endif -%}
 
-  {%- assign links = section.blocks | where: 'type', 'link' -%}
   {%- if links.size > 0 -%}
-    <nav aria-label="{{ section.settings.links_label | escape }}">
-      <ul class="mgx-seo__row" role="list">
+    <nav class="mgx-seo__shopby" aria-label="{{ section.settings.links_label | escape }}">
+      {%- if section.settings.links_heading != blank -%}<span class="mgx-seo__shopby-label" aria-hidden="true">{{ section.settings.links_heading }}</span>{%- endif -%}
+      <ul class="mgx-seo__chips" role="list">
         {%- for block in links -%}
           {%- assign c = block.settings.collection -%}
           {%- if c != blank -%}
             <li {{ block.shopify_attributes }}>
-              <a class="mgx-seo__pill" href="{{ c.url }}" {% if block.settings.tip != blank %}title="{{ block.settings.tip | escape }}"{% endif %}>
+              <a class="mgx-seo__chip" href="{{ c.url }}" {% if block.settings.tip != blank %}title="{{ block.settings.tip | escape }}"{% endif %}>
                 {{- block.settings.label | default: c.title -}}
               </a>
             </li>
@@ -92,7 +89,6 @@
       "url": {{ shop.url | append: collection.url | json }},
       "mainEntity": {
         "@type": "ItemList",
-        "numberOfItems": {{ in_stock }},
         "itemListElement": [
           {%- assign pos = 0 -%}
           {%- for p in collection.products -%}
@@ -138,11 +134,12 @@
       "type": "textarea",
       "id": "lead",
       "label": "Intro line",
-      "info": "[count] = in-stock products, [price] = lowest in-stock price",
+      "info": "[count] = number of products, [price] = lowest price",
       "default": "Compare [count] designer-inspired perfumes from [price], tracked shipping, and a 60-day scent guarantee."
     },
     { "type": "text", "id": "read_more_label", "label": "Read more label", "default": "Read more" },
     { "type": "richtext", "id": "read_more", "label": "Read more text", "info": "Blank uses the collection description" },
+    { "type": "text", "id": "links_heading", "label": "Quick links heading", "default": "Shop by" },
     { "type": "text", "id": "links_label", "label": "Quick links name (screen readers)", "default": "Shop by occasion and season" },
     { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24 },
     { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 0 }

@@ -22,14 +22,22 @@
         <h2 class="text-xl font-semibold text-white text-center">Our bestsellers</h2>
       </div>
       <div class="col-span-3">
-        <ul class="list-none p-0 flex gap-4 flex-wrap justify-center [&>li:last-child]:!border-0 [&>li-last-child]:!pr-0">
-          {% for product in collections.all.products limit: 20 %}
-            {% if product.metafields.custom.inspiration %}
-              <li class="text-gray-200 pr-4 border-0 border-r border-white border-solid leading-none text-sm tracking-wide">Inspired by:
-                <a class="font-semibold text-gray-200 hover:text-white" href="{{ product.url }}">{{ product.metafields.custom.inspiration.value.name }}</a>
-              </li>
-            {% endif %}
-          {% endfor %}
+        <ul class="list-none p-0 flex gap-4 flex-wrap justify-center [&>li:last-child]:!border-0 [&>li:last-child]:!pr-0">
+          {%- liquid
+            # ponytail: scans up to 250 products (Shopify paginate max); use a curated collection if matches are sparser than that
+            assign shown = 0
+          -%}
+          {% paginate collections.all.products by 250 %}
+            {% for product in collections.all.products %}
+              {% if product.metafields.custom.inspiration %}
+                <li class="text-gray-200 pr-4 border-0 border-r border-white border-solid leading-none text-sm tracking-wide">Inspired by:
+                  <a class="font-semibold text-gray-200 hover:text-white" href="{{ product.url }}">{{ product.metafields.custom.inspiration.value.name }}</a>
+                </li>
+                {% assign shown = shown | plus: 1 %}
+                {% if shown >= 20 %}{% break %}{% endif %}
+              {% endif %}
+            {% endfor %}
+          {% endpaginate %}
         </ul>
       </div>
     </div>
