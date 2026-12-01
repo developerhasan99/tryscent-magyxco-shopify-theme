@@ -34,7 +34,10 @@
   assign fc_top = p.metafields.custom.top_notes_text.value
   assign fc_heart = p.metafields.custom.heart_notes_text.value
   assign fc_base = p.metafields.custom.base_notes_text.value
-  assign fc_cmp = p.metafields.custom.agent_compare_table.value
+  assign fc_cmp = p.metafields.custom.agent_compare_next.value
+  if fc_cmp == blank
+    assign fc_cmp = p.metafields.custom.agent_compare_table.value
+  endif
   assign fc_show_cmp = false
   if mgx_fc_compare_on and fc_cmp != blank and fc_cmp.original != blank
     assign fc_show_cmp = true
@@ -81,7 +84,7 @@
   .mgx-cmp .tag{display:inline-block;font-size:1.1rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:1px 6px;border-radius:4px;background:#f2f2f2;margin-left:6px;vertical-align:1px}
   .mgx-cmp li.is-mgx .tag{background:#114325;color:#fff}
   .mgx-cmp .mgx-rv-h{margin-top:16px}
-  .mgx-cmp .st{color:#00b67a;letter-spacing:1px;display:block}
+  .mgx-cmp .st{color:#00875a;letter-spacing:1px;display:block}
   .mgx-cmp q{display:block;font-style:italic;margin:2px 0}
   .mgx-cmp .rt{display:block;font-size:1.3rem;margin-top:4px}
   .mgx-cmp .rt a,.mgx-cmp .pk a{color:inherit;text-decoration:underline}
@@ -107,6 +110,8 @@
   .mgx-vs h2{font-size:1.9rem;margin:0 0 10px}
   .mgx-vs__grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch}
   .mgx-vs__grid.is-3{grid-template-columns:1.15fr 1fr 1fr}
+  @media (max-width:479px){.mgx-vs__grid.is-3{grid-template-columns:1fr 1fr}.mgx-vs__grid.is-3 .mgx-vs__c.is-mgx{grid-column:1 / -1}}
+  .mgx-fc a.mgx-h2h{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
   .mgx-vs__c{display:flex;flex-direction:column;gap:4px;border:1px solid rgba(0,0,0,.1);border-radius:12px;padding:12px 10px;text-align:center;background:#fff}
   .mgx-vs__c.is-mgx{border:2px solid #114325;background:#eef8f1;box-shadow:0 4px 14px rgba(17,67,37,.12)}
   .mgx-vs__c .t{font-weight:700;font-size:1.25rem;line-height:1.25;min-height:3.1rem;display:flex;align-items:center;justify-content:center}
@@ -134,7 +139,7 @@
       <div class="mgx-vs__c">
         <span class="t">{{ fc_cmp.original.short | default: fc_cmp.original.name }}</span>
         <span class="p">{{ fc_cmp.original.big | default: fc_cmp.original.price }}</span>
-        <span class="s">{% if fc_cmp.original.ml != blank %}{{ fc_cmp.original.ml }} · {% endif %}{{ fc_cmp.original.cs | default: 'EDP' }}</span>
+        <span class="s">{%- if fc_cmp.original.ml != blank or fc_cmp.original.cs != blank -%}{{ fc_cmp.original.ml }}{% if fc_cmp.original.ml != blank and fc_cmp.original.cs != blank %} · {% endif %}{{ fc_cmp.original.cs }}{%- else -%}Designer retail{%- endif -%}</span>
         <span class="k">The original</span>
         <span class="k is-na">No guarantee stated</span>
       </div>
@@ -157,7 +162,7 @@
     <ul class="mgx-rw__g">
       {%- if fc_cmp != blank and fc_cmp.reviews.size > 0 -%}
       {%- for r in fc_cmp.reviews -%}
-        <li class="mgx-rw__c"><span class="st" aria-label="{{ r.stars }} out of 5 stars">{% for i in (1..5) %}{% if i <= r.stars %}★{% else %}☆{% endif %}{% endfor %}</span><q>{{ r.quote }}</q><span class="m">{{ r.name }} · {{ r.date | date: '%b %Y' }}</span></li>
+        <li class="mgx-rw__c"><span class="st" aria-label="{{ r.stars }} out of 5 stars">{% for i in (1..5) %}{% if i <= r.stars %}★{% else %}☆{% endif %}{% endfor %}</span><q>{{ r.quote }}</q><span class="m">{{ r.name }} · {% if r.url != blank %}<a href="{{ r.url }}" rel="nofollow noopener" target="_blank">{{ r.date | date: '%b %Y' }}</a>{% else %}{{ r.date | date: '%b %Y' }}{% endif %}</span></li>
       {%- endfor -%}
       {%- endif -%}
       {%- render 'mgx-reviews-wall-first' -%}
@@ -167,10 +172,10 @@
   <script>
   (function(){var w=document.currentScript.previousElementSibling;if(!w||w.dataset.on)return;w.dataset.on=1;
   var g=w.querySelector('.mgx-rw__g'),s=w.querySelector('.mgx-rw__sent'),b=w.querySelector('.mgx-rw__btn'),data=null,i=0,auto=0,busy=0,AUTO=5,N=12;
-  var seen={};
+  var seen={};g.querySelectorAll('a[href]').forEach(function(a){seen[a.href]=1});
   function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
-  function card(o){return '<li class="mgx-rw__c is-new"><span class="st" aria-label="'+o.s+' out of 5 stars">'+'★★★★★'.slice(0,o.s)+'☆☆☆☆☆'.slice(0,5-o.s)+'</span><q>'+esc(o.t)+'</q><span class="m">'+esc(o.n)+' · '+o.d+'</span>'+(o.l?'<span class="tr">Translated from '+o.l+'</span>':'')+'</li>'}
-  function add(){var h='',c=0;while(i<data.length&&c<N){var o=data[i++];if(seen[o.u])continue;seen[o.u]=1;h+=card(o);c++}g.insertAdjacentHTML('beforeend',h);
+  function card(o){return '<li class="mgx-rw__c is-new"><span class="st" aria-label="'+o.s+' out of 5 stars">'+'★★★★★'.slice(0,o.s)+'☆☆☆☆☆'.slice(0,5-o.s)+'</span><q>'+esc(o.t)+'</q><span class="m">'+esc(o.n)+' · <a href="'+o.u+'" rel="nofollow noopener" target="_blank">'+o.d+'</a></span>'+(o.l?'<span class="tr">Translated from '+o.l+'</span>':'')+'</li>'}
+  function add(){var h='',c=0;while(i<data.length&&c<N){var o=data[i++];if(seen[o.u])continue;seen[o.u]=1;h+=card(o);c++}g.insertAdjacentHTML('beforeend',h);if(io&&auto<AUTO){io.unobserve(s);requestAnimationFrame(function(){io.observe(s)})}
     var left=data.length-i;if(left<=0){b.hidden=true;io&&io.disconnect();return}
     if(auto>=AUTO){io&&io.disconnect();b.hidden=false;b.textContent='Show more reviews ('+left+' more)'}}
   function load(cb){if(data)return cb();if(busy)return;busy=1;fetch(w.dataset.src).then(function(r){return r.json()}).then(function(j){data=j;i=8;cb()}).catch(function(){busy=0})}
@@ -195,7 +200,7 @@
     {%- if fc_show_cmp -%}
       <tr><th scope="row">How it compares</th><td>
         Original: {{ fc_cmp.original.name }}, {{ fc_cmp.original.price }}.
-        {%- if fc_sl != blank and pages[fc_sl] != blank %} <a href="{% if routes.root_url != '/' %}{{ routes.root_url }}{% endif %}/pages/{{ fc_sl }}">See the head-to-head</a>{% endif %}
+        {%- if fc_sl != blank and pages[fc_sl] != blank %} <a href="{% if routes.root_url != '/' %}{{ routes.root_url }}{% endif %}/pages/{{ fc_sl }}" class="mgx-h2h">See the head-to-head</a>{% endif %}
       </td></tr>
     {%- endif -%}
   </tbody>

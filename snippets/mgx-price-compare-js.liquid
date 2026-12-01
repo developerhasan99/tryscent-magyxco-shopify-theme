@@ -1,4 +1,3 @@
-{%- comment -%} Same code as assets/mgx-price-compare.js (v4). Inlined on /search only. Regenerate from the asset, never edit by hand. {%- endcomment -%}
 {% raw %}/* MAGYX price compare v4 (1 Dec 2026): lazy data, never blocks search, same-size savings
    Shows designer retailer prices next to the matching MAGYX scent:
    1) on /search as a panel under the search header
@@ -58,6 +57,18 @@
     return v * fx[cur] / fx[active];
   }
   function norm(q) { return (q || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function dl(a, b) { // Damerau-Levenshtein (optimal string alignment)
+    var m = a.length, n = b.length, d = [], i, j;
+    if (Math.abs(m - n) > 2) return 99;
+    for (i = 0; i <= m; i++) { d[i] = [i]; }
+    for (j = 0; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) {
+      var c = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[m][n];
+  }
   function match(q) {
     q = norm(q); if (q.length < 3) return null;
     var best = null, score = 0;
@@ -65,24 +76,29 @@
       s.keys.forEach(function (k) {
         k = norm(k);
         var sc = 0;
-        if (q === k) sc = 100; else if (q.indexOf(k) > -1) sc = 50 + k.length; else if (k.indexOf(q) === 0) sc = 30 + q.length;
+        if (q === k) sc = 100; else if (k.length >= 4 && (' ' + q + ' ').indexOf(' ' + k + ' ') > -1) sc = 50 + k.length; // whole words only: 'olympea' must not hit a 1-letter key else if (k.indexOf(q) === 0) sc = 50 + q.length; // 'born in roma uom' -> Uomo, not the shorter 'born in roma'
+        else if (q.length >= 4) { // typos and partial names: "bron in roma", "baccara", "tobaco vanille"
+          var tol = q.length >= 9 ? 2 : 1, d1 = dl(q, k), d2 = q.length < k.length ? dl(q, k.slice(0, q.length)) : 99;
+          if (d1 <= tol) sc = 45 - d1; else if (d2 <= tol) sc = 25 - d2;
+        }
         if (sc > score) { score = sc; best = s; }
       });
     });
     return best;
   }
+  function oilOf(t) { var m = (t || '').match(/(\d{2})\s*%/); return m ? +m[1] : 21; }
   function magyx(s) { // live MAGYX price in the shopper's market currency
     if (magCache[s.handle]) return magCache[s.handle];
     var P = window.MGX_PC_PRICES && window.MGX_PC_PRICES[s.handle];
     if (P && P.variant) { // rendered by Liquid on the search page: no network call, no layout jump
       var ml0 = parseInt(((P.title || '').match(/(\d+)\s*ml/i) || [0, 50])[1], 10);
-      magDone[s.handle] = { price: P.price / 100, ml: ml0, variant: P.variant, url: root + 'products/' + s.handle, title: '' };
+      magDone[s.handle] = { price: P.price / 100, ml: ml0, oil: oilOf(P.title), variant: P.variant, url: root + 'products/' + s.handle, title: '' };
       return (magCache[s.handle] = Promise.resolve(magDone[s.handle]));
     }
     magCache[s.handle] = fetch(root + 'products/' + s.handle + '.js').then(function (r) { return r.json(); }).then(function (p) {
       var v = p.variants.filter(function (x) { return x.available; })[0] || p.variants[0];
       var ml = parseInt((v.title.match(/(\d+)\s*ml/i) || [0, 50])[1], 10);
-      var o = { price: v.price / 100, ml: ml, variant: v.id, url: root + 'products/' + s.handle, title: p.title };
+      var o = { price: v.price / 100, ml: ml, oil: oilOf(v.title), variant: v.id, url: root + 'products/' + s.handle, title: p.title };
       magDone[s.handle] = o; return o;
     });
     return magCache[s.handle];
@@ -122,7 +138,7 @@
     var h = '<div class="mgx-pc__box" id="mgx-price-compare"><div class="mgx-pc__top"><div><div class="mgx-pc__eyebrow">Price compare · ' + esc(s.house) + '</div>' +
       '<h2 class="mgx-pc__title">' + esc(s.name) + ': designer price vs MAGYX</h2></div></div><div class="mgx-pc__rows">' +
       '<div class="mgx-pc__row mgx-pc__row--us"><div><div class="mgx-pc__who">MAGYX No. ' + esc(s.no) + '<span class="mgx-pc__badge">Best price</span></div>' +
-      stars() + '<div class="mgx-pc__what">Inspired by ' + esc(s.house + ' ' + s.name) + ' · Eau de Parfum · 21% oil · ' + m.ml + ' ml</div></div>' +
+      stars() + '<div class="mgx-pc__what">Inspired by ' + esc(s.house + ' ' + s.name) + ' · Eau de Parfum · ' + (m.oil || 21) + '% oil · ' + m.ml + ' ml</div></div>' +
       '<div><div class="mgx-pc__price">' + (cur !== active ? '≈ ' : '') + money(mp, cur) + '</div><div class="mgx-pc__per">' + money(magPer, cur) + ' / 100 ml' + billed + '</div></div>' +
       '<div class="mgx-pc__save"><span>Save <strong>' + (cur !== active ? '≈ ' : '') + money(save, cur) + '</strong> ' + vs + ', <strong>' + pct + '% less</strong> per ml.</span>' +
       '<button class="mgx-pc__atc" type="button" data-variant="' + m.variant + '">Add to cart</button></div></div>';

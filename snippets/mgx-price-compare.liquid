@@ -8,9 +8,8 @@ Two render points:
 <script>
 window.MGX_PC_DATA = {% render 'mgx-price-compare-data' %};
 window.MGX_PC_PRICES = {
-{%- assign mgx_handles = 'creed-aventus-dupe,1-million-elixir-dupe-no-334,stronger-with-you-intensely-dupe-no-318,lost-cherry-dupe-no-438,baccarat-rouge-540-dupe-no-466,paradoxe-dupe-no-437,oud-wood-dupe-no-287,sauvage-elixir-dupe-no-366,tobacco-vanille-dupe-no-193' | split: ',' -%}
-{%- for h in mgx_handles -%}{%- assign p = all_products[h] -%}{%- if p and p.id -%}{%- assign v = p.selected_or_first_available_variant -%}{{ h | json }}:{"price":{{ v.price }},"variant":{{ v.id }},"title":{{ v.title | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endif -%}{%- endfor -%}
-};
+{%- for item in search.results limit: 24 -%}{%- if item.object_type == 'product' -%}{%- assign v = item.selected_or_first_available_variant -%}{{ item.handle | json }}:{"price":{{ v.price }},"variant":{{ v.id }},"title":{{ v.title | json }}},{%- endif -%}{%- endfor -%}
+"_":0};
 </script>
 <script>{% render 'mgx-price-compare-js' %}</script>
 {%- elsif template.name != 'search' -%}

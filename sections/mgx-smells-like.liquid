@@ -184,7 +184,7 @@
         {{ size }} Eau de Parfum, 21% perfume oil, lasts {{ longevity }}.
       </p>
 
-      {%- if p.metafields.custom.agent_compare_table != blank -%}
+      {%- if p.metafields.custom.agent_compare_table != blank or p.metafields.custom.agent_compare_next != blank -%}
       <section class="mgx-block">{%- render 'mgx-fact-card', p: p, full: true -%}</section>
       {%- else -%}
       <section class="mgx-block" aria-labelledby="mgx-cmp">
@@ -254,10 +254,10 @@
         </script>
       {%- endif -%}
 
-      {%- assign rel = p.metafields.custom.recommended_alternative.value -%}
+      {%- assign rel = p.metafields.custom.related_by_scent.value -%}{%- if rel == blank -%}{%- assign rel = p.metafields.custom.recommended_alternative.value -%}{%- endif -%}
       {%- if rel != blank -%}
         <section class="mgx-block" aria-labelledby="mgx-rel">
-          <h2 id="mgx-rel">You might also like</h2>
+          <h2 id="mgx-rel">Similar scents to {{ insp }}</h2>
           <ul class="mgx-rel">
             {%- for r in rel limit: 4 -%}
               {%- if localization.country.iso_code == 'US' and us_off contains r.handle -%}{%- continue -%}{%- endif -%}
