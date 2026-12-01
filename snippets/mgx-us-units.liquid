@@ -1,0 +1,9 @@
+{%- comment -%} MGX units (Ronnie 1 Dec): US visitors see fl oz next to ml on size labels ("50 ml (1.7 fl oz)"). Only text nodes that are a bare size are changed. Other markets stay metric. Remove the render line in theme.liquid to roll back. {%- endcomment -%}
+{%- if localization.country.iso_code == 'US' -%}
+<script>(function(){var RX=/^(\s*)(\d{1,4}(?:[.,]\d+)?)\s?ml\b(?!\s*\()([^]*)$/i,SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,NOSCRIPT:1,TEMPLATE:1,OPTION:0};
+function oz(n){var v=n*0.033814;return (v<1?v.toFixed(2):v.toFixed(1)).replace(/\.0$/,'')}
+function fix(t){if(!t.nodeValue||t.__mgxu||t.nodeValue.length>90)return;var m=t.nodeValue.match(RX);if(!m)return;var p=t.parentNode;if(!p||SKIP[p.nodeName])return;var n=parseFloat(m[2].replace(',','.'));if(!n)return;t.__mgxu=1;t.nodeValue=m[1]+m[2]+' ml ('+oz(n)+' fl oz)'+m[3]}
+function walk(r){if(r.nodeType===3){fix(r);return}if(!r.querySelectorAll||SKIP[r.nodeName])return;var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT,null),x;while(x=w.nextNode())fix(x)}
+function run(){walk(document.body);new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')fix(m.target);else m.addedNodes.forEach(walk)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run):run()})();</script>
+{%- endif -%}
