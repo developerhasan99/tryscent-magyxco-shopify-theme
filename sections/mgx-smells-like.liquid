@@ -180,6 +180,9 @@
         {{ size }} Eau de Parfum, 21% perfume oil, lasts {{ longevity }}.
       </p>
 
+      {%- if p.metafields.custom.agent_compare_table != blank -%}
+      <section class="mgx-block">{%- render 'mgx-fact-card', p: p, full: true -%}</section>
+      {%- else -%}
       <section class="mgx-block" aria-labelledby="mgx-cmp">
         <h2 id="mgx-cmp">MAGYX No. {{ no }} vs {{ insp }}</h2>
         <table class="mgx-table">
@@ -195,6 +198,7 @@
           </tbody>
         </table>
       </section>
+      {%- endif -%}
 
       {%- if p.metafields.custom.top_notes_text != blank -%}
         <section class="mgx-block" aria-labelledby="mgx-notes">
@@ -269,6 +273,7 @@
         </details>
       {%- endif -%}
 
+      {%- render 'mgx-fact-card', p: p, reviews_only: true -%}
       <p class="mgx-links"><a href="{{ p.url }}">See full product details</a><a href="/pages/smells-like">All smells-like matches</a></p>
       <p class="mgx-disclaimer">MAGYX is not affiliated with {{ p.metafields.custom.nuta.value | default: 'the brands we name' }} or any brand we name. We use the names only to describe the scent. Trademarks belong to their owners.</p>
 

@@ -1112,6 +1112,7 @@
                         </div>
                       </summary>
                       <div class="accordion__content rte" id="ProductAccordion-{{ block.id }}-{{ section.id }}">
+                        {%- if acc_heading == 'Description' and product.title contains 'No.' -%}{%- render 'mgx-fact-card', p: product -%}{%- endif -%}
                         {{ block.settings.content }}
                         {{ block.settings.page.content }}
                       </div>
