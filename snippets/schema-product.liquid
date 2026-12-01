@@ -51,16 +51,41 @@ Namespace/key can be changed below.
       {%- if mgx_bc.size == 13 and mgx_bc_digits == blank %}"gtin13": {{ mgx_bc | json }},{% endif -%}
       "shippingDetails": [
         {%- for cc in mgx_ship_countries -%}
+        {%- if cc == 'US' -%}
         {
           "@type": "OfferShippingDetails",
-          "shippingRate": { "@type": "MonetaryAmount", "value": "5.49", "currency": {{ cart.currency.iso_code | default: shop.currency | json }} },
+          "shippingRate": { "@type": "MonetaryAmount", "value": "5.95", "currency": "USD" },
+          "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "US" },
+          "deliveryTime": { "@type": "ShippingDeliveryTime",
+            "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 1, "unitCode": "DAY" },
+            "transitTime": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 4, "unitCode": "DAY" } }
+        }
+        {%- elsif cc == 'GB' -%}
+        {
+          "@type": "OfferShippingDetails",
+          "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "USD" },
+          "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "GB" },
+          "deliveryTime": { "@type": "ShippingDeliveryTime",
+            "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 1, "unitCode": "DAY" },
+            "transitTime": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 4, "unitCode": "DAY" } }
+        },
+        {
+          "@type": "OfferShippingDetails",
+          "shippingRate": { "@type": "MonetaryAmount", "value": "5.23", "currency": "USD" },
+          "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "GB" },
+          "deliveryTime": { "@type": "ShippingDeliveryTime",
+            "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 1, "unitCode": "DAY" },
+            "transitTime": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 4, "unitCode": "DAY" } }
+        }
+        {%- else -%}
+        {
+          "@type": "OfferShippingDetails",
           "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "{{ cc }}" },
-          "deliveryTime": {
-            "@type": "ShippingDeliveryTime",
-            "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" },
-            "transitTime": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 5, "unitCode": "DAY" }
-          }
-        }{% unless forloop.last %},{% endunless %}
+          "deliveryTime": { "@type": "ShippingDeliveryTime",
+            "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 1, "unitCode": "DAY" },
+            "transitTime": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 4, "unitCode": "DAY" } }
+        }
+        {%- endif -%}{% unless forloop.last %},{% endunless %}
         {%- endfor -%}
       ],
       "hasMerchantReturnPolicy": {

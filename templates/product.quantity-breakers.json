@@ -358,7 +358,7 @@
           "type": "collapsible_row",
           "settings": {
             "heading": "How long does delivery take?",
-            "row_content": "<p>We ship within 1-2 days. You'll see delivery times and shipping options at checkout.</p>"
+            "row_content": "<p>We process orders in 1 day and deliver in 2–4 days. You'll see delivery times and shipping options at checkout.</p>"
           }
         }
       },
@@ -438,7 +438,7 @@
         "stack_5": {
           "type": "stack",
           "settings": {
-            "stack_heading": "Ships within 1-2 days",
+            "stack_heading": "Processed in 1 day, delivered in 2–4 days",
             "stack_subheading": "No waiting in store",
             "dupes_mark": "no"
           }
@@ -562,7 +562,7 @@
         "stack_JHWxX9": {
           "type": "stack",
           "settings": {
-            "stack_heading": "Ships within 1-2 days",
+            "stack_heading": "Processed in 1 day, delivered in 2–4 days",
             "stack_subheading": "No waiting in store",
             "other_dupes": "partial",
             "designer_brands": "yes"

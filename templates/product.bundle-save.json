@@ -328,7 +328,7 @@
         "g9": {
           "type": "ticker_item",
           "settings": {
-            "text": "Ships within 1-2 days"
+            "text": "Processed in 1 day, delivered in 2–4 days"
           }
         },
         "p1": {
@@ -458,7 +458,7 @@
           "type": "our_point",
           "settings": {
             "icon": "truck",
-            "text": "Ships within 1-2 days"
+            "text": "Processed in 1 day, delivered in 2–4 days"
           }
         },
         "v5": {
@@ -718,7 +718,7 @@
           "type": "question",
           "settings": {
             "question": "When will I get my order?",
-            "answer": "<p>We ship within 1-2 days. You'll see delivery times and shipping options at checkout.</p>"
+            "answer": "<p>We process orders in 1 day and deliver in 2–4 days. You'll see delivery times and shipping options at checkout.</p>"
           }
         },
         "q8": {
