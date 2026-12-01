@@ -120,6 +120,11 @@
     }).filter(function (x) { return x.act != null; }).sort(function (a, b) { return a.act - b.act; });
   }
 
+  function beat(list, m) { // runtime guard: never show a retailer at or below MAGYX, total or per ml, in the live checkout currency
+    var per = m.price / m.ml * 100;
+    return list.filter(function (x) { return x.act > m.price && x.perAct > per; });
+  }
+
   function stars() { // store rating, set in the data file (Trustpilot 4.3 as of 1 Dec 2026)
     var r = DATA.rating; if (!r || !r.value) return '';
     var full = Math.round(r.value * 2) / 2, h = '';
@@ -181,6 +186,7 @@
     var s = match(q); if (!s) return;
     var list = rows(s); if (!list.length) return;
     var put = function (m) {
+      list = beat(list, m); if (!list.length) return;
       var el = document.createElement('div'); el.className = 'mgx-pc';
       el.innerHTML = panelHtml(s, m, list, false); bind(el, s, m, list);
       var anchor = document.querySelector('.template-search__header') || document.querySelector('main h1');
@@ -210,7 +216,7 @@
           if (!s) { if (old) old.remove(); return; }
           var list = rows(s); if (!list.length) { if (old) old.remove(); return; }
           if (old && old.dataset.no === s.no) return;
-          if (magDone[s.handle]) return draw(box, s, list, magDone[s.handle]); // same frame as Dawn's results when prefetched
+          if (magDone[s.handle]) { list = beat(list, magDone[s.handle]); if (!list.length) { if (old) old.remove(); return; } return draw(box, s, list, magDone[s.handle]); } // same frame as Dawn's results when prefetched
           magyx(s).then(function () { render(); });
         } catch (e) {}
       };
