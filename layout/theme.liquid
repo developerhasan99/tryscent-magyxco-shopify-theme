@@ -528,5 +528,6 @@ body {
     {% render 'bundle-cart-guard' %}
     {%- render 'mgx-price-compare' -%}
 <script>/* MAGYX: deferred images (data-mgx-src) load when near the viewport, or 1.5 s after page load. */(function(){function go(i){if(i.dataset.mgxSrcset){i.srcset=i.dataset.mgxSrcset;i.removeAttribute('data-mgx-srcset');}if(i.dataset.mgxSrc){i.src=i.dataset.mgxSrc;i.removeAttribute('data-mgx-src');}}var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);go(e.target);}});},{rootMargin:'300px 0px'}):null;function scan(){document.querySelectorAll('img[data-mgx-src]').forEach(function(i){if(io){io.observe(i);}else{go(i);}});}if(document.readyState!=='loading'){scan();}else{document.addEventListener('DOMContentLoaded',scan);}window.addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('img[data-mgx-src]').forEach(go);},1500);});document.addEventListener('touchstart',function(){document.querySelectorAll('.swiper img[data-mgx-src]').forEach(go);},{once:true,passive:true});})();</script>
-  </body>
+  {%- render 'mgx-currency-symbol' -%}
+</body>
 </html>

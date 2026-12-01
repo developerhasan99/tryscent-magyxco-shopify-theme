@@ -129,7 +129,8 @@
 </style>
 {%- if fc_show_cmp and full -%}
   {%- assign fc_o1 = fc_cmp.others | first -%}
-  <div class="mgx-vs">
+  {%- assign fc_src = fc_cmp.market | default: fc_cmp.original.market | default: 'US' -%}
+  <div class="mgx-vs" data-src="{{ fc_src }}" data-mag="{{ p.price_min }}">
     <h2 id="mgx-cmp">MAGYX vs the rest</h2>
     <div class="mgx-vs__grid{% if fc_o1 %} is-3{% endif %}">
       <div class="mgx-vs__c is-mgx">
@@ -202,10 +203,26 @@
     <tr><th scope="row">Guarantee and shipping</th><td>60-day money-back, processed in 1 day, delivered in 2–4 days</td></tr>
     {%- if fc_show_cmp -%}
       <tr><th scope="row">How it compares</th><td>
-        Original: {{ fc_cmp.original.name }}, {{ fc_cmp.original.price }}.
+        Original: {{ fc_cmp.original.name }}, <span class="mgx-fx" data-src="{{ fc_cmp.market | default: fc_cmp.original.market | default: 'US' }}">{{ fc_cmp.original.price }}</span>.
         {%- if fc_sl != blank and pages[fc_sl] != blank %} <a href="{% if routes.root_url != '/' %}{{ routes.root_url }}{% endif %}/pages/{{ fc_sl }}" class="mgx-h2h">See the head-to-head</a>{% endif %}
       </td></tr>
     {%- endif -%}
   </tbody>
 </table>
 {%- endif -%}
+{%- comment -%} 1 Dec: rival/designer prices (US, UK or AU retail) are shown in the shopper's own currency (≈), via the dated FX table + Shopify.currency.rate; any rival that converts to <= MAGYX is dropped. {%- endcomment -%}
+<script>(function(){var FX={USD:1,GBP:1.3043,CAD:0.7005,AUD:0.6614,NZD:0.5428,SGD:0.7745};var SRC={US:'USD',GB:'GBP',AU:'AUD',CA:'CAD',NZ:'NZD',SG:'SGD'};
+function run(){var c=window.Shopify&&Shopify.currency;if(!c||!c.active)return;var act=c.active,rate=parseFloat(c.rate);if(!(rate>0))return;
+var lang=document.documentElement.lang||'en';var fmt=function(v,dec){try{return new Intl.NumberFormat(lang,{style:'currency',currency:act,minimumFractionDigits:dec?2:0,maximumFractionDigits:dec?2:0}).format(v)}catch(e){return act+' '+Math.round(v)}};
+var curOf=function(sym,src){if(sym==='£')return 'GBP';if(sym==='A$'||sym==='AU$')return 'AUD';if(sym==='C$'||sym==='CA$')return 'CAD';if(sym==='NZ$')return 'NZD';if(sym==='S$')return 'SGD';if(sym==='US$')return 'USD';if(sym==='$')return SRC[src]||'USD';return null};
+var toAct=function(v,cur){if(cur===act)return v;if(!FX[cur])return null;return v*FX[cur]*rate};
+var RX=/(US\$|AU\$|A\$|CA\$|C\$|NZ\$|S\$|£|\$)\s?([\d,]+(?:\.\d+)?)/g;
+var conv=function(el,src,mag){if(el.dataset.fx)return true;var t=el.textContent,changed=0,low=null,bad=0;
+var out=t.replace(RX,function(all,sym,num){var cur=curOf(sym,src);if(!cur||cur===act)return all;var v=toAct(parseFloat(num.replace(/,/g,'')),cur);if(v==null){bad++;return all}changed++;if(low==null||v<low)low=v;return fmt(v)});
+if(!changed||bad)return true;if(mag!=null&&low<=mag)return false;el.textContent=(/^\s*(about|≈)/i.test(out)?'':'≈ ')+out.trim();el.dataset.fx='1';return true};
+document.querySelectorAll('.mgx-vs').forEach(function(box){var src=box.dataset.src||'US';var mag=parseFloat(box.dataset.mag)/100;var cut=0,any=0;
+box.querySelectorAll('.mgx-vs__c:not(.is-mgx) .p').forEach(function(el){var before=el.textContent;if(!conv(el,src,mag)){el.closest('.mgx-vs__c').remove();cut++}else if(el.textContent!==before)any++});
+if(cut){var g=box.querySelector('.mgx-vs__grid');if(g)g.classList.remove('is-3')}
+if(any||cut){box.querySelectorAll('.is-mgx .p').forEach(function(el){el.textContent=fmt(mag,mag%1!==0)});var fn=box.querySelector('.fn');if(fn&&!fn.dataset.fx){fn.dataset.fx='1';fn.insertAdjacentText('beforeend',' Prices converted to '+act+' at today\'s rate.')}}});
+document.querySelectorAll('.mgx-fx').forEach(function(el){conv(el,el.dataset.src||'US',null)})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>

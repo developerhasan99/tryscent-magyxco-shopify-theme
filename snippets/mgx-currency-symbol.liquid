@@ -1,0 +1,10 @@
+{%- comment -%} 1 Dec (Ronnie): dollar markets show their own symbol (CA$, A$, NZ$, S$), never a bare "$". Shopify formats CAD/AUD/NZD/SGD with "$", so this rewrites visible text only (not scripts, inputs or JSON-LD), including cart/drawer updates. {%- endcomment -%}
+{%- assign mgx_cur = cart.currency.iso_code | default: localization.country.currency.iso_code -%}
+{%- if mgx_cur == 'CAD' or mgx_cur == 'AUD' or mgx_cur == 'NZD' or mgx_cur == 'SGD' -%}
+<script>(function(){var P={CAD:'CA$',AUD:'A$',NZD:'NZ$',SGD:'S$'};var pre=P[{{ mgx_cur | json }}];if(!pre)return;
+var RX=/(^|[^A-Za-z$])\$(?=\s?\d)/g,SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,NOSCRIPT:1,TEMPLATE:1};
+function fix(n){if(n.nodeType===3){var t=n.nodeValue;if(t&&t.indexOf('$')>-1){var u=t.replace(RX,function(_,a){return a+pre});if(u!==t)n.nodeValue=u}return}if(n.nodeType!==1||SKIP[n.tagName])return;for(var k=n.firstChild;k;k=k.nextSibling)fix(k)}
+var q=[],sch=0;function flush(){sch=0;var l=q;q=[];for(var i=0;i<l.length;i++)fix(l[i])}
+function start(){fix(document.body);new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')q.push(m.target);else for(var j=0;j<m.addedNodes.length;j++)q.push(m.addedNodes[j])}if(!sch){sch=1;requestAnimationFrame(flush)}}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();</script>
+{%- endif -%}
