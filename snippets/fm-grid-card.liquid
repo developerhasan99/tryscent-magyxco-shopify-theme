@@ -53,12 +53,12 @@
     {%- if pm_image -%}
       <img
         src="{{ pm_image | image_url: width: 540 }}"
-        srcset="{{ pm_image | image_url: width: 360 }} 360w, {{ pm_image | image_url: width: 540 }} 540w, {{ pm_image | image_url: width: 720 }} 720w"
+        srcset="{{ pm_image | image_url: width: 240 }} 240w, {{ pm_image | image_url: width: 360 }} 360w, {{ pm_image | image_url: width: 540 }} 540w, {{ pm_image | image_url: width: 720 }} 720w"
         sizes="(min-width: 750px) 25vw, 50vw"
         alt="{{ pm_alt | strip | default: product.title | escape }}"
         width="{{ pm_image.width }}"
         height="{{ pm_image.height }}"
-        {% if lazy %}loading="lazy"{% endif %}
+        {% if lazy or eager != true %}loading="lazy" decoding="async"{% endif %}
       >
     {%- endif -%}
 

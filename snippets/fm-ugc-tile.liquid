@@ -160,7 +160,7 @@
           height="{{ poster_image.height }}"
           alt=""
           aria-hidden="true"
-          loading="eager"
+          loading="lazy"
           fetchpriority="low">
         {%- if off_media != '' -%}</picture>{%- endif -%}
       {%- endif -%}
@@ -202,7 +202,7 @@
           height="{{ poster.height }}"
           alt=""
           aria-hidden="true"
-          loading="eager"
+          loading="lazy"
           fetchpriority="low">
         {%- if off_media != '' -%}</picture>{%- endif -%}
       {%- elsif poster_url != blank -%}
@@ -214,7 +214,7 @@
           height="1067"
           alt=""
           aria-hidden="true"
-          loading="eager"
+          loading="lazy"
           fetchpriority="low">
         {%- if off_media != '' -%}</picture>{%- endif -%}
       {%- endif -%}

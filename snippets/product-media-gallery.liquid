@@ -35,7 +35,7 @@
             {% if img_alt contains "bundle_" and img_alt == curr_currency %}
               {% assign image_found = true %}
               {%- assign mgx_n = mgx_n | plus: 1 -%}<img
-                src="{{ image.src | image_url: width: 1080 }}" srcset="{{ image.src | image_url: width: 360 }} 360w, {{ image.src | image_url: width: 540 }} 540w, {{ image.src | image_url: width: 720 }} 720w, {{ image.src | image_url: width: 1080 }} 1080w" sizes="(min-width: 990px) 50vw, 100vw" {% if mgx_n == 1 %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %} decoding="async" srcset="{{ image.src | image_url: width: 360 }} 360w, {{ image.src | image_url: width: 540 }} 540w, {{ image.src | image_url: width: 720 }} 720w, {{ image.src | image_url: width: 1080 }} 1080w" sizes="(min-width: 990px) 50vw, 100vw" {% if mgx_n == 1 %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %} decoding="async"
+                {% if mgx_n == 1 %}src="{{ image.src | image_url: width: 1080 }}" srcset="{% else %}src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mgx-src="{{ image.src | image_url: width: 1080 }}" data-mgx-srcset="{% endif %}{{ image.src | image_url: width: 360 }} 360w, {{ image.src | image_url: width: 540 }} 540w, {{ image.src | image_url: width: 720 }} 720w, {{ image.src | image_url: width: 900 }} 900w, {{ image.src | image_url: width: 1080 }} 1080w" sizes="(min-width: 990px) 50vw, 100vw" {% if mgx_n == 1 %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %} decoding="async" 
                 alt="{{ image.alt | default: product.title | escape }}"
                 height="{{ image.height }}"
                 width="{{ image.width }}"
@@ -47,7 +47,7 @@
               {% assign img_alt = image.alt | downcase %}
               {% if img_alt contains "bundle_usd" %}
                 {%- assign mgx_n = mgx_n | plus: 1 -%}<img
-                  src="{{ image.src | image_url: width: 1080 }}" srcset="{{ image.src | image_url: width: 360 }} 360w, {{ image.src | image_url: width: 540 }} 540w, {{ image.src | image_url: width: 720 }} 720w, {{ image.src | image_url: width: 1080 }} 1080w" sizes="(min-width: 990px) 50vw, 100vw" {% if mgx_n == 1 %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %} decoding="async" srcset="{{ image.src | image_url: width: 360 }} 360w, {{ image.src | image_url: width: 540 }} 540w, {{ image.src | image_url: width: 720 }} 720w, {{ image.src | image_url: width: 1080 }} 1080w" sizes="(min-width: 990px) 50vw, 100vw" {% if mgx_n == 1 %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %} decoding="async"
+                  {% if mgx_n == 1 %}src="{{ image.src | image_url: width: 1080 }}" srcset="{% else %}src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mgx-src="{{ image.src | image_url: width: 1080 }}" data-mgx-srcset="{% endif %}{{ image.src | image_url: width: 360 }} 360w, {{ image.src | image_url: width: 540 }} 540w, {{ image.src | image_url: width: 720 }} 720w, {{ image.src | image_url: width: 900 }} 900w, {{ image.src | image_url: width: 1080 }} 1080w" sizes="(min-width: 990px) 50vw, 100vw" {% if mgx_n == 1 %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %} decoding="async" 
                   alt="{{ image.alt | default: product.title | escape }}"
                   height="{{ image.height }}"
                   width="{{ image.width }}"
@@ -58,7 +58,7 @@
           {% if marketing_images != blank %}
             {% for image in marketing_images %}
               {%- assign mgx_n = mgx_n | plus: 1 -%}<img
-                src="{{ image.src | image_url: width: 1080 }}" srcset="{{ image.src | image_url: width: 360 }} 360w, {{ image.src | image_url: width: 540 }} 540w, {{ image.src | image_url: width: 720 }} 720w, {{ image.src | image_url: width: 1080 }} 1080w" sizes="(min-width: 990px) 50vw, 100vw" {% if mgx_n == 1 %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %} decoding="async"
+                {% if mgx_n == 1 %}src="{{ image.src | image_url: width: 1080 }}" srcset="{% else %}src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mgx-src="{{ image.src | image_url: width: 1080 }}" data-mgx-srcset="{% endif %}{{ image.src | image_url: width: 360 }} 360w, {{ image.src | image_url: width: 540 }} 540w, {{ image.src | image_url: width: 720 }} 720w, {{ image.src | image_url: width: 900 }} 900w, {{ image.src | image_url: width: 1080 }} 1080w" sizes="(min-width: 990px) 50vw, 100vw" {% if mgx_n == 1 %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %} decoding="async"
                 alt="{{ image.alt | default: product.title | escape }}"
                 height="{{ image.height }}"
                 width="{{ image.width }}"
@@ -68,7 +68,7 @@
         {% else %}
           {% for image in product.images limit: 1 %}
             {%- assign mgx_n = mgx_n | plus: 1 -%}<img
-              src="{{ image.src | image_url: width: 1080 }}" srcset="{{ image.src | image_url: width: 360 }} 360w, {{ image.src | image_url: width: 540 }} 540w, {{ image.src | image_url: width: 720 }} 720w, {{ image.src | image_url: width: 1080 }} 1080w" sizes="(min-width: 990px) 50vw, 100vw" {% if mgx_n == 1 %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %} decoding="async" srcset="{{ image.src | image_url: width: 360 }} 360w, {{ image.src | image_url: width: 540 }} 540w, {{ image.src | image_url: width: 720 }} 720w, {{ image.src | image_url: width: 1080 }} 1080w" sizes="(min-width: 990px) 50vw, 100vw" {% if mgx_n == 1 %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %} decoding="async"
+              {% if mgx_n == 1 %}src="{{ image.src | image_url: width: 1080 }}" srcset="{% else %}src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mgx-src="{{ image.src | image_url: width: 1080 }}" data-mgx-srcset="{% endif %}{{ image.src | image_url: width: 360 }} 360w, {{ image.src | image_url: width: 540 }} 540w, {{ image.src | image_url: width: 720 }} 720w, {{ image.src | image_url: width: 900 }} 900w, {{ image.src | image_url: width: 1080 }} 1080w" sizes="(min-width: 990px) 50vw, 100vw" {% if mgx_n == 1 %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %} decoding="async" 
               alt="{{ image.alt | default: product.title | escape }}"
               height="{{ image.height }}"
               width="{{ image.width }}"
@@ -77,7 +77,7 @@
           {% if marketing_images != blank %}
             {% for image in marketing_images %}
               {%- assign mgx_n = mgx_n | plus: 1 -%}<img
-                src="{{ image.src | image_url: width: 1080 }}" srcset="{{ image.src | image_url: width: 360 }} 360w, {{ image.src | image_url: width: 540 }} 540w, {{ image.src | image_url: width: 720 }} 720w, {{ image.src | image_url: width: 1080 }} 1080w" sizes="(min-width: 990px) 50vw, 100vw" {% if mgx_n == 1 %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %} decoding="async"
+                {% if mgx_n == 1 %}src="{{ image.src | image_url: width: 1080 }}" srcset="{% else %}src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mgx-src="{{ image.src | image_url: width: 1080 }}" data-mgx-srcset="{% endif %}{{ image.src | image_url: width: 360 }} 360w, {{ image.src | image_url: width: 540 }} 540w, {{ image.src | image_url: width: 720 }} 720w, {{ image.src | image_url: width: 900 }} 900w, {{ image.src | image_url: width: 1080 }} 1080w" sizes="(min-width: 990px) 50vw, 100vw" {% if mgx_n == 1 %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %} decoding="async"
                 alt="{{ image.alt | default: product.title | escape }}"
                 height="{{ image.height }}"
                 width="{{ image.width }}"

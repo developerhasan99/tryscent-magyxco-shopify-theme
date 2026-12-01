@@ -142,7 +142,7 @@
           height="{{ poster_image.height }}"
           alt=""
           aria-hidden="true"
-          loading="eager"
+          loading="lazy"
           fetchpriority="low">
       {%- endif -%}
     {%- else -%}
@@ -172,7 +172,7 @@
           height="{{ poster.height }}"
           alt=""
           aria-hidden="true"
-          loading="eager"
+          loading="lazy"
           fetchpriority="low">
       {%- elsif poster_url != blank -%}
         <img
@@ -182,7 +182,7 @@
           height="1067"
           alt=""
           aria-hidden="true"
-          loading="eager"
+          loading="lazy"
           fetchpriority="low">
       {%- endif -%}
     {%- endif -%}

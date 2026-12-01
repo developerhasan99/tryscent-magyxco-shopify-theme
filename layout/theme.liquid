@@ -311,6 +311,9 @@ body {
 }
     {% endstyle %}
 
+    {%- if request.page_type == 'product' and product.images.size > 0 -%}{%- unless product.tags contains 'local_image' -%}{%- assign mgx_lcp = product.images[0] -%}
+    <link rel="preload" as="image" fetchpriority="high" href="{{ mgx_lcp | image_url: width: 1080 }}" imagesrcset="{{ mgx_lcp | image_url: width: 360 }} 360w, {{ mgx_lcp | image_url: width: 540 }} 540w, {{ mgx_lcp | image_url: width: 720 }} 720w, {{ mgx_lcp | image_url: width: 900 }} 900w, {{ mgx_lcp | image_url: width: 1080 }} 1080w" imagesizes="(min-width: 990px) 50vw, 100vw">
+    {%- endunless -%}{%- endif -%}
     {{ 'base.css' | asset_url | stylesheet_tag }}
     <link
       rel="stylesheet"
@@ -373,8 +376,8 @@ body {
     {%- endif -%}
 
     {% comment %} Load Swiper Assets {% endcomment %}
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-    <script defer="" src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    {{ 'mgx-swiper-11.2.10.min.css' | asset_url | stylesheet_tag }}
+    <script defer src="{{ 'mgx-swiper-11.2.10.min.js' | asset_url }}"></script>
 
     <script>
       if (Shopify.designMode) {
@@ -524,5 +527,6 @@ body {
     </script>
     {% render 'bundle-cart-guard' %}
     {%- render 'mgx-price-compare' -%}
-</body>
+<script>/* MAGYX: deferred images (data-mgx-src) load when near the viewport, or 1.5 s after page load. */(function(){function go(i){if(i.dataset.mgxSrcset){i.srcset=i.dataset.mgxSrcset;i.removeAttribute('data-mgx-srcset');}if(i.dataset.mgxSrc){i.src=i.dataset.mgxSrc;i.removeAttribute('data-mgx-src');}}var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);go(e.target);}});},{rootMargin:'300px 0px'}):null;function scan(){document.querySelectorAll('img[data-mgx-src]').forEach(function(i){if(io){io.observe(i);}else{go(i);}});}if(document.readyState!=='loading'){scan();}else{document.addEventListener('DOMContentLoaded',scan);}window.addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('img[data-mgx-src]').forEach(go);},1500);});document.addEventListener('touchstart',function(){document.querySelectorAll('.swiper img[data-mgx-src]').forEach(go);},{once:true,passive:true});})();</script>
+  </body>
 </html>
