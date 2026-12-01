@@ -1,0 +1,2 @@
+{%- comment -%} MGX: never show a Judge.me badge or widget summary with 0 reviews (theme CSS only; app settings untouched). {%- endcomment -%}
+<style>.jdgm-prev-badge[data-number-of-reviews='0'],.jdgm-prev-badge[data-average-rating='0.00'],.jdgm-prev-badge[data-average-rating='0'],.jdgm-widget.jdgm-preview-badge:has(.jdgm-prev-badge[data-number-of-reviews='0']),.jdgm-rev-widg[data-number-of-reviews='0'] .jdgm-rev-widg__summary{display:none!important}</style>

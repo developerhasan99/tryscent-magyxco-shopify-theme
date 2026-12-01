@@ -82,9 +82,9 @@
     <span class="pm-card__rule" aria-hidden="true"></span>
     {%- if pm_show_insp -%}
       <p class="pm-card__meta pm-dmeta">
-        {%- if pm_insp.image != blank and pm_masked != '1' -%}
+        {%- if pm_insp.image != blank and pm_masked != '1' -%}{%- capture pm_mgx_dalt -%}Inspired by {{ pm_short | strip_html | strip }}{%- endcapture -%}
           <span class="pm-dthumb" aria-hidden="true">
-            {{- pm_insp.image | image_url: width: 144 | image_tag: width: 48, height: 48, widths: '48, 96, 144', sizes: '48px', loading: 'lazy', alt: '', class: 'pm-dthumb__img' -}}
+            {{- pm_insp.image | image_url: width: 144 | image_tag: width: 48, height: 48, widths: '48, 96, 144', sizes: '48px', loading: 'lazy', alt: pm_mgx_dalt, class: 'pm-dthumb__img' -}}
           </span>
         {%- endif -%}
         <span class="pm-dmeta__text">Inspired by: <span class="inspiration_heading">{{ pm_short }}</span></span>

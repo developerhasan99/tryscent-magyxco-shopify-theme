@@ -171,7 +171,7 @@
                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mgx-src="{{ poster_image | image_url: width: poster_width }}"
                 width="{{ poster_image.width }}"
                 height="{{ poster_image.height }}"
-                alt=""
+                alt="MAGYX customer video"
                 aria-hidden="true"
                 loading="lazy"
                 fetchpriority="low">
@@ -199,7 +199,7 @@
                   <img
                     class="ugc-row__product-thumb"
                     src="{{ clip_product.featured_image | image_url: width: 132 }}"
-                    alt=""
+                    alt="{{ clip_product.title | escape }}"
                     width="44"
                     height="44"
                     loading="lazy">

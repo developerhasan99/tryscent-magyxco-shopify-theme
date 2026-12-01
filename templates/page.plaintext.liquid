@@ -1,0 +1,1 @@
+{%- layout none -%}{{ page.metafields.custom.plain_text.value | default: page.metafields.custom.plain_text }}{%- if localization.country.iso_code != 'US' -%}{{ page.metafields.custom.plain_text_intl.value }}{%- endif -%}
