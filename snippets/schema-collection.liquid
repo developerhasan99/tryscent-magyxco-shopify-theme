@@ -1,26 +1,32 @@
 {%- comment -%}
-  Collection ItemList schema (helps category pages).
+  Collection ItemList schema. MGX b15: skips seo.hidden products and, in the US, the US-off scents; URLs are market-local (request.origin).
 {%- endcomment -%}
-
 {%- assign limit_count = 24 -%}
-
+{%- assign mgx_us_off = 'myslf-dupe-no-367,smells-like-lady-million-no-023,smells-like-cherie-no-082,smells-like-ocean-di-gioia-no-191,smells-like-white-night-no-197,smells-like-black-musk-no-457,miss-dior-cherie-dupe-no-082,musc-noir-dupe-no-457' | split: ',' -%}
+{%- assign mgx_is_us = false -%}{%- if localization.country.iso_code == 'US' -%}{%- assign mgx_is_us = true -%}{%- endif -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "@id": "{{ shop.url }}{{ collection.url }}#collection",
+  "@id": {{ request.origin | append: collection.url | append: '#collection' | json }},
   "name": {{ collection.title | json }},
-  "url": {{ shop.url | append: collection.url | json }},
+  "url": {{ request.origin | append: collection.url | json }},
   "mainEntity": {
     "@type": "ItemList",
     "itemListElement": [
-      {%- for p in collection.products limit: limit_count -%}
+      {%- assign mgx_pos = 0 -%}
+      {%- for p in collection.products -%}
+      {%- if mgx_pos >= limit_count -%}{%- break -%}{%- endif -%}
+      {%- if p.metafields.seo.hidden == 1 -%}{%- continue -%}{%- endif -%}
+      {%- if mgx_is_us and mgx_us_off contains p.handle -%}{%- continue -%}{%- endif -%}
+      {%- assign mgx_pos = mgx_pos | plus: 1 -%}
+      {%- if mgx_pos > 1 -%},{%- endif -%}
       {
         "@type": "ListItem",
-        "position": {{ forloop.index }},
-        "url": {{ shop.url | append: p.url | json }},
+        "position": {{ mgx_pos }},
+        "url": {{ request.origin | append: p.url | json }},
         "name": {{ p.title | json }}
-      }{% unless forloop.last %},{% endunless %}
+      }
       {%- endfor -%}
     ]
   }

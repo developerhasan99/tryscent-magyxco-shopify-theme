@@ -30,6 +30,7 @@
     {%- endunless -%}
 
     {%- assign mgx_title = page_title | replace: 'Magyx Perfume', 'MAGYX Perfume' -%}
+    {%- if template.name == 'index' -%}{%- assign mgx_title = 'MAGYX Perfume | MAGYX parfum / parfüm | Signature Scents' -%}{%- endif -%}
     <title>
       {{ mgx_title }}
       {%- if current_tags %}
@@ -40,11 +41,41 @@
         &ndash; MAGYX{% endunless -%}
     </title>
 
-    {% if page_description %}
-      <meta name="description" content="{{ page_description | escape }}">
-    {% elsif template.name == 'collection' and collection %}
-      <meta name="description" content="Shop {{ collection.title | escape }} by MAGYX: 50 ml Eau de Parfum inspired by designer scents, 21% perfume oil, 12+ hours wear.">
-    {% endif %}
+    {%- comment -%} MAGYX batch 8: unique meta per page (pagination, tag, empty fallbacks) + noindex on search/tag/filter/vendor/type pages {%- endcomment -%}
+    {%- capture mgx_desc -%}
+      {%- if template.name == 'index' -%}MAGYX parfum / parfüm: Eau de Parfum alternatives to designer scents with 21% perfume oil, 12+ hours wear, made in the EU and vegan. 60-day money-back guarantee.
+      {%- elsif page_description -%}{{ page_description }}
+      {%- elsif template.name == 'collection' and collection -%}Shop {{ collection.title }} by MAGYX: 50 ml Eau de Parfum inspired by designer scents, 21% perfume oil, 12+ hours wear.
+      {%- elsif template.name == 'blog' -%}The MAGYX journal: guides to perfume dupes, longevity and finding the designer scent you love. Eau de Parfum, 21% perfume oil, 12+ hours.
+      {%- elsif template.name == 'page' and page -%}{{ page.title }} at MAGYX: Eau de Parfum inspired by designer scents, 21% perfume oil, 12+ hours wear and a 60-day money-back guarantee.
+      {%- endif -%}
+    {%- endcapture -%}
+    {%- assign mgx_desc = mgx_desc | strip -%}
+    {%- if mgx_desc != blank -%}
+      {%- if template.name == 'search' -%}{%- assign mgx_desc = 'Search the MAGYX catalog of Eau de Parfum alternatives to designer scents.' -%}{%- endif -%}
+      {%- if current_tags -%}{%- assign mgx_tagstr = current_tags | join: ', ' -%}{%- assign mgx_desc = mgx_desc | append: ' Tagged: ' | append: mgx_tagstr -%}{%- endif -%}
+      {%- if current_page != 1 -%}{%- assign mgx_desc = mgx_desc | append: ' – Page ' | append: current_page -%}{%- endif -%}
+      <meta name="description" content="{{ mgx_desc | escape }}">
+    {%- endif -%}
+    {%- liquid
+      assign mgx_noindex = false
+      if template.name == 'search' or current_tags
+        assign mgx_noindex = true
+      endif
+      if request.path contains '/collections/vendors' or request.path contains '/collections/types'
+        assign mgx_noindex = true
+      endif
+      if template.name == 'collection' and collection.filters
+        for f in collection.filters
+          if f.active_values.size > 0 or f.min_value.value != blank or f.max_value.value != blank
+            assign mgx_noindex = true
+          endif
+        endfor
+      endif
+    -%}
+    {%- if mgx_noindex %}
+    <meta name="robots" content="noindex,follow">
+    {%- endif %}
 
     {% render 'meta-tags' %}
 
@@ -531,7 +562,7 @@ body {
     {% render 'bundle-cart-guard' %}
     {%- render 'mgx-price-compare' -%}
 <script>/* MAGYX: deferred images (data-mgx-src) load when near the viewport, or 1.5 s after page load. */(function(){function go(i){if(i.dataset.mgxSrcset){i.srcset=i.dataset.mgxSrcset;i.removeAttribute('data-mgx-srcset');}if(i.dataset.mgxSrc){i.src=i.dataset.mgxSrc;i.removeAttribute('data-mgx-src');}}var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);go(e.target);}});},{rootMargin:'300px 0px'}):null;function scan(){document.querySelectorAll('img[data-mgx-src]').forEach(function(i){if(io){io.observe(i);}else{go(i);}});}if(document.readyState!=='loading'){scan();}else{document.addEventListener('DOMContentLoaded',scan);}window.addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('img[data-mgx-src]').forEach(go);},1500);});document.addEventListener('touchstart',function(){document.querySelectorAll('.swiper img[data-mgx-src]').forEach(go);},{once:true,passive:true});})();</script>
-  {%- render 'mgx-currency-symbol' -%}
+      {%- render 'mgx-currency-symbol' -%}
 {%- render 'mgx-us-units' -%}
-</body>
+  </body>
 </html>
