@@ -29,12 +29,22 @@ Namespace/key can be changed below.
 {%- capture mgx_desc -%}{{ product.description | replace: '</p>', ' </p>' | replace: '<br', '; <br' | replace: '</li>', ' </li>' | replace: '</h2>', '. </h2>' | replace: '</h3>', '. </h3>' | replace: '</h4>', '. </h4>' | replace: '</td>', ' </td>' | strip_html | strip_newlines }}{%- endcapture -%}
 {%- assign mgx_desc = mgx_desc | split: ' ' | join: ' ' | replace: '.. ', '. ' | replace: ':. ', ': ' | strip -%}
 {%- if mgx_desc.size > 600 -%}{%- assign mgx_cut = mgx_desc | slice: 0, 600 | split: '. ' -%}{%- assign mgx_last = mgx_cut | last -%}{%- assign mgx_desc = mgx_cut | join: '. ' | remove_last: mgx_last | strip -%}{%- endif -%}
+{%- comment -%} MGX pilot 247 (preview only): copy from custom.pilot_copy_v1, guarded; other products unchanged. {%- endcomment -%}{%- liquid
+  assign mgx_pb = blank
+  if product != blank and product.metafields.custom.pilot_copy_v1 != blank
+    assign mgx_pc = product.metafields.custom.pilot_copy_v1.value
+    assign mgx_pk = localization.country.iso_code
+    assign mgx_pb = mgx_pc[mgx_pk]
+    assign mgx_pp = product.selected_or_first_available_variant.price | money
+    assign mgx_pd = product.metafields.custom.original_retail_price.value | append: '' | plus: 0 | money_without_trailing_zeros
+  endif
+-%}{%- if mgx_pb != blank -%}{%- assign mgx_desc = mgx_pb.schema_description | replace: '[[P]]', mgx_pp | replace: '[[D]]', mgx_pd -%}{%- endif -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Product",
   "@id": "{{ shop.url }}{{ product.url }}#product",
-  "name": {{ product.title | strip | json }},
+  "name": {% if mgx_pb != blank %}{{ mgx_pb.h1 | json }}{% else %}{{ product.title | strip | json }}{% endif %},
   "url": {{ shop.url | append: product.url | json }},
   "description": {{ mgx_desc | json }},
   "brand": {

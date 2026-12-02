@@ -1,4 +1,13 @@
-<product-info
+{%- comment -%} MGX pilot 247 (preview only): copy from custom.pilot_copy_v1, guarded; other products unchanged. {%- endcomment -%}{%- liquid
+  assign mgx_pb = blank
+  if product != blank and product.metafields.custom.pilot_copy_v1 != blank
+    assign mgx_pc = product.metafields.custom.pilot_copy_v1.value
+    assign mgx_pk = localization.country.iso_code
+    assign mgx_pb = mgx_pc[mgx_pk]
+    assign mgx_pp = product.selected_or_first_available_variant.price | money
+    assign mgx_pd = product.metafields.custom.original_retail_price.value | append: '' | plus: 0 | money_without_trailing_zeros
+  endif
+-%}<product-info
   id="MainProduct-{{ section.id }}"
   class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}"
   data-section="{{ section.id }}"
@@ -454,7 +463,7 @@
                     </div>
                   {%- endif -%}  
                   <h1 class="font-bold text-xl md:text-3xl !tracking-normal {% if product.tags contains 'bestseller' or product.tags contains 'onsale' %}pt-8{% endif %}">
-                    {{ product.title }}
+                    {% if mgx_pb != blank %}{{ mgx_pb.h1 }}{% else %}{{ product.title }}{% endif %}
                   </h1>
                 </div>
               {%- when 'price' -%}
@@ -1114,7 +1123,30 @@
                       </summary>
                       <div class="accordion__content rte" id="ProductAccordion-{{ block.id }}-{{ section.id }}">
                         {%- if acc_heading == 'Description' and product.title contains 'No.' -%}{%- render 'mgx-fact-card', p: product -%}{%- endif -%}
-                        {{ block.settings.content }}
+                        {%- if acc_heading == 'Description' and mgx_pb != blank -%}<style>
+.rte .mgx-pilot h2{font-size:1.2em;font-weight:700;line-height:1.3;margin:1.5em 0 .5em}
+.rte .mgx-pilot > h2:first-child{margin-top:.4em}
+.rte .mgx-pilot h3{font-size:1.02em;font-weight:700;line-height:1.35;margin:1.2em 0 .45em}
+.rte .mgx-pilot p{margin:0 0 .85em;line-height:1.6}
+.rte .mgx-pilot ul{margin:0 0 1.1em;padding-left:1.15em}
+.rte .mgx-pilot li{margin:.35em 0;line-height:1.55}
+.rte .mgx-pilot table{width:100%;border-collapse:collapse;border:0;border-top:1px solid rgba(0,0,0,.12);margin:.3em 0 1.3em;font-size:.95em;table-layout:auto;box-shadow:none}
+.rte .mgx-pilot th,.rte .mgx-pilot td{padding:9px 10px;border:0;border-bottom:1px solid rgba(0,0,0,.12);text-align:left;vertical-align:top;line-height:1.45;background:none}
+.rte .mgx-pilot th{font-weight:700;color:rgb(var(--color-foreground,0,0,0))}
+.rte .mgx-pilot .mgx-spec th{width:36%;padding-left:0}
+.rte .mgx-pilot .mgx-spec td{padding-right:0}
+.rte .mgx-pilot .mgx-compare thead th{background:rgba(0,0,0,.04);font-size:.95em}
+.rte .mgx-pilot .mgx-compare td[colspan]{text-align:center;font-weight:700}
+.rte .mgx-pilot th,.rte .mgx-pilot td{word-break:normal;overflow-wrap:normal;hyphens:none}
+.rte .mgx-pilot .mgx-compare tbody th{white-space:nowrap;width:1%;padding-left:0}
+@media screen and (max-width:600px){
+ .rte .mgx-pilot{font-size:.95em}
+ .rte .mgx-pilot .mgx-spec tr{display:block;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.12)}
+ .rte .mgx-pilot .mgx-spec th,.rte .mgx-pilot .mgx-spec td{display:block;width:auto;padding:0;border:0}
+ .rte .mgx-pilot .mgx-spec th{margin-bottom:2px}
+ .rte .mgx-pilot .mgx-compare th,.rte .mgx-pilot .mgx-compare td{padding:7px 6px;font-size:.9em}
+}
+</style>{{ mgx_pb.body_html | replace: '[[P]]', mgx_pp | replace: '[[D]]', mgx_pd }}{%- elsif mgx_pb != blank -%}{{ block.settings.content | replace: '<br/><br/>', '</p><p>' | replace: '<br><br>', '</p><p>' | replace: ' </p>', '</p>' }}{%- else -%}{{ block.settings.content }}{%- endif -%}
                         {{ block.settings.page.content }}
                       </div>
                     </details>

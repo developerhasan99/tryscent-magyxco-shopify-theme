@@ -16,6 +16,16 @@
     assign og_url = request.origin
   endif
 %}
+{%- comment -%} MGX pilot 247 (preview only): copy from custom.pilot_copy_v1, guarded; other products unchanged. {%- endcomment -%}{%- liquid
+  assign mgx_pb = blank
+  if product != blank and product.metafields.custom.pilot_copy_v1 != blank
+    assign mgx_pc = product.metafields.custom.pilot_copy_v1.value
+    assign mgx_pk = localization.country.iso_code
+    assign mgx_pb = mgx_pc[mgx_pk]
+    assign mgx_pp = product.selected_or_first_available_variant.price | money
+    assign mgx_pd = product.metafields.custom.original_retail_price.value | append: '' | plus: 0 | money_without_trailing_zeros
+  endif
+-%}{%- if mgx_pb != blank -%}{%- assign og_title = mgx_pb.meta_title -%}{%- assign og_description = mgx_pb.meta_description | replace: '[[P]]', mgx_pp | replace: '[[D]]', mgx_pd -%}{%- endif -%}
 
 <meta property="og:site_name" content="MAGYX">
 <meta property="og:url" content="{{ og_url }}">
