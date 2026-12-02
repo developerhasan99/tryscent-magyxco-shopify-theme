@@ -3660,3 +3660,5 @@ details-disclosure > details {
 .rte table{display:block;overflow-x:auto;max-width:100%}
 .rte .mgx-pilot table{display:table}
 .rte th{text-align:left}
+/* MGX visual gate 2 Dec (2): trust strip captions under buy box 12px -> 13px */
+.w-28 > .p-3 p.m-0{font-size:13px;line-height:1.3}
