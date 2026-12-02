@@ -5,7 +5,7 @@
   assign og_description = page_description | default: shop.description | default: 'MAGYX'
 
   if request.page_type == 'index'
-    assign og_description = 'MAGYX parfum / parfüm: Eau de Parfum alternatives to designer scents with 21% perfume oil, 12+ hours wear, made in the EU and vegan. 60-day money-back guarantee.'
+    assign og_description = 'MAGYX parfum / parfüm: designer-inspired Eau de Parfum. 21% perfume oil, 12+ hours, made in the EU, vegan and cruelty-free. 60-day money-back guarantee.'
   endif
 
   if request.page_type == 'product'
