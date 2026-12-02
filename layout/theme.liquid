@@ -31,6 +31,7 @@
 
     {%- assign mgx_title = page_title | replace: 'Magyx Perfume', 'MAGYX Perfume' -%}
     {%- if template.name == 'index' -%}{%- assign mgx_title = 'MAGYX Perfume | MAGYX parfum / parfüm | Signature Scents' -%}{%- endif -%}
+    {%- comment -%} MGX b19: /collections/all is Shopify's built-in collection (no SEO fields). {%- endcomment -%}{%- if template.name == 'collection' and collection.handle == 'all' -%}{%- assign mgx_title = 'All Perfume Dupes – Designer-Inspired Scents | MAGYX' -%}{%- endif -%}
     <title>
       {{ mgx_title }}
       {%- if current_tags %}
@@ -44,6 +45,7 @@
     {%- comment -%} MAGYX batch 8: unique meta per page (pagination, tag, empty fallbacks) + noindex on search/tag/filter/vendor/type pages {%- endcomment -%}
     {%- capture mgx_desc -%}
       {%- if template.name == 'index' -%}MAGYX parfum / parfüm: designer-inspired Eau de Parfum. 21% perfume oil, 12+ hours, made in the EU, vegan and cruelty-free. 60-day money-back guarantee.
+      {%- elsif template.name == 'collection' and collection.handle == 'all' -%}All MAGYX perfume dupes in one place: designer-inspired Eau de Parfum, 95% similar, 21% perfume oil, 12+ hours. 60-day money-back guarantee.
       {%- elsif page_description -%}{{ page_description }}
       {%- elsif template.name == 'collection' and collection -%}Shop {{ collection.title }} by MAGYX: 50 ml Eau de Parfum inspired by designer scents, 21% perfume oil, 12+ hours wear.
       {%- elsif template.name == 'blog' -%}The MAGYX journal: guides to perfume dupes, longevity and finding the designer scent you love. Eau de Parfum, 21% perfume oil, 12+ hours.
