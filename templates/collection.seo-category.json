@@ -15,8 +15,8 @@
         "stat_1": {
           "type": "stat",
           "settings": {
-            "title": "20% perfume oil",
-            "detail": "Every MAGYX fragrance is Eau de Parfum strength: 20% fragrance oil for up to 12 hours of wear."
+            "title": "21% perfume oil",
+            "detail": "Every MAGYX fragrance is Eau de Parfum strength: 21% fragrance oil for 12+ hours of wear."
           }
         },
         "stat_2": {
@@ -132,7 +132,7 @@
         "heading": "Designer-Inspired Perfumes for Women",
         "lead": "Compare [count] designer-inspired perfumes for women from [price], tracked shipping, and a 60-day scent guarantee.",
         "read_more_label": "Read more",
-        "read_more": "<p>Pick the designer scent you already love: each perfume names the original it is inspired by, and customers call them “incredibly close to the original.” Every bottle has 20% perfume oil from Grasse, France, for up to 12 hours of wear. Not sure yet? Take the <a href=\"/pages/scent-quiz\">scent quiz</a>, and if a scent isn't right, the 60-Day Scent Satisfaction Guarantee gives store credit or a free exchange.</p>",
+        "read_more": "<p>Pick the designer scent you already love: each perfume names the original it is inspired by, and customers call them “incredibly close to the original.” Every bottle has 21% perfume oil from Grasse, France, for 12+ hours of wear. Not sure yet? Take the <a href=\"/pages/scent-quiz\">scent quiz</a>, and if a scent isn't right, the 60-Day Scent Satisfaction Guarantee gives store credit or a free exchange.</p>",
         "links_label": "Shop women's scents by occasion and season",
         "padding_top": 24,
         "padding_bottom": 8
@@ -217,7 +217,7 @@
           "type": "faq",
           "settings": {
             "question": "How long does the scent last?",
-            "answer": "<p>Up to 12 hours. Every Magyx perfume is Eau de Parfum strength with 20% perfume oil, and more oil means a longer-lasting scent. Start with two sprays: customers say a little goes a long way.</p>"
+            "answer": "<p>Up to 12 hours. Every Magyx perfume is Eau de Parfum strength with 21% perfume oil, and more oil means a longer-lasting scent. Start with two sprays: customers say a little goes a long way.</p>"
           }
         },
         "faq_3": {
