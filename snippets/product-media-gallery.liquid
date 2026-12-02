@@ -4,9 +4,10 @@
 
 {% liquid
   # Products tagged 'own_gallery' show only their own images, no marketing images
-  unless product.tags contains 'own_gallery'
-    assign marketing_images = shop.metaobjects['marketing_images']['english'].images.value
-  endunless
+  # MGX b12 (1 Dec): the 6 shared marketing images show EUR prices ("under €15"), "ships in 3-7 days", cruelty-free and "4.7/5, 10,000+ customers", none of which is approved for magyx.co. Off until compliant per-market versions exist. Roll back: restore the 3 lines below.
+  # unless product.tags contains 'own_gallery'
+  #   assign marketing_images = shop.metaobjects['marketing_images']['english'].images.value
+  # endunless
 %}
 
 <div class="sticky top-6">

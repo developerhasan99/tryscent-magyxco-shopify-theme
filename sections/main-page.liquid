@@ -19,7 +19,8 @@
     {{ page.title | escape }}
   </h1>
   <div class="rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-    {{ page.content }}
+    {%- render 'mgx-us-alt', html: page.content -%}
+{%- if page.handle == 'ai-catalog-map' -%}{%- render 'mgx-catalog-all' -%}{%- endif -%}
   </div>
 </div>
 

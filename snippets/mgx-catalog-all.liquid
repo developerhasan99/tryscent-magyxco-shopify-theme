@@ -1,0 +1,11 @@
+{%- comment -%} MGX b13: catalog map lists every active, indexable product sold in the visitor's market (Liquid only returns products in this market's catalog, so US-off scents appear only outside the US). {%- endcomment -%}
+{%- assign mgx_us_off = 'myslf-dupe-no-367,smells-like-lady-million-no-023,smells-like-cherie-no-082,smells-like-ocean-di-gioia-no-191,smells-like-white-night-no-197,smells-like-black-musk-no-457,miss-dior-cherie-dupe-no-082,musc-noir-dupe-no-457' | split: ',' -%}{%- assign mgx_is_us = false -%}{%- if localization.country.iso_code == 'US' -%}{%- assign mgx_is_us = true -%}{%- endif -%}
+{%- paginate collections.all.products by 250 -%}
+<h2>Every MAGYX product in your market</h2>
+<ul class="mgx-catalog-all">
+{%- for p in collections.all.products -%}{%- if p.metafields.seo.hidden == 1 -%}{%- continue -%}{%- endif -%}{%- if mgx_is_us and mgx_us_off contains p.handle -%}{%- continue -%}{%- endif -%}
+<li><a href="{{ p.url }}">{{ p.title | escape }}</a> {{ p.price | money }}</li>
+{%- endfor -%}
+</ul>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"MAGYX catalog","itemListElement":[{%- assign mgx_pos = 0 -%}{%- for p in collections.all.products -%}{%- if p.metafields.seo.hidden == 1 -%}{%- continue -%}{%- endif -%}{%- if mgx_is_us and mgx_us_off contains p.handle -%}{%- continue -%}{%- endif -%}{%- assign mgx_pos = mgx_pos | plus: 1 -%}{%- if mgx_pos > 1 -%},{%- endif -%}{"@type":"ListItem","position":{{ mgx_pos }},"url":{{ request.origin | append: p.url | json }},"name":{{ p.title | json }}}{%- endfor -%}]}</script>
+{%- endpaginate -%}

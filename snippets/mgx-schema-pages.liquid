@@ -1,0 +1,11 @@
+{%- comment -%} MGX b13: WebPage (pages) / Blog (blog index) + BreadcrumbList with a market-aware Home. Smells-like pages already print their own BreadcrumbList, so only WebPage there. {%- endcomment -%}
+{%- assign mgx_home = request.origin | append: routes.root_url -%}
+{%- if template.name == 'page' -%}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":{{ request.origin | append: page.url | json }},"url":{{ request.origin | append: page.url | json }},"name":{{ page.title | json }},"inLanguage":{{ request.locale.iso_code | json }},"isPartOf":{"@id":{{ shop.url | append: '/#website' | json }}},"publisher":{"@id":{{ shop.url | append: '/#organization' | json }}}}</script>
+{%- unless template.suffix == 'smells-like' -%}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":{{ mgx_home | json }}},{"@type":"ListItem","position":2,"name":{{ page.title | json }},"item":{{ request.origin | append: page.url | json }}}]}</script>
+{%- endunless -%}
+{%- elsif template.name == 'blog' -%}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","@id":{{ request.origin | append: blog.url | json }},"url":{{ request.origin | append: blog.url | json }},"name":{{ blog.title | json }},"publisher":{"@id":{{ shop.url | append: '/#organization' | json }}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":{{ mgx_home | json }}},{"@type":"ListItem","position":2,"name":{{ blog.title | json }},"item":{{ request.origin | append: blog.url | json }}}]}</script>
+{%- endif -%}

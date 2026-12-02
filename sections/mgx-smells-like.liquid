@@ -38,6 +38,7 @@
     assign page_body = mgx_nb
   endif
 -%}
+{%- capture page_body -%}{%- render 'mgx-us-alt', html: page_body -%}{%- endcapture -%}
 
 {%- style -%}
   .mgx-sl{--mgx-line:rgba(var(--color-foreground),.12);--mgx-soft:rgba(var(--color-foreground),.04);--mgx-muted:rgba(var(--color-foreground),.72);--mgx-green:#1f4d3a;padding:12px 0 48px}
@@ -123,9 +124,19 @@
     <h1>{{ page.title | escape }}</h1>
 
     {%- if p == blank or hide_p -%}
+        {%- capture mgx_alt_h -%}{%- render 'mgx-us-alt', page_handle: page.handle -%}{%- endcapture -%}
+        {%- assign mgx_alt = all_products[mgx_alt_h] -%}
+        {%- if mgx_alt_h != blank and mgx_alt != blank and mgx_alt.available -%}
+          <div class="mgx-usalt" style="display:flex;gap:12px;align-items:center;border:1px solid #e5e5e5;border-radius:10px;padding:12px;margin:16px 0">
+            {%- if mgx_alt.featured_image -%}<a href="{{ mgx_alt.url }}" style="flex:0 0 96px">{{ mgx_alt.featured_image | image_url: width: 192 | image_tag: width: 96, height: 96, loading: 'lazy', alt: mgx_alt.title, style: 'width:96px;height:96px;object-fit:cover;border-radius:8px' }}</a>{%- endif -%}
+            <div><p style="margin:0 0 4px;font-size:1.3rem">This scent isn't sold in the US yet. The closest match we ship to the US:</p>
+            <p style="margin:0 0 8px;font-weight:700"><a href="{{ mgx_alt.url }}">{{ mgx_alt.title | escape }}</a> <span>{{ mgx_alt.price | money }}</span></p>
+            <a class="button" href="{{ mgx_alt.url }}">Shop the US match</a></div>
+          </div>
+        {%- endif -%}
       <div class="rte">{{ page_body }}</div>
-      {%- if hide_p -%}
-        <p><a href="/pages/smells-like">This scent isn't sold in your country. See all smells-like matches</a></p>
+      {%- if hide_p or p == blank -%}
+        <p><a href="/pages/smells-like">See all smells-like matches</a></p>
       {%- endif -%}
     {%- else -%}
       {%- liquid

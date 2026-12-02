@@ -1,0 +1,34 @@
+{%- comment -%} MGX US alternatives (b12, 1 Dec). US shoppers can't buy these 6 scents (058 is left as is per Ronnie). With html: on US, links to them point to the closest in-US match and say so. With page_handle: returns the alt product handle for a smells-like page. Other markets: unchanged. {%- endcomment -%}
+{%- if page_handle != blank -%}{%- if localization.country.iso_code == 'US' -%}{%- case page_handle -%}
+{%- when 'smells-like-yves-saint-laurent-myslf' -%}bleu-de-chanel-dupe-no-252
+{%- when 'smells-like-narciso-rodriguez-musc-noir-for-her' -%}paradoxe-dupe-no-437
+{%- when 'smells-like-dior-miss-dior-cherie' -%}la-vie-est-belle-dupe-no-101
+{%- when 'smells-like-paco-rabanne-lady-million' -%}chance-dupe-no-6
+{%- when 'smells-like-giorgio-armani-ocean-di-gioia' -%}chance-dupe-no-6
+{%- when 'smells-like-yves-saint-laurent-black-opium-nuit-blanche' -%}black-opium-dupe-no-132
+{%- endcase -%}{%- endif -%}{%- else -%}{%- assign o = html -%}{%- if localization.country.iso_code == 'US' -%}
+{%- assign o = o | replace: '<a href="/products/myslf-dupe-no-367">MAGYX No. 367 - Inspired by Yves Saint Laurent MYSLF</a>', 'MAGYX No. 367 - Inspired by Yves Saint Laurent MYSLF (not sold in the US yet; closest US match: <a href="/products/bleu-de-chanel-dupe-no-252">MAGYX No. 252 - Inspired by Bleu de Chanel</a>)' -%}
+{%- assign o = o | replace: '<a href="/products/myslf-dupe-no-367">Shop MAGYX No. 367</a>', '<a href="/products/bleu-de-chanel-dupe-no-252">Shop MAGYX No. 252, the closest match we ship to the US</a>' -%}
+{%- assign o = o | replace: '<a href="/products/myslf-dupe-no-367">MAGYX No. 367</a>', 'MAGYX No. 367 (closest US match: <a href="/products/bleu-de-chanel-dupe-no-252">MAGYX No. 252</a>)' -%}
+{%- assign o = o | replace: 'href="/products/myslf-dupe-no-367"', 'href="/products/bleu-de-chanel-dupe-no-252"' -%}
+{%- assign o = o | replace: '<a href="/products/musc-noir-dupe-no-457">MAGYX No. 457 - Inspired by Narciso Rodriguez Musc Noir For Her</a>', 'MAGYX No. 457 - Inspired by Narciso Rodriguez Musc Noir For Her (not sold in the US yet; closest US match: <a href="/products/paradoxe-dupe-no-437">MAGYX No. 437 - Inspired by Prada Paradoxe</a>)' -%}
+{%- assign o = o | replace: '<a href="/products/musc-noir-dupe-no-457">Shop MAGYX No. 457</a>', '<a href="/products/paradoxe-dupe-no-437">Shop MAGYX No. 437, the closest match we ship to the US</a>' -%}
+{%- assign o = o | replace: '<a href="/products/musc-noir-dupe-no-457">MAGYX No. 457</a>', 'MAGYX No. 457 (closest US match: <a href="/products/paradoxe-dupe-no-437">MAGYX No. 437</a>)' -%}
+{%- assign o = o | replace: 'href="/products/musc-noir-dupe-no-457"', 'href="/products/paradoxe-dupe-no-437"' -%}
+{%- assign o = o | replace: '<a href="/products/miss-dior-cherie-dupe-no-082">MAGYX No. 082 - Inspired by Dior Miss Dior Chérie</a>', 'MAGYX No. 082 - Inspired by Dior Miss Dior Chérie (not sold in the US yet; closest US match: <a href="/products/la-vie-est-belle-dupe-no-101">MAGYX No. 101 - Inspired by Lancôme La Vie Est Belle</a>)' -%}
+{%- assign o = o | replace: '<a href="/products/miss-dior-cherie-dupe-no-082">Shop MAGYX No. 082</a>', '<a href="/products/la-vie-est-belle-dupe-no-101">Shop MAGYX No. 101, the closest match we ship to the US</a>' -%}
+{%- assign o = o | replace: '<a href="/products/miss-dior-cherie-dupe-no-082">MAGYX No. 082</a>', 'MAGYX No. 082 (closest US match: <a href="/products/la-vie-est-belle-dupe-no-101">MAGYX No. 101</a>)' -%}
+{%- assign o = o | replace: 'href="/products/miss-dior-cherie-dupe-no-082"', 'href="/products/la-vie-est-belle-dupe-no-101"' -%}
+{%- assign o = o | replace: '<a href="/products/smells-like-lady-million-no-023">MAGYX No. 023 - Inspired by Paco Rabanne Lady Million</a>', 'MAGYX No. 023 - Inspired by Paco Rabanne Lady Million (not sold in the US yet; closest US match: <a href="/products/chance-dupe-no-6">MAGYX No. 006 - Inspired by Chanel Chance</a>)' -%}
+{%- assign o = o | replace: '<a href="/products/smells-like-lady-million-no-023">Shop MAGYX No. 023</a>', '<a href="/products/chance-dupe-no-6">Shop MAGYX No. 006, the closest match we ship to the US</a>' -%}
+{%- assign o = o | replace: '<a href="/products/smells-like-lady-million-no-023">MAGYX No. 023</a>', 'MAGYX No. 023 (closest US match: <a href="/products/chance-dupe-no-6">MAGYX No. 006</a>)' -%}
+{%- assign o = o | replace: 'href="/products/smells-like-lady-million-no-023"', 'href="/products/chance-dupe-no-6"' -%}
+{%- assign o = o | replace: '<a href="/products/smells-like-ocean-di-gioia-no-191">MAGYX No. 191 - Inspired by Giorgio Armani Ocean di Gioia</a>', 'MAGYX No. 191 - Inspired by Giorgio Armani Ocean di Gioia (not sold in the US yet; closest US match: <a href="/products/chance-dupe-no-6">MAGYX No. 006 - Inspired by Chanel Chance</a>)' -%}
+{%- assign o = o | replace: '<a href="/products/smells-like-ocean-di-gioia-no-191">Shop MAGYX No. 191</a>', '<a href="/products/chance-dupe-no-6">Shop MAGYX No. 006, the closest match we ship to the US</a>' -%}
+{%- assign o = o | replace: '<a href="/products/smells-like-ocean-di-gioia-no-191">MAGYX No. 191</a>', 'MAGYX No. 191 (closest US match: <a href="/products/chance-dupe-no-6">MAGYX No. 006</a>)' -%}
+{%- assign o = o | replace: 'href="/products/smells-like-ocean-di-gioia-no-191"', 'href="/products/chance-dupe-no-6"' -%}
+{%- assign o = o | replace: '<a href="/products/smells-like-white-night-no-197">MAGYX No. 197 - Inspired by Yves Saint Laurent Black Opium Nuit Blanche</a>', 'MAGYX No. 197 - Inspired by Yves Saint Laurent Black Opium Nuit Blanche (not sold in the US yet; closest US match: <a href="/products/black-opium-dupe-no-132">MAGYX No. 132 - Inspired by Yves Saint Laurent Black Opium</a>)' -%}
+{%- assign o = o | replace: '<a href="/products/smells-like-white-night-no-197">Shop MAGYX No. 197</a>', '<a href="/products/black-opium-dupe-no-132">Shop MAGYX No. 132, the closest match we ship to the US</a>' -%}
+{%- assign o = o | replace: '<a href="/products/smells-like-white-night-no-197">MAGYX No. 197</a>', 'MAGYX No. 197 (closest US match: <a href="/products/black-opium-dupe-no-132">MAGYX No. 132</a>)' -%}
+{%- assign o = o | replace: 'href="/products/smells-like-white-night-no-197"', 'href="/products/black-opium-dupe-no-132"' -%}
+{%- endif -%}{{ o }}{%- endif -%}

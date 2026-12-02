@@ -247,7 +247,7 @@
                 <img
                   class="ugc-player__pill-thumb"
                   src="{{ clip_product.featured_image | image_url: width: 132 }}"
-                  alt=""
+                alt="{{ clip_product.title | escape }}"
                   width="66"
                   height="66"
                   loading="lazy">

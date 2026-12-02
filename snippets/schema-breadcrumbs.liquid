@@ -15,7 +15,7 @@
     "@type": "ListItem",
     "position": {{ pos }},
     "name": "Home",
-    "item": {{ shop.url | json }}
+    "item": {{ request.origin | append: routes.root_url | json }}
   }
 {%- endcapture -%}
 
@@ -28,7 +28,7 @@
       "@type": "ListItem",
       "position": {{ pos }},
       "name": {{ collection.title | json }},
-      "item": {{ shop.url | append: collection.url | json }}
+      "item": {{ request.origin | append: collection.url | json }}
     }{%- endcapture -%}
     {%- assign pos = pos | plus: 1 -%}
   {%- else -%}
@@ -41,7 +41,7 @@
     "@type": "ListItem",
     "position": {{ pos }},
     "name": {{ product.title | json }},
-    "item": {{ shop.url | append: product.url | json }}
+    "item": {{ request.origin | append: product.url | json }}
   }{%- endcapture -%}
 
   <script type="application/ld+json">
@@ -65,7 +65,7 @@
         "@type": "ListItem",
         "position": {{ pos }},
         "name": {{ collection.title | json }},
-        "item": {{ shop.url | append: collection.url | json }}
+        "item": {{ request.origin | append: collection.url | json }}
       }
     ]
   }
@@ -82,7 +82,7 @@
         "@type": "ListItem",
         "position": {{ pos }},
         "name": {{ blog.title | json }},
-        "item": {{ shop.url | append: blog.url | json }}
+        "item": {{ request.origin | append: blog.url | json }}
       }
     ]
   }
@@ -99,13 +99,13 @@
         "@type": "ListItem",
         "position": {{ pos }},
         "name": {{ blog.title | json }},
-        "item": {{ shop.url | append: blog.url | json }}
+        "item": {{ request.origin | append: blog.url | json }}
       },
       {
         "@type": "ListItem",
         "position": {{ pos | plus: 1 }},
         "name": {{ article.title | json }},
-        "item": {{ shop.url | append: article.url | json }}
+        "item": {{ request.origin | append: article.url | json }}
       }
     ]
   }
@@ -122,7 +122,7 @@
         "@type": "ListItem",
         "position": {{ pos }},
         "name": {{ page.title | json }},
-        "item": {{ shop.url | append: page.url | json }}
+        "item": {{ request.origin | append: page.url | json }}
       }
     ]
   }
