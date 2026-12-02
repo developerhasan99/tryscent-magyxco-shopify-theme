@@ -1,1 +1,46 @@
-{%- layout none -%}{{ page.metafields.custom.plain_text.value | default: page.metafields.custom.plain_text }}{%- if localization.country.iso_code != 'US' -%}{{ page.metafields.custom.plain_text_intl.value }}{%- endif -%}
+{%- layout none -%}
+{%- comment -%} MGX b17: per-country llms. Static text from custom.plain_text (+ plain_text_intl outside the US); links rewritten into the visitor's market folder; a live header with this market's currency, prices, shipping and units; llms-full adds a live price + availability list for this market. {%- endcomment -%}
+{%- assign cc = localization.country.iso_code -%}
+{%- assign mgx_base = request.origin | append: routes.root_url -%}{%- assign mgx_last = mgx_base | slice: -1 -%}{%- if mgx_last == '/' -%}{%- assign mgx_base = mgx_base | remove_last: '/' -%}{%- endif -%}
+{%- capture mgx_body -%}{{ page.metafields.custom.plain_text.value | default: page.metafields.custom.plain_text }}{%- if cc != 'US' -%}{{ page.metafields.custom.plain_text_intl.value }}{%- endif -%}{%- endcapture -%}
+{%- if page.handle == 'llms' or page.handle == 'llms-full' -%}
+{%- assign mgx_body = mgx_body | replace: 'https://www.magyx.co/en-gb/', 'https://www.magyx.co/' | replace: '](https://www.magyx.co/', 'MGXLINK' | replace: '| https://www.magyx.co/products/', 'MGXPROD' -%}
+{%- assign mgx_l = '](' | append: mgx_base | append: '/' -%}{%- assign mgx_p = '| ' | append: mgx_base | append: '/products/' -%}
+{%- assign mgx_body = mgx_body | replace: 'MGXLINK', mgx_l | replace: 'MGXPROD', mgx_p -%}
+{%- assign ref = all_products['le-male-elixir-dupe-no-372'] -%}
+{%- case cc -%}{%- when 'US' -%}{%- assign mgx_sym = '$' -%}{%- when 'GB' -%}{%- assign mgx_sym = '£' -%}{%- when 'CA' -%}{%- assign mgx_sym = 'CA$' -%}{%- when 'AU' -%}{%- assign mgx_sym = 'A$' -%}{%- when 'NZ' -%}{%- assign mgx_sym = 'NZ$' -%}{%- when 'SG' -%}{%- assign mgx_sym = 'S$' -%}{%- when 'IE' -%}{%- assign mgx_sym = '€' -%}{%- else -%}{%- assign mgx_sym = cart.currency.symbol -%}{%- endcase -%}
+{%- case cc -%}
+{%- when 'US' -%}{%- assign mgx_ship = '$5.95; free on orders from $59 (FedEx/UPS)' -%}{%- assign mgx_size = '50 ml (1.7 fl oz)' -%}
+{%- when 'GB' -%}{%- assign mgx_ship = '£3.99; free on orders from £79' -%}{%- assign mgx_size = '50 ml' -%}
+{%- when 'CA' -%}{%- assign mgx_ship = 'CA$7.95; free on orders from CA$79' -%}{%- assign mgx_size = '50 ml' -%}
+{%- when 'AU' -%}{%- assign mgx_ship = 'A$7.95; free on orders from A$79' -%}{%- assign mgx_size = '50 ml' -%}
+{%- when 'SG' -%}{%- assign mgx_ship = 'S$6.00' -%}{%- assign mgx_size = '50 ml' -%}
+{%- when 'IE' -%}{%- assign mgx_ship = '€5.49' -%}{%- assign mgx_size = '50 ml' -%}
+{%- else -%}{%- assign mgx_ship = 'shown at checkout' -%}{%- assign mgx_size = '50 ml' -%}
+{%- endcase -%}
+{%- capture mgx_head -%}
+## This version: {{ localization.country.name }} ({{ cart.currency.iso_code }})
+- Store for {{ localization.country.name }}: {{ mgx_base }}/
+- Prices are charged in {{ cart.currency.iso_code }}. MAGYX 50 ml Eau de Parfum: {{ mgx_sym }}{{ ref.price_min | money_without_currency | strip_html }} (21% perfume oil){%- if ref.price_varies %}; Intense: {{ mgx_sym }}{{ ref.price_max | money_without_currency | strip_html }} (24% perfume oil){%- endif %}
+- Bottle size: {{ mgx_size }}
+- Shipping to {{ localization.country.name }}: {{ mgx_ship }}. Orders are processed in 1 business day and delivered in 2–4 business days, tracked.
+- Every link below points to the {{ localization.country.name }} store.{%- if cc == 'US' %} Some scents are sold outside the US only and are not listed here.{%- endif %}
+- Other countries: US https://www.magyx.co/pages/{{ page.handle }} · UK https://www.magyx.co/en-gb/pages/{{ page.handle }} · Canada https://www.magyx.co/en-ca/pages/{{ page.handle }} · Australia https://www.magyx.co/en-au/pages/{{ page.handle }} · New Zealand https://www.magyx.co/en-nz/pages/{{ page.handle }} · Singapore https://www.magyx.co/en-sg/pages/{{ page.handle }} · Ireland https://www.magyx.co/en-ie/pages/{{ page.handle }}
+{%- endcapture -%}
+{%- if cc != 'US' -%}{%- assign mgx_pl = '- Pricing (21% / Intense 24%), charged in local currency: United States $39.99 / $44.99; United Kingdom £21.99 / £25; Canada C$39.99 / C$45; Australia A$44.99 / A$48; New Zealand NZ$54.99 / NZ$58; Singapore S$37.99 / S$41; Ireland €24.99 / €29.95.
+' -%}{%- assign mgx_body = mgx_body | remove: mgx_pl | remove: ' US shipping is $5.95.' -%}{%- endif -%}
+{%- assign mgx_parts = mgx_body | split: '## Key facts' -%}
+{{ mgx_parts[0] }}{{ mgx_head }}
+
+## Key facts{{ mgx_parts[1] }}
+{%- if page.handle == 'llms-full' %}
+
+## Prices and availability in {{ localization.country.name }} ({{ cart.currency.iso_code }})
+Live prices for every product sold in {{ localization.country.name }}.
+{% paginate collections.all.products by 250 -%}
+{%- for p in collections.all.products -%}{%- if p.metafields.seo.hidden == 1 -%}{%- continue -%}{%- endif %}
+- {{ p.title }}: {{ mgx_sym }}{{ p.price_min | money_without_currency | strip_html }}{% if p.price_varies %} to {{ mgx_sym }}{{ p.price_max | money_without_currency | strip_html }}{% endif %} | {% if p.available %}in stock{% else %}sold out{% endif %} | {{ request.origin }}{{ p.url }}
+{%- endfor %}
+{%- endpaginate %}
+{%- endif %}
+{%- else -%}{{ mgx_body }}{%- endif -%}

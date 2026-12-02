@@ -15,19 +15,12 @@
         "legalName": "MAGIX GLOBAL PTE. LTD.",
         "url": {{ shop.url | json }},
         "email": "hello@magyx.co",
-        "contactPoint": { "@type": "ContactPoint", "contactType": "customer service", "email": "hello@magyx.co", "telephone": "+18883736114", "areaServed": ["US","GB","CA","AU","NZ","SG"], "availableLanguage": "en" },
+        "contactPoint": { "@type": "ContactPoint", "contactType": "customer service", "email": "hello@magyx.co", "telephone": "+18883736114", "areaServed": ["US","GB","CA","AU","NZ","SG","IE"], "availableLanguage": "en" },
         "logo": {
           "@type": "ImageObject",
           "url": {{ settings.logo | image_url: width: 600 | prepend: "https:" | json }}
         }
-        {%- comment -%}
-          OPTIONAL social links : Add your socials in theme settings or hardcode below.
-          {%- endcomment -%}
-          {%- if settings.social_instagram_link != blank or settings.social_tiktok_link != blank or settings.social_facebook_link != blank or settings.social_youtube_link != blank -%},
-            "sameAs" : [{%- assign socials = "" -%}{%- if settings.social_instagram_link != blank -%}
-                {{ settings.social_instagram_link | json }}
-                {%- assign socials = "x" -%}{%- endif -%} {%- if settings.social_tiktok_link != blank -%}{% if socials != "" %},{% endif %}{{ settings.social_tiktok_link | json }}{%- assign socials = "x" -%}{%- endif -%} {%- if settings.social_facebook_link != blank -%}{% if socials != "" %},{% endif %}{{ settings.social_facebook_link | json }}{%- assign socials = "x" -%}{%- endif -%} {%- if settings.social_youtube_link != blank -%}{% if socials != "" %},{% endif %}{{ settings.social_youtube_link | json }}{%- assign socials = "x" -%}{%- endif -%}]
-        {%- endif -%}
+        ,"sameAs": ["https://www.tiktok.com/@magyxeu", "https://www.instagram.com/magyxusa/", "https://www.facebook.com/p/MAGYX-CO-100091802103562/"]
       },
       {
         "@type": "WebSite",
