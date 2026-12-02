@@ -19,9 +19,9 @@
     <div style="background-image: url('/cdn/shop/files/special-offer-two-bg.png?v=1753883876');" class="bg-center bg-cover py-12 px-4 rounded-3xl">
       <div class="max-w-screen-sm mx-auto bg-white/40 p-8 [backdrop-filter:blur(7px)] rounded-2xl border border-solid border-gray-200">
         {%- if section.settings.heading != blank -%}
-          <h2 class="title title-wrapper--no-top-margin inline-richtext font-semibold {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+          <h1 class="title title-wrapper--no-top-margin inline-richtext font-semibold {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
             {{ section.settings.heading }}
-          </h2>
+          </h1>
         {%- else -%}
           <h2 class="visually-hidden">{{ 'templates.contact.form.title' | t }}</h2>
         {%- endif -%}

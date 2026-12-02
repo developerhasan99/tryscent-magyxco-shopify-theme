@@ -23,6 +23,12 @@
 <meta property="og:type" content="{{ og_type }}">
 <meta property="og:description" content="{{ og_description | escape }}">
 
+{%- comment -%} MGX b18: og:image fallback (Ahrefs: 769 pages/collections had no og:image). {%- endcomment -%}
+{%- assign mgx_og_img = page_image -%}
+{%- if mgx_og_img == blank and collection -%}{%- assign mgx_og_img = collection.image | default: collection.products.first.featured_image -%}{%- endif -%}
+{%- if mgx_og_img == blank and article -%}{%- assign mgx_og_img = article.image -%}{%- endif -%}
+{%- if mgx_og_img == blank -%}{%- assign mgx_og_img = all_products['le-male-elixir-dupe-no-372'].featured_image | default: settings.logo -%}{%- endif -%}
+{%- assign page_image = mgx_og_img -%}
 {%- if page_image -%}
   <meta property="og:image" content="http:{{ page_image | image_url }}">
   <meta property="og:image:secure_url" content="https:{{ page_image | image_url }}">
