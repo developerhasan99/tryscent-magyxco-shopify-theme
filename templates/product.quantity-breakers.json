@@ -169,7 +169,7 @@
           "settings": {
             "heading": "How long does the perfume last?",
             "icon": "perfume",
-            "content": "<p>Perfume longevity varies by skin type, generally between 8 and 12 hours for a soft but present trail.<br/><br/>Over time, the fragrance gradually fades.</p>",
+            "content": "<p>MAGYX Eau de Parfum lasts 12+ hours. Wear may still vary with skin type, and the scent gradually softens over the day.</p>",
             "page": ""
           }
         },
@@ -330,7 +330,7 @@
           "type": "collapsible_row",
           "settings": {
             "heading": "Do the scents smell like the designer scent they're inspired by?",
-            "row_content": "<p>Our scents are made to capture the character of popular designer fragrances. They are inspired interpretations with 95% scent similarity to the original.</p>"
+            "row_content": "<p>Our scents are made to capture the character of popular designer fragrances. They are inspired interpretations with 95% scent similarity, based on verified customer ratings.</p>"
           }
         },
         "collapsible_row_4": {
@@ -430,7 +430,7 @@
         "stack_4": {
           "type": "stack",
           "settings": {
-            "stack_heading": "95% scent similarity to the original",
+            "stack_heading": "95% scent similarity, based on verified customer ratings",
             "stack_subheading": "Created with the same fragrance accords",
             "dupes_mark": "no"
           }
@@ -481,7 +481,7 @@
         "btn_text": "Browse best sellers",
         "btn_url": "/collections/best-sellers",
         "proof_1": "Lasts 12+ hours",
-        "proof_2": "Loved by 10,000+",
+        "proof_2": "Loved by over 10,000 fragrance lovers",
         "yes_label": "Yes",
         "no_label": "No",
         "padding_top": 80,
@@ -627,7 +627,7 @@
         "text_EadgxE": {
           "type": "text",
           "settings": {
-            "content": "<p>Made in EU facilities, using perfume oil sourced from Grasse, France.&nbsp;<br/>With formulas that meet IFRA standards.</p><ul><li>Phthalate-free</li><li>Paraben-free</li><li>Vegan</li><li>Cruelty-free</li><li>IFRA-certified</li><li>Developed in line with EU regulations</li><li>Free from known endocrine disruptors</li></ul><p>We craft our perfumes to strict European cosmetic standards.</p>",
+            "content": "<p>Made in EU facilities. Our perfume oil is sourced from Grasse, France and Switzerland.&nbsp;<br/>With formulas developed to comply with IFRA standards.</p><ul><li>Phthalate-free</li><li>Paraben-free</li><li>Vegan</li><li>Cruelty-free</li><li>Developed to comply with IFRA standards</li><li>Developed in line with EU regulations</li><li>Free from known endocrine disruptors</li></ul><p>We craft our perfumes to strict European cosmetic standards.</p>",
             "mobile_content": "",
             "font_size": 18
           }
@@ -1128,7 +1128,7 @@
       "name": "Massive Review",
       "settings": {
         "background_color": "#ffffff",
-        "heading": "Loved by 10,000+ Customers",
+        "heading": "Loved by over 10,000 fragrance lovers",
         "review_text": "10,000+",
         "button_text": "See more reviews",
         "button_link": "",
@@ -1608,7 +1608,7 @@
       "name": "Massive Review",
       "settings": {
         "background_color": "#ffffff",
-        "heading": "Loved by 10,000+ Customers",
+        "heading": "Loved by over 10,000 fragrance lovers",
         "review_text": "10,000+",
         "button_text": "See more reviews",
         "button_link": "",
@@ -2057,7 +2057,7 @@
       "settings": {
         "color_scheme": "scheme-1",
         "heading": "Loved by over 10,000 fragrance lovers",
-        "review_text": "Over 10,000 verified fragrance lovers",
+        "review_text": "Over 10,000 satisfied customers",
         "rating_value": "",
         "verified_text": "Verified buyer",
         "layout": "grid",

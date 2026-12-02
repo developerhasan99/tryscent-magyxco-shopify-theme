@@ -129,7 +129,7 @@
           "settings": {
             "heading": "How long does the perfume last?",
             "icon": "perfume",
-            "content": "<p>Perfume longevity varies by skin type, generally between 8 and 12 hours for a soft but present trail.<br/><br/>Over time, the fragrance gradually fades.</p>",
+            "content": "<p>MAGYX Eau de Parfum lasts 12+ hours. Wear may still vary with skin type, and the scent gradually softens over the day.</p>",
             "page": ""
           }
         },
@@ -908,7 +908,7 @@
       "name": "Massive Review",
       "settings": {
         "background_color": "#fcfbf9",
-        "heading": "Loved by 10,000+ Customers",
+        "heading": "Loved by over 10,000 fragrance lovers",
         "review_text": "10,000+",
         "button_text": "See more reviews",
         "button_link": "",

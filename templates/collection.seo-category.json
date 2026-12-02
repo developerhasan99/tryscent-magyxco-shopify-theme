@@ -22,15 +22,15 @@
         "stat_2": {
           "type": "stat",
           "settings": {
-            "title": "Oils from Grasse, made in the EU",
-            "detail": "Made in the EU with fragrance oils sourced from Grasse, France, with formulas that meet IFRA standards. No phthalates, no parabens."
+            "title": "Oil from Grasse, France and Switzerland, made in the EU",
+            "detail": "Made in the EU with perfume oil sourced from Grasse, France and Switzerland, with formulas that comply with IFRA standards. No phthalates, no parabens."
           }
         },
         "stat_3": {
           "type": "stat",
           "settings": {
             "title": "Vegan and cruelty-free",
-            "detail": "100% vegan and cruelty-free, made in the EU with fragrance oils sourced from Grasse, France."
+            "detail": "100% vegan and cruelty-free, made in the EU with perfume oil sourced from Grasse, France and Switzerland."
           }
         },
         "stat_4": {
@@ -132,7 +132,7 @@
         "heading": "Designer-Inspired Perfumes for Women",
         "lead": "Compare [count] designer-inspired perfumes for women from [price], tracked shipping, and a 60-day scent guarantee.",
         "read_more_label": "Read more",
-        "read_more": "<p>Pick the designer scent you already love: each perfume names the original it is inspired by, and customers call them “incredibly close to the original.” Every bottle has 21% perfume oil from Grasse, France, for 12+ hours of wear. Not sure yet? Take the <a href=\"/pages/scent-quiz\">scent quiz</a>, and if a scent isn't right, the 60-Day Scent Satisfaction Guarantee gives store credit or a free exchange.</p>",
+        "read_more": "<p>Pick the designer scent you already love: each perfume names the original it is inspired by, and customers call them “incredibly close to the original.” Every bottle has 21% perfume oil sourced from Grasse, France and Switzerland, for 12+ hours of wear. Not sure yet? Take the <a href=\"/pages/scent-quiz\">scent quiz</a>, and if a scent isn't right, the 60-Day Scent Satisfaction Guarantee gives store credit or a free exchange.</p>",
         "links_label": "Shop women's scents by occasion and season",
         "padding_top": 24,
         "padding_bottom": 8
@@ -224,7 +224,7 @@
           "type": "faq",
           "settings": {
             "question": "Will an inspired perfume smell cheap or synthetic?",
-            "answer": "<p>Magyx uses perfume oils sourced from Grasse, France, made in EU facilities with formulas that meet IFRA standards, with no phthalates or parabens.</p>"
+            "answer": "<p>Magyx uses perfume oil sourced from Grasse, France and Switzerland, made in EU facilities with formulas that comply with IFRA standards, with no phthalates or parabens.</p>"
           }
         },
         "faq_4": {
