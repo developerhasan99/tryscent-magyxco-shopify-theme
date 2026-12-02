@@ -3651,3 +3651,12 @@ details-disclosure > details {
     font-weight: 500;
 }
 
+
+/* MGX visual gate 2 Dec: rich-text typography (checker items 1-4) */
+.rte h3{font-weight:600;font-size:1.12em;margin:1.4em 0 .4em}
+.rte h4{font-weight:600}
+.rte ul,.rte ol{padding-left:1.25em;list-style-position:outside}
+.rte li{padding-left:.2em}
+.rte table{display:block;overflow-x:auto;max-width:100%}
+.rte .mgx-pilot table{display:table}
+.rte th{text-align:left}
