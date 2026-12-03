@@ -156,7 +156,7 @@
               loop
               playsinline
               preload="{% if poster_image != blank %}none{% else %}metadata{% endif %}"
-              {% if poster_image != blank %}poster="{{ poster_image | image_url: width: poster_width }}"{% endif %}>
+              {% if poster_image != blank %}data-mgx-poster="{{ poster_image | image_url: width: poster_width }}"{% endif %}>
               <source src="{{ clip_src }}" type="video/mp4">
             </video>
             {%- comment -%}

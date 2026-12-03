@@ -36,7 +36,7 @@
 {%- capture media_html -%}
   {%- if section.settings.video != blank -%}
     {%- capture video_class -%}block w-full h-auto shadow rounded-lg{% if section.settings.rounded_image %} rounded-xl{% endif %}{%- endcapture -%}
-    {{ section.settings.video | video_tag: muted: true, loop: true, playsinline: true, preload: 'none', image_size: '1200x', class: video_class }}
+    {{ section.settings.video | video_tag: muted: true, loop: true, playsinline: true, preload: 'none', image_size: '1200x', class: video_class | replace: ' poster="', ' data-mgx-poster="' }}
   {%- elsif section.settings.image != blank -%}
     <img
       class="w-full rounded-lg h-auto shadow {% if section.settings.rounded_image %} rounded-xl{% endif %}"
