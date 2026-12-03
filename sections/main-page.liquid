@@ -17,11 +17,42 @@
 <div class="page-width page-width--narrow section-{{ section.id }}-padding">
   {%- unless section.settings.hide_title -%}
   <h1 class="main-page-title page-title h0{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
-    {{ page.title | escape }}
+    {%- assign mgx_ptitle = page.title -%}{%- if page.metafields.custom.title_uk_ca != blank -%}{%- if localization.country.iso_code == 'GB' or localization.country.iso_code == 'CA' -%}{%- assign mgx_ptitle = page.metafields.custom.title_uk_ca -%}{%- endif -%}{%- endif -%}{{ mgx_ptitle | escape }}
   </h1>
   {%- endunless -%}
   <div class="rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-    {%- render 'mgx-us-alt', html: page.content -%}
+    {%- liquid
+  assign mgx_html = page.content
+  assign mgx_cc = localization.country.iso_code
+  if mgx_cc == 'GB' or mgx_cc == 'CA'
+    if page.metafields.custom.body_uk_ca != blank
+      assign mgx_html = page.metafields.custom.body_uk_ca
+    endif
+  endif
+  if routes.root_url != '/' and page.metafields.custom.market_links == true
+    assign mgx_root = routes.root_url
+    assign mgx_rep = 'href="' | append: mgx_root | append: '/'
+    assign mgx_html = mgx_html | replace: 'href="/', mgx_rep
+    for mgx_seg in (1..5)
+      case mgx_seg
+        when 1
+          assign mgx_s = '/pages/'
+        when 2
+          assign mgx_s = '/collections/'
+        when 3
+          assign mgx_s = '/products/'
+        when 4
+          assign mgx_s = '/policies/'
+        when 5
+          assign mgx_s = '/blogs/'
+      endcase
+      assign mgx_from = '"https://www.magyx.co' | append: mgx_s
+      assign mgx_to = '"https://www.magyx.co' | append: mgx_root | append: mgx_s
+      assign mgx_html = mgx_html | replace: mgx_from, mgx_to
+    endfor
+  endif
+-%}
+{%- render 'mgx-us-alt', html: mgx_html -%}
 {%- if page.handle == 'ai-catalog-map' -%}{%- render 'mgx-catalog-all' -%}{%- endif -%}
   </div>
 </div>

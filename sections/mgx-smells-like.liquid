@@ -265,7 +265,7 @@
         </script>
       {%- endif -%}
 
-      {%- assign rel = p.metafields.custom.related_by_scent.value -%}{%- if rel == blank -%}{%- assign rel = p.metafields.custom.recommended_alternative.value -%}{%- endif -%}
+      {%- assign rel = p.metafields.custom.related_scents.value -%}{%- if rel == blank -%}{%- assign rel = p.metafields.custom.related_by_scent.value -%}{%- endif -%}{%- if rel == blank -%}{%- assign rel = p.metafields.custom.recommended_alternative.value -%}{%- endif -%}
       {%- if rel != blank -%}
         <section class="mgx-block" aria-labelledby="mgx-rel">
           <h2 id="mgx-rel">Similar scents to {{ insp }}</h2>

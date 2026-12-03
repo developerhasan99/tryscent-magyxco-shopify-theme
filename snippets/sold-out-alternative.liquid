@@ -6,7 +6,11 @@
 {% endcomment %}
 {% liquid
   assign alt = nil
-  for candidate in product.metafields.custom.recommended_alternative.value
+  assign soa_list = product.metafields.custom.related_scents.value
+  if soa_list == blank
+    assign soa_list = product.metafields.custom.recommended_alternative.value
+  endif
+  for candidate in soa_list
     if candidate.available and candidate.id != product.id
       assign alt = candidate
       break

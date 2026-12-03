@@ -41,7 +41,7 @@
     assign mgx_pp = product.selected_or_first_available_variant.price | money
     assign mgx_pd = product.metafields.custom.original_retail_price.value | append: '' | plus: 0 | money_without_trailing_zeros
   endif
--%}{%- if mgx_pb != blank -%}{%- assign mgx_title = mgx_pb.meta_title -%}{%- endif -%}
+-%}{%- if mgx_pb != blank -%}{%- assign mgx_title = mgx_pb.meta_title -%}{%- endif -%}{%- if template.name == 'page' and page.metafields.custom.seo_title_uk_ca != blank -%}{%- if localization.country.iso_code == 'GB' or localization.country.iso_code == 'CA' -%}{%- assign mgx_title = page.metafields.custom.seo_title_uk_ca -%}{%- endif -%}{%- endif -%}
 {%- comment -%} MGX 9.5 (3 Dec): unique pack titles with the market's own price. {%- endcomment -%}{%- if product != blank -%}{%- assign mgx_tp = product.price | money -%}{%- case product.handle -%}
 {%- when 'bundle-8x50-79' -%}{%- assign mgx_title = '8 × 50 ml Perfume Bottles – ' | append: mgx_tp | append: ' | MAGYX' -%}
 {%- when '6-x-50ml-perfume-wardrobe-70', '6-x-50ml-perfume-wardrobe-60', '6-x-50ml-perfume-wardrobe-55' -%}{%- assign mgx_title = '6 × 50 ml Perfume Wardrobe – ' | append: mgx_tp | append: ' | MAGYX' -%}
@@ -77,6 +77,7 @@
       {%- if current_tags -%}{%- assign mgx_tagstr = current_tags | join: ', ' -%}{%- assign mgx_desc = mgx_desc | append: ' Tagged: ' | append: mgx_tagstr -%}{%- endif -%}
       {%- if current_page != 1 -%}{%- assign mgx_desc = mgx_desc | append: ' – Page ' | append: current_page -%}{%- endif -%}
       {%- if mgx_pb != blank -%}{%- assign mgx_desc = mgx_pb.meta_description | replace: '[[P]]', mgx_pp | replace: '[[D]]', mgx_pd -%}{%- endif -%}
+      {%- if template.name == 'page' and page.metafields.custom.meta_uk_ca != blank -%}{%- if localization.country.iso_code == 'GB' or localization.country.iso_code == 'CA' -%}{%- assign mgx_desc = page.metafields.custom.meta_uk_ca -%}{%- endif -%}{%- endif -%}
       <meta name="description" content="{{ mgx_desc | escape }}">
     {%- endif -%}
     {%- liquid

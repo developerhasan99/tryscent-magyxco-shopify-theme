@@ -84,7 +84,7 @@
   endif
 -%}
 {%- if mgx_pay_shown.size > 0 -%}
-  <ul class="{{ mgx_pay_class }}" role="list" aria-label="{{ mgx_pay_label | escape }}">
+  <ul class="{{ mgx_pay_class }}" style="filter: grayscale(1);" role="list" aria-label="{{ mgx_pay_label | escape }}">
     {%- for mgx_pay_type in mgx_pay_shown -%}
       <li{% if item_class != blank %} class="{{ item_class }}"{% endif %}>{{ mgx_pay_type | payment_type_svg_tag: class: mgx_pay_icon_class }}</li>
     {%- endfor -%}

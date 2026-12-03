@@ -43,6 +43,7 @@
 -%}
 {%- if badge_ships -%}
   <style>
+    .mgx-shipping-badges__media, .mgx-shipping-badges__media img, .mgx-shipping-badges__media svg { filter: grayscale(1); }
     .mgx-shipping-badges { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 24px 0; color: var(--pm-ink, #121212); }
     .mgx-shipping-badges__item { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 4px 6px; text-align: center; }
     .mgx-shipping-badges__item + .mgx-shipping-badges__item { border-left: 1px solid var(--pm-line, #e7e7e7); }
