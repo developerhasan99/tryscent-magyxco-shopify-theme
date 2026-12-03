@@ -1,0 +1,18 @@
+{%- liquid
+  assign mgx_pb = blank
+  if product != blank and product.metafields.custom.pilot_copy_v1 != blank
+    assign mgx_pc = product.metafields.custom.pilot_copy_v1.value
+    assign mgx_pk = localization.country.iso_code
+    assign mgx_pb = mgx_pc[mgx_pk]
+    assign mgx_pp = product.selected_or_first_available_variant.price | money
+    assign mgx_pd = product.metafields.custom.original_retail_price.value | append: '' | plus: 0 | money_without_trailing_zeros
+  endif
+-%}
+{%- if mgx_pb != blank and mgx_pb.specs_html != blank -%}
+<div class="page-width mgx-specs-wrap" style="max-width:860px;margin:0 auto;padding:32px 16px">
+  <div class="rte mgx-pilot">{{ mgx_pb.specs_html | replace: '[[P]]', mgx_pp | replace: '[[D]]', mgx_pd }}</div>
+</div>
+{%- endif -%}
+{% schema %}
+{ "name": "MAGYX pilot specs", "settings": [] }
+{% endschema %}

@@ -83,7 +83,7 @@
           {{ alt.featured_image | image_url: width: 160 | image_tag: class: 'soa-product__img', loading: 'lazy', width: 80, height: 80, alt: alt.featured_image.alt | default: alt.title }}
         {% endif %}
         <div>
-          <h3 class="soa-product__title">{{ alt.title }}</h3>
+          <p class="soa-product__title">{{ alt.title }}</p>
           {% if alt_inspiration != blank %}
             <p class="soa-product__insp">Inspired by: {{ alt_inspiration }}</p>
           {% endif %}

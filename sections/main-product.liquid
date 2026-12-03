@@ -463,7 +463,7 @@
                     </div>
                   {%- endif -%}  
                   <h1 class="font-bold text-xl md:text-3xl !tracking-normal {% if product.tags contains 'bestseller' or product.tags contains 'onsale' %}pt-8{% endif %}">
-                    {% if mgx_pb != blank %}{{ mgx_pb.h1 }}{% else %}{{ product.title }}{% endif %}
+                    {%- if mgx_pb != blank -%}{%- assign mgx_h1 = mgx_pb.h1 -%}{%- else -%}{%- assign mgx_h1 = product.title -%}{%- endif -%}{%- comment -%}Ronnie 3 Dec 04:52Z: visible H1 says the scent only (Le Male), not 'Jean Paul Gaultier'; title/meta/schema keep the full name{%- endcomment -%}{{ mgx_h1 | replace: 'Jean Paul Gaultier ', '' }}
                   </h1>
                 </div>
               {%- when 'price' -%}
@@ -1110,6 +1110,9 @@
                                 assign acc_num = product.title | split: ' - ' | first | strip
                                 assign acc_insp = product.title | split: 'Inspired by ' | last | strip
                                 assign acc_label = acc_num | append: ': the ' | append: acc_insp | append: ' alternative that lasts 12+ hours'
+                              endif
+                              if mgx_pb != blank
+                                assign acc_tag = 'p'
                               endif
                             endif
                           -%}

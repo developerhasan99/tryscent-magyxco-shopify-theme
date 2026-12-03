@@ -2284,23 +2284,28 @@
     "floating-atc": {
       "type": "floating-atc",
       "settings": {}
+    },
+    "mgx_specs": {
+      "type": "mgx-pilot-specs",
+      "settings": {}
     }
   },
   "order": [
     "main",
-    "you_may_like_qhFiPV",
     "feature_highlights_F49xPK",
-    "fmx_faq",
     "fmx_scent_notes",
     "fmx_stacks_up",
+    "you_may_like_qhFiPV",
+    "fmx_reviews",
+    "mgx_specs",
+    "fmx_faq",
+    "image_and_text_CWYTKx",
     "cupid-video-reviews",
     "manus_smell_journey_enxN4a",
     "scent_breakdown_rG4H3T",
     "stacks_up_xtpACd",
-    "image_and_text_CWYTKx",
     "massive_review_HEjW6L",
     "massive_review_VcYBPz",
-    "fmx_reviews",
     "special_offer_bogo_CFP4NP",
     "related-products",
     "magyx_statistics_3GrMac",

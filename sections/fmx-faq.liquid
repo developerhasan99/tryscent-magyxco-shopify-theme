@@ -1,3 +1,13 @@
+{%- liquid
+  assign mgx_pb = blank
+  if product != blank and product.metafields.custom.pilot_copy_v1 != blank
+    assign mgx_pc = product.metafields.custom.pilot_copy_v1.value
+    assign mgx_pk = localization.country.iso_code
+    assign mgx_pb = mgx_pc[mgx_pk]
+    assign mgx_pp = product.selected_or_first_available_variant.price | money
+    assign mgx_pd = product.metafields.custom.original_retail_price.value | append: '' | plus: 0 | money_without_trailing_zeros
+  endif
+-%}
 {%- assign mgx_is_utique = false -%}{%- if product != blank -%}{%- if product.handle contains 'utique' or product.title contains 'UTIQUE' -%}{%- assign mgx_is_utique = true -%}{%- endif -%}{%- endif -%}
 {%- unless mgx_is_utique -%}
 {{ 'fmx-base.css' | asset_url | stylesheet_tag }}
@@ -33,7 +43,7 @@
             {% endif %}
             {%- if section.settings.heading != blank -%}
               <h2 class="collapsible-content__heading inline-richtext pm-h2">
-                {%- if product.title contains 'Inspired by ' -%}
+                {%- if mgx_pb != blank -%}FAQ{%- elsif product.title contains 'Inspired by ' -%}
                   {{ product.title | split: ' - ' | first | strip }} FAQ: {{ product.title | split: 'Inspired by ' | last | strip }} alternative
                 {%- else -%}
                   {{ section.settings.heading }}
@@ -60,6 +70,7 @@
 -%}{%- if mgx_pb != blank -%}{%- assign pfaq = mgx_pb.faq -%}{%- endif -%}
           <div class="pm-faq__rows">
             {%- for block in section.blocks -%}
+              {%- if mgx_pb != blank -%}{%- continue -%}{%- endif -%}
               {%- if pfaq != blank and block.type != 'scent_notes' -%}
                 {%- continue -%}
               {%- endif -%}
