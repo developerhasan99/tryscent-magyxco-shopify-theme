@@ -1,0 +1,205 @@
+{%- comment -%} MAGYX founder-led About story. Built 3 Dec 2026. Blocks/images only render when filled: no placeholder text ever reaches the storefront. {%- endcomment -%}
+<style>.mgxf{--k:#100F0D;--g:#3A3A3C;--s:#C7C9CB;--a:#184031;color:var(--k)}
+.mgxf *{box-sizing:border-box}
+.mgxf-wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.mgxf-sec{padding:56px 0}
+.mgxf-eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--a);font-weight:700;margin:0 0 12px}
+.mgxf-display{font-size:clamp(30px,5.2vw,54px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 20px}
+.mgxf-h2{font-size:clamp(26px,3.6vw,38px);line-height:1.1;font-weight:800;letter-spacing:-.01em;margin:0 0 16px}
+.mgxf-h3{font-size:19px;line-height:1.25;font-weight:700;margin:14px 0 8px}
+.mgxf p{font-size:17px;line-height:1.6;margin:0 0 14px;color:var(--g)}
+.mgxf .mgxf-lead{font-size:19px;color:var(--k)}
+.mgxf-hero{display:grid;gap:32px;align-items:center;grid-template-columns:1fr}
+.mgxf-media{position:relative;border-radius:18px;overflow:hidden;background:#f3f3f1;aspect-ratio:4/5}
+.mgxf-media img,.mgxf-media video{width:100%;height:100%;object-fit:cover;display:block}
+.mgxf-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.mgxf-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--k)}
+.mgxf-btn--p{background:var(--k);color:#fff}.mgxf-btn--o{background:transparent;color:var(--k)}
+.mgxf-story{display:grid;gap:32px;grid-template-columns:1fr;align-items:start}
+.mgxf-gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mgxf-gallery .mgxf-media{aspect-ratio:3/4}
+.mgxf-cards{display:grid;gap:20px;grid-template-columns:1fr}
+.mgxf-card .mgxf-media{aspect-ratio:4/3}
+.mgxf-stats{background:var(--k);color:#fff}
+.mgxf-stats ul{list-style:none;margin:0;padding:36px 0;display:grid;grid-template-columns:1fr 1fr;gap:24px 16px}
+.mgxf-stats li{text-align:center}
+.mgxf-stats strong{display:block;font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1}
+.mgxf-stats span{display:block;margin-top:8px;font-size:14px;color:var(--s)}
+.mgxf-vision{text-align:center;max-width:820px;margin:0 auto}
+.mgxf-quote{font-size:clamp(22px,3vw,30px);line-height:1.3;font-weight:700;color:var(--k);margin:0 0 10px}
+.mgxf-cite{font-size:15px;color:var(--g);font-style:normal}
+.mgxf-reel{display:grid;grid-auto-flow:column;grid-auto-columns:62%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.mgxf-reel .mgxf-media{aspect-ratio:9/16;scroll-snap-align:start}
+.mgxf-team{margin-top:28px}
+.mgxf-team .mgxf-media{aspect-ratio:16/9}
+.mgxf-close{text-align:center;padding:56px 0;border-top:1px solid var(--s)}
+.mgxf-details-head{padding-top:40px;border-top:1px solid var(--s)}
+.mgxf-zz-unused{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;border:2px dashed var(--a);border-radius:18px;background:repeating-linear-gradient(45deg,#f6f7f5,#f6f7f5 12px,#eef1ee 12px,#eef1ee 24px);color:var(--a);font-size:14px;font-weight:700;line-height:1.35}
+.mgxf-zz-unused small{display:block;font-weight:500;color:var(--g);margin-top:6px;font-size:13px}
+.mgxf-textslot{border:2px dashed var(--a);border-radius:14px;padding:16px;background:#f6f7f5;color:var(--a);font-weight:600;font-size:15px;line-height:1.5}
+@media (min-width:750px){
+ .mgxf-sec{padding:88px 0}
+ .mgxf-hero{grid-template-columns:5fr 6fr;gap:56px}
+ .mgxf-story{grid-template-columns:1fr 1fr;gap:56px}
+ .mgxf-cards{grid-template-columns:repeat(3,1fr)}
+ .mgxf-stats ul{grid-template-columns:repeat(4,1fr);padding:44px 0}
+ .mgxf-reel{grid-auto-columns:calc((100% - 48px)/5)}
+ .mgxf-team .mgxf-media{aspect-ratio:21/9}
+}
+@media (max-width:749px){.mgxf-hero>.mgxf-media{order:2;aspect-ratio:4/5}}
+</style>
+{%- assign fallback = section.settings.hero_image -%}
+<div class="mgxf">
+<section class="mgxf-sec"><div class="mgxf-wrap mgxf-hero">
+  <div class="mgxf-media">
+  {%- if section.settings.founder_video != blank -%}
+    {{ section.settings.founder_video | video_tag: autoplay: false, controls: true, playsinline: true, preload: 'metadata', image_size: '900x' }}
+  {%- elsif section.settings.hero_image != blank -%}
+    {{ section.settings.hero_image | image_url: width: 1000 | image_tag: loading: 'eager', sizes: '(min-width: 750px) 45vw, 100vw', widths: '450, 700, 1000' }}
+  {%- endif -%}
+  </div>
+  <div>
+    <h1 class="mgxf-eyebrow">{{ page.title }}</h1>
+    <h2 class="mgxf-display">{{ section.settings.display }}</h2>
+    {{ section.settings.hero_copy }}
+    <div class="mgxf-btns"><a class="mgxf-btn mgxf-btn--p" href="{{ routes.root_url | append: '/' | replace: '//', '/' }}pages/scent-quiz">Find your scent</a><a class="mgxf-btn mgxf-btn--o" href="{{ routes.collections_url }}/best-sellers">Shop best sellers</a></div>
+  </div>
+</div></section>
+{%- if section.settings.story != blank -%}
+<section class="mgxf-sec"><div class="mgxf-wrap mgxf-story">
+  <div><p class="mgxf-eyebrow">Where it started</p><h2 class="mgxf-h2">{{ section.settings.story_heading }}</h2>{{ section.settings.story }}</div>
+  {%- if section.settings.story_img_1 != blank or section.settings.story_img_2 != blank -%}
+  <div class="mgxf-gallery">
+    {%- for img in (1..2) -%}{%- assign key = 'story_img_' | append: img -%}{%- assign im = section.settings[key] -%}
+    {%- if im != blank -%}<div class="mgxf-media">{{ im | image_url: width: 700 | image_tag: loading: 'lazy', widths: '350, 700' }}</div>{%- endif -%}{%- endfor -%}
+  </div>{%- endif -%}
+</div></section>
+{%- endif -%}
+<section class="mgxf-sec" style="padding-top:0"><div class="mgxf-wrap">
+  <p class="mgxf-eyebrow">How we make it</p><h2 class="mgxf-h2">From Grasse to your door</h2>
+  <div class="mgxf-cards">
+  {%- for block in section.blocks -%}{%- if block.type == 'card' -%}
+    <div class="mgxf-card" {{ block.shopify_attributes }}>
+      {%- if block.settings.image != blank -%}<div class="mgxf-media">{{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400, 800' }}</div>{%- endif -%}
+      <h3 class="mgxf-h3">{{ block.settings.title }}</h3>{{ block.settings.text }}
+    </div>
+  {%- endif -%}{%- endfor -%}
+  </div>
+</div></section>
+<section class="mgxf-stats"><div class="mgxf-wrap"><ul>
+  <li><strong>21%</strong><span>perfume oil</span></li><li><strong>12+ hrs</strong><span>of wear</span></li>
+  <li><strong>90%</strong><span>less than the designer price</span></li><li><strong>60 days</strong><span>money-back guarantee</span></li>
+</ul></div></section>
+<section class="mgxf-sec"><div class="mgxf-wrap"><div class="mgxf-vision">
+  <p class="mgxf-eyebrow">The vision</p>
+  <h2 class="mgxf-h2">Luxury scents accessible to everyone, without compromising on longevity.</h2>
+  {%- if section.settings.vision_quote != blank -%}<blockquote style="margin:0"><p class="mgxf-quote">&ldquo;{{ section.settings.vision_quote }}&rdquo;</p><cite class="mgxf-cite">Ronnie, founder of MAGYX</cite></blockquote>{%- endif -%}
+</div></div></section>
+<section class="mgxf-sec" style="padding-top:0"><div class="mgxf-wrap">
+  <p class="mgxf-eyebrow">The people</p><h2 class="mgxf-h2">Loved by over 10,000 fragrance lovers</h2>
+  <p>Real people, real bottles. This is MAGYX in the wild.</p>
+  <div class="mgxf-reel">
+  {%- for block in section.blocks -%}{%- if block.type == 'ugc' and block.settings.video_url != blank -%}
+    <div class="mgxf-media" {{ block.shopify_attributes }}><video src="{{ block.settings.video_url }}" muted loop playsinline autoplay preload="none" aria-label="MAGYX customer video"></video></div>
+  {%- endif -%}{%- endfor -%}
+  </div>
+  {%- if section.settings.team_image != blank -%}<div class="mgxf-team"><div class="mgxf-media">{{ section.settings.team_image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '800, 1200, 1600', alt: 'The MAGYX team' }}</div></div>{%- endif -%}
+</div></section>
+<div class="mgxf-wrap mgxf-details-head"><p class="mgxf-eyebrow">The details</p><h2 class="mgxf-h2">What's in every bottle</h2></div>
+</div>
+{% schema %}
+{
+ "name": "MAGYX founder story",
+ "tag": "div",
+ "class": "mgxf-section",
+ "settings": [
+  {
+   "type": "video",
+   "id": "founder_video",
+   "label": "Founder video (vertical, 30\u201360 sec)"
+  },
+  {
+   "type": "image_picker",
+   "id": "hero_image",
+   "label": "Hero image (used until the founder video exists)"
+  },
+  {
+   "type": "text",
+   "id": "display",
+   "label": "Headline",
+   "default": "You shouldn't have to spend a million bucks to smell like a million bucks."
+  },
+  {
+   "type": "richtext",
+   "id": "hero_copy",
+   "label": "Hero copy"
+  },
+  {
+   "type": "text",
+   "id": "story_heading",
+   "label": "Story heading",
+   "default": "How MAGYX began"
+  },
+  {
+   "type": "richtext",
+   "id": "story",
+   "label": "Founder story (Ronnie's words only; section hides while empty)"
+  },
+  {
+   "type": "image_picker",
+   "id": "story_img_1",
+   "label": "Story photo 1"
+  },
+  {
+   "type": "image_picker",
+   "id": "story_img_2",
+   "label": "Story photo 2"
+  },
+  {
+   "type": "textarea",
+   "id": "vision_quote",
+   "label": "Ronnie's vision quote (hides while empty)"
+  },
+  {
+   "type": "image_picker",
+   "id": "team_image",
+   "label": "Team photo (hides while empty)"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "card",
+   "name": "Make card",
+   "limit": 3,
+   "settings": [
+    {
+     "type": "image_picker",
+     "id": "image",
+     "label": "Photo"
+    },
+    {
+     "type": "text",
+     "id": "title",
+     "label": "Title"
+    },
+    {
+     "type": "richtext",
+     "id": "text",
+     "label": "Text"
+    }
+   ]
+  },
+  {
+   "type": "ugc",
+   "name": "Customer video",
+   "settings": [
+    {
+     "type": "url",
+     "id": "video_url",
+     "label": "Video URL (mp4)"
+    }
+   ]
+  }
+ ]
+}
+{% endschema %}

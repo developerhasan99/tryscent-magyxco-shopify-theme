@@ -1,0 +1,116 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+ "sections": {
+  "founder": {
+   "type": "mgx-founder-story",
+   "settings": {
+    "hero_image": "shopify://shop_images/288_a4844cd0-0ad6-4c26-96af-068df85370a7.webp",
+    "display": "You shouldn't have to spend a million bucks to smell like a million bucks.",
+    "hero_copy": "<p><strong>You know the moment.</strong> You spray it at the counter, close your eyes, and for a second you feel unstoppable. Then you flip the box, see the price, and quietly put it back.</p><p>Ronnie started MAGYX for everyone who's ever walked away from that counter.</p><p>Our perfume oil is sourced from Grasse, France and Switzerland, made in the EU at 21% concentration to last 12+ hours, for 90% less than the designer price.</p><p><strong>Smart with your money. Unforgettable in the room.</strong></p>",
+    "story_heading": "How MAGYX began",
+    "story": "",
+    "vision_quote": ""
+   },
+   "blocks": {
+    "card_1": {
+     "type": "card",
+     "settings": {
+      "image": "shopify://shop_images/466.webp",
+      "title": "Oils from Grasse and Switzerland",
+      "text": "<p>Our perfume oil is sourced from Grasse, France and Switzerland, so every scent starts with quality raw materials.</p>"
+     }
+    },
+    "card_2": {
+     "type": "card",
+     "settings": {
+      "image": "shopify://shop_images/438.webp",
+      "title": "Made in the EU at 21%",
+      "text": "<p>Every standard MAGYX Eau de Parfum contains 21% perfume oil, and Intense versions use 24%. Our formulas are developed to comply with IFRA standards.</p>"
+     }
+    },
+    "card_3": {
+     "type": "card",
+     "settings": {
+      "image": "shopify://shop_images/193.webp",
+      "title": "Shipped close to you",
+      "text": "<p>We ship from a local warehouse in your market, with tracking from dispatch to your door.</p>"
+     }
+    },
+    "ugc_1": {
+     "type": "ugc",
+     "settings": {
+      "video_url": "https://cdn.shopify.com/videos/c/vp/69efa0f535d44e2893dc0ca6b1cac44b/69efa0f535d44e2893dc0ca6b1cac44b.SD-480p-1.5Mbps-97909046.mp4"
+     }
+    },
+    "ugc_2": {
+     "type": "ugc",
+     "settings": {
+      "video_url": "https://cdn.shopify.com/videos/c/vp/b68849a1f15e468c91129c1dfa5dca67/b68849a1f15e468c91129c1dfa5dca67.SD-480p-1.5Mbps-97909068.mp4"
+     }
+    },
+    "ugc_3": {
+     "type": "ugc",
+     "settings": {
+      "video_url": "https://cdn.shopify.com/videos/c/vp/e32f92205cb94086abcff5242c9fcd84/e32f92205cb94086abcff5242c9fcd84.SD-480p-1.5Mbps-97909065.mp4"
+     }
+    },
+    "ugc_4": {
+     "type": "ugc",
+     "settings": {
+      "video_url": "https://cdn.shopify.com/videos/c/vp/6150cfbafd1248fab291313ab06be78d/6150cfbafd1248fab291313ab06be78d.SD-480p-1.5Mbps-97909066.mp4"
+     }
+    },
+    "ugc_5": {
+     "type": "ugc",
+     "settings": {
+      "video_url": "https://cdn.shopify.com/videos/c/vp/5d77e4b73ea346f7b919dcce9cfac578/5d77e4b73ea346f7b919dcce9cfac578.SD-480p-1.2Mbps-100206489.mp4"
+     }
+    },
+    "ugc_6": {
+     "type": "ugc",
+     "settings": {
+      "video_url": "https://cdn.shopify.com/videos/c/vp/53aadbabaf0d41e1b95e4780a7bf94af/53aadbabaf0d41e1b95e4780a7bf94af.SD-480p-1.0Mbps-100206517.mp4"
+     }
+    },
+    "ugc_7": {
+     "type": "ugc",
+     "settings": {
+      "video_url": "https://cdn.shopify.com/videos/c/vp/d2690a1d89a443989278411774d9faea/d2690a1d89a443989278411774d9faea.SD-480p-1.5Mbps-100206535.mp4"
+     }
+    }
+   },
+   "block_order": [
+    "card_1",
+    "card_2",
+    "card_3",
+    "ugc_1",
+    "ugc_2",
+    "ugc_3",
+    "ugc_4",
+    "ugc_5",
+    "ugc_6",
+    "ugc_7"
+   ]
+  },
+  "main": {
+   "type": "main-page",
+   "settings": {
+    "padding_top": 28,
+    "padding_bottom": 28,
+    "hide_title": true
+   }
+  }
+ },
+ "order": [
+  "founder",
+  "main"
+ ]
+}
