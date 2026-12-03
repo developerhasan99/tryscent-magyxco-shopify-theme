@@ -1,20 +1,21 @@
 {%- comment -%} MGX speed: hold non-critical app scripts until first interaction or ~3s after load. Does not touch web pixels (WPM), checkout or the Wiz upsell. Remove the render line in theme.liquid to roll back. {%- endcomment -%}
 <script>(function(){
 if(/[?&]mgx_nodelay=1/.test(location.search))return;
-var RX=/free-gift-28-842\/assets\/(freeGiftV2|customDiscountLogic)\.min\.js|blocky-app\.com\/get_script|news\.google\.com\/swg\/|addshoppers\.com\/minty|judgeme-[^\/]*\/assets\/loader\.js|\/checkouts\/internal\/preloads\.js/;
+var RX=/free-gift-[0-9-]+\/assets\/(freeGiftV2|customDiscountLogic|globalWidgets)\.min\.js|blocky-app\.com\/get_script|news\.google\.com\/swg\/|addshoppers\.com\/minty|judgeme-[^\/]*\/assets\/loader\.js|\/checkouts\/internal\/preloads\.js/;
 var Q=[],go=false,T='text/mgx-delay';
 function m(s){return s&&RX.test(s)}
 var ap=Node.prototype.appendChild,ib=Node.prototype.insertBefore;
-function hold(n,p,r){if(!go&&n&&n.tagName==='SCRIPT'&&m(n.src)){Q.push({n:n,p:p,r:r});return true}return false}
+function hold(n,p,r){if(!go&&n&&n.tagName==='SCRIPT'&&(m(n.src)||(!n.src&&/TriplePixel|configSecurityConf/.test(n.text||'')))){Q.push({n:n,p:p,r:r});return true}return false}
+var XO=XMLHttpRequest.prototype.open,XS=XMLHttpRequest.prototype.send,XQ=[];XMLHttpRequest.prototype.open=function(a,u){this.__mgxU=String(u||'');return XO.apply(this,arguments)};XMLHttpRequest.prototype.send=function(b){if(!go&&/\/apps\/load\/v1\/[rm]$/.test(this.__mgxU)){XQ.push([this,b]);return}return XS.apply(this,arguments)};
 Node.prototype.appendChild=function(n){if(hold(n,this,null))return n;return ap.call(this,n)};
 Node.prototype.insertBefore=function(n,r){if(hold(n,this,r))return n;return ib.call(this,n,r)};
 var mo=new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var a=ms[i].addedNodes;for(var j=0;j<a.length;j++){var s=a[j];if(s.tagName==='SCRIPT'&&!go&&m(s.src)&&s.type!==T){s.dataset.mgxType=s.type||'';s.type=T;Q.push({s:s})}}}});
 mo.observe(document.documentElement,{childList:true,subtree:true});
 function release(){if(go)return;go=true;mo.disconnect();Node.prototype.appendChild=ap;Node.prototype.insertBefore=ib;
- ['pointerdown','touchstart','keydown','scroll','mousemove'].forEach(function(e){removeEventListener(e,release,{passive:true})});
+ ['pointerdown','touchstart','keydown','scroll','wheel'].forEach(function(e){removeEventListener(e,release,{passive:true})});
  Q.forEach(function(x){try{if(x.n){x.r?ib.call(x.p,x.n,x.r):ap.call(x.p,x.n)}else{var o=x.s,c=document.createElement('script');for(var k=0;k<o.attributes.length;k++){var at=o.attributes[k];if(at.name!=='type'&&at.name!=='data-mgx-type')c.setAttribute(at.name,at.value)}if(o.dataset.mgxType)c.type=o.dataset.mgxType;if(!o.hasAttribute('async'))c.async=false;o.parentNode.insertBefore(c,o.nextSibling);o.remove()}}catch(e){}});
- Q=[];}
-['pointerdown','touchstart','keydown','scroll','mousemove'].forEach(function(e){addEventListener(e,release,{passive:true,once:true})});
+ Q=[];XMLHttpRequest.prototype.send=XS;XQ.forEach(function(x){try{XS.call(x[0],x[1])}catch(e){}});XQ=[];}
+['pointerdown','touchstart','keydown','scroll','wheel'].forEach(function(e){addEventListener(e,release,{passive:true,once:true})});
 addEventListener('load',function(){setTimeout(release,3000)});
 window.mgxReleaseApps=release;
 })();</script>
