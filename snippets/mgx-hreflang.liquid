@@ -1,6 +1,5 @@
 {%- comment -%}
-  MAGYX: reciprocal en-GB hreflang (Shopify only emits en-GB as x-default/"en").
-  Same tag on root (US), en-gb, en-ca, en-au, en-nz, en-sg. x-default is untouched.
+  MAGYX: en-US hreflang (Shopify emits en, en-GB, en-CA, en-AU, en-NZ, en-SG, en-IE and x-default but no en-US). Batch 1, 3 Dec.
 {%- endcomment -%}
 {%- unless template.name == '404' or template.name == 'password' or template.name == 'gift_card' or request.page_type == 'search' -%}
   {%- liquid
@@ -12,5 +11,5 @@
       assign mgx_rest = ''
     endif
   -%}
-  <link rel="alternate" hreflang="en-GB" href="https://www.magyx.co/en-gb{{ mgx_rest }}">
+  <link rel="alternate" hreflang="en-US" href="https://www.magyx.co{{ mgx_rest }}">
 {%- endunless -%}

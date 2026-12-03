@@ -6,7 +6,7 @@
 {%- endcomment -%}
 {%- liquid
   assign p = page.metafields.custom.product.value
-  assign us_off = 'myslf-dupe-no-367,smells-like-lady-million-no-023,smells-like-cherie-no-082,smells-like-ocean-di-gioia-no-191,smells-like-white-night-no-197,smells-like-black-musk-no-457,miss-dior-cherie-dupe-no-082,musc-noir-dupe-no-457' | split: ','
+  assign us_off = 'mgx-none-us-off' | split: ','
   assign hide_p = false
   if p != blank and localization.country.iso_code == 'US' and us_off contains p.handle
     assign hide_p = true

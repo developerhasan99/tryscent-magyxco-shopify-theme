@@ -4,7 +4,7 @@
   the FAQ from custom.faq_json ([{q,a}]). The article body (intro first) stays as the editorial text.
 {%- endcomment -%}
 {%- liquid
-  assign us_off = 'myslf-dupe-no-367,smells-like-lady-million-no-023,smells-like-cherie-no-082,smells-like-ocean-di-gioia-no-191,smells-like-white-night-no-197,smells-like-black-musk-no-457,miss-dior-cherie-dupe-no-082,musc-noir-dupe-no-457' | split: ','
+  assign us_off = 'mgx-none-us-off' | split: ','
   assign is_us = false
   if localization.country.iso_code == 'US'
     assign is_us = true

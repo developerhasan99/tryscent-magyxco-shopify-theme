@@ -42,6 +42,15 @@
     assign mgx_pd = product.metafields.custom.original_retail_price.value | append: '' | plus: 0 | money_without_trailing_zeros
   endif
 -%}{%- if mgx_pb != blank -%}{%- assign mgx_title = mgx_pb.meta_title -%}{%- endif -%}
+{%- comment -%} MGX 9.5 (3 Dec): unique pack titles with the market's own price. {%- endcomment -%}{%- if product != blank -%}{%- assign mgx_tp = product.price | money -%}{%- case product.handle -%}
+{%- when 'bundle-8x50-79' -%}{%- assign mgx_title = '8 × 50 ml Perfume Bottles – ' | append: mgx_tp | append: ' | MAGYX' -%}
+{%- when '6-x-50ml-perfume-wardrobe-70', '6-x-50ml-perfume-wardrobe-60', '6-x-50ml-perfume-wardrobe-55' -%}{%- assign mgx_title = '6 × 50 ml Perfume Wardrobe – ' | append: mgx_tp | append: ' | MAGYX' -%}
+{%- when '3-x-50ml-perfume-starter-pack-50', '3-x-50ml-perfume-starter-pack-45', '3-x-50ml-perfume-starter-pack-40' -%}{%- assign mgx_title = '3 × 50 ml Perfume Starter Pack – ' | append: mgx_tp | append: ' | MAGYX' -%}
+{%- when 'bundle-6x50-71', 'bundle-6x50-119' -%}{%- assign mgx_title = '6 × 50 ml Perfume Bottles – ' | append: mgx_tp | append: ' | MAGYX' -%}
+{%- when 'beauty-mystery-box' -%}{%- assign mgx_title = 'Mystery Beauty Surprise – ' | append: mgx_tp | append: ' | MAGYX' -%}
+{%- when 'mystery-perfume-50ml' -%}{%- assign mgx_title = 'Mystery Perfume 50 ml – ' | append: mgx_tp | append: ' | MAGYX' -%}
+{%- when 'bundle-and-save' -%}{%- assign mgx_title = 'Bundle & Save | MAGYX' -%}
+{%- endcase -%}{%- endif -%}
     <title>
       {{ mgx_title }}
       {%- if current_tags %}

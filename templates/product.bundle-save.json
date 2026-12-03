@@ -393,7 +393,7 @@
             "sublabel": "Most brands",
             "is_ours": false,
             "strength": "Light",
-            "longevity": "Usually 4-6 hours",
+            "longevity": "Usually 3–5 hours",
             "oil": "5-15% perfume oil",
             "summary": "Much less perfume oil than an Eau de Parfum."
           }
@@ -444,7 +444,7 @@
           "type": "our_point",
           "settings": {
             "icon": "clock",
-            "text": "Over 12 hours on the skin"
+            "text": "12+ hours"
           }
         },
         "v3": {
@@ -484,7 +484,7 @@
         "v8": {
           "type": "dupe_point",
           "settings": {
-            "text": "Noticeable for 3-4 hours"
+            "text": "Noticeable for 3–5 hours"
           }
         },
         "v9": {
@@ -637,8 +637,8 @@
           "type": "row",
           "settings": {
             "label": "Longevity",
-            "ours": "Over 12 hours on the skin",
-            "theirs": "Usually 4-6 hours"
+            "ours": "12+ hours",
+            "theirs": "Usually 5–8 hours (Eau de Parfum)"
           }
         },
         "c6": {

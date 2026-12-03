@@ -2,7 +2,7 @@
   Collection ItemList schema. MGX b15: skips seo.hidden products and, in the US, the US-off scents; URLs are market-local (request.origin).
 {%- endcomment -%}
 {%- assign limit_count = 24 -%}
-{%- assign mgx_us_off = 'myslf-dupe-no-367,smells-like-lady-million-no-023,smells-like-cherie-no-082,smells-like-ocean-di-gioia-no-191,smells-like-white-night-no-197,smells-like-black-musk-no-457,miss-dior-cherie-dupe-no-082,musc-noir-dupe-no-457' | split: ',' -%}
+{%- assign mgx_us_off = 'mgx-none-us-off' | split: ',' -%}
 {%- assign mgx_is_us = false -%}{%- if localization.country.iso_code == 'US' -%}{%- assign mgx_is_us = true -%}{%- endif -%}
 <script type="application/ld+json">
 {

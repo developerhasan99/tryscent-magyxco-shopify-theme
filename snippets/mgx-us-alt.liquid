@@ -1,12 +1,12 @@
 {%- comment -%} MGX US alternatives (b12, 1 Dec). US shoppers can't buy these 6 scents (058 is left as is per Ronnie). With html: on US, links to them point to the closest in-US match and say so. With page_handle: returns the alt product handle for a smells-like page. Other markets: unchanged. {%- endcomment -%}
-{%- if page_handle != blank -%}{%- if localization.country.iso_code == 'US' -%}{%- case page_handle -%}
+{%- if page_handle != blank -%}{%- if localization.country.iso_code == 'XX-US-ON-SALE' -%}{%- case page_handle -%}
 {%- when 'smells-like-yves-saint-laurent-myslf' -%}bleu-de-chanel-dupe-no-252
 {%- when 'smells-like-narciso-rodriguez-musc-noir-for-her' -%}paradoxe-dupe-no-437
 {%- when 'smells-like-dior-miss-dior-cherie' -%}la-vie-est-belle-dupe-no-101
 {%- when 'smells-like-paco-rabanne-lady-million' -%}chance-dupe-no-6
 {%- when 'smells-like-giorgio-armani-ocean-di-gioia' -%}chance-dupe-no-6
 {%- when 'smells-like-yves-saint-laurent-black-opium-nuit-blanche' -%}black-opium-dupe-no-132
-{%- endcase -%}{%- endif -%}{%- else -%}{%- assign o = html -%}{%- if localization.country.iso_code == 'US' -%}
+{%- endcase -%}{%- endif -%}{%- else -%}{%- assign o = html -%}{%- if localization.country.iso_code == 'XX-US-ON-SALE' -%}
 {%- assign o = o | replace: '<a href="/products/myslf-dupe-no-367">MAGYX No. 367 - Inspired by Yves Saint Laurent MYSLF</a>', 'MAGYX No. 367 - Inspired by Yves Saint Laurent MYSLF (not sold in the US yet; closest US match: <a href="/products/bleu-de-chanel-dupe-no-252">MAGYX No. 252 - Inspired by Bleu de Chanel</a>)' -%}
 {%- assign o = o | replace: '<a href="/products/myslf-dupe-no-367">Shop MAGYX No. 367</a>', '<a href="/products/bleu-de-chanel-dupe-no-252">Shop MAGYX No. 252, the closest match we ship to the US</a>' -%}
 {%- assign o = o | replace: '<a href="/products/myslf-dupe-no-367">MAGYX No. 367</a>', 'MAGYX No. 367 (closest US match: <a href="/products/bleu-de-chanel-dupe-no-252">MAGYX No. 252</a>)' -%}
