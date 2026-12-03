@@ -8,7 +8,7 @@
     assign mgx_pd = product.metafields.custom.original_retail_price.value | append: '' | plus: 0 | money_without_trailing_zeros
   endif
 -%}
-{%- assign mgx_is_utique = false -%}{%- if product != blank -%}{%- if product.handle contains 'utique' or product.title contains 'UTIQUE' -%}{%- assign mgx_is_utique = true -%}{%- endif -%}{%- endif -%}
+{%- assign mgx_is_utique = false -%}{%- if product != blank -%}{%- if product.handle contains 'utique' or product.title contains 'UTIQUE' -%}{%- assign mgx_is_utique = true -%}{%- endif -%}{%- endif -%}{%- if mgx_pb != blank -%}{%- assign mgx_is_utique = false -%}{%- endif -%}
 {%- unless mgx_is_utique -%}
 {{ 'fmx-base.css' | asset_url | stylesheet_tag }}
 {{ 'component-accordion.css' | asset_url | stylesheet_tag }}
