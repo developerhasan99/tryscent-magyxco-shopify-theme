@@ -19,3 +19,5 @@ function release(){if(go)return;go=true;mo.disconnect();Node.prototype.appendChi
 addEventListener('load',function(){setTimeout(release,3000)});
 window.mgxReleaseApps=release;
 })();</script>
+
+<script id="mgx-ew-nophone">/* MGX 3 Dec (Ronnie: remove phone): skip the emailwiz phone step so the 300KB intl-tel-input never loads. Delete this script to roll back. */(function(){var F=window.fetch;if(!F)return;window.fetch=function(u){var s=String(u&&u.url||u||'');var p=F.apply(this,arguments);if(s.indexOf('emailwiz.ai/api/popup-templates')<0)return p;return p.then(function(res){return res.clone().json().then(function(d){try{if(d&&d.newPopup){d.newPopup.step_phone_enabled=false}}catch(e){}return new Response(JSON.stringify(d),{status:res.status,headers:{'Content-Type':'application/json'}})},function(){return res})})}})();</script>
