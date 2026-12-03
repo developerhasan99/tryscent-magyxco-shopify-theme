@@ -12,7 +12,7 @@
   "founder": {
    "type": "mgx-founder-story",
    "settings": {
-    "hero_image": "shopify://shop_images/288_a4844cd0-0ad6-4c26-96af-068df85370a7.webp",
+    "hero_image": "shopify://shop_images/magyx-about-home-ritual.webp",
     "display": "You shouldn't have to spend a million bucks to smell like a million bucks.",
     "hero_copy": "<p><strong>You know the moment.</strong> You spray it at the counter, close your eyes, and for a second you feel unstoppable. Then you flip the box, see the price, and quietly put it back.</p><p>Ronnie started MAGYX for everyone who's ever walked away from that counter.</p><p>Our perfume oil is sourced from Grasse, France and Switzerland, made in the EU at 21% concentration to last 12+ hours, for 90% less than the designer price.</p><p><strong>Smart with your money. Unforgettable in the room.</strong></p>",
     "story_heading": "How MAGYX began",
@@ -39,7 +39,7 @@
     "card_3": {
      "type": "card",
      "settings": {
-      "image": "shopify://shop_images/193.webp",
+      "image": "shopify://shop_images/magyx-about-real-inventory.webp",
       "title": "Shipped close to you",
       "text": "<p>We ship from a local warehouse in your market, with tracking from dispatch to your door.</p>"
      }
