@@ -1905,21 +1905,110 @@
         "padding_top": 80,
         "padding_bottom": 80
       }
+    },
+    "fmx_faq": {
+      "type": "fmx-faq",
+      "blocks": {
+        "collapsible_row_1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Is it perfumed water?",
+            "row_content": "<p>Our scents go far beyond simple perfumed water. At MAGYX we make high-quality Eau de Parfum (EDP) with a 21% perfume oil concentration, for a long-lasting scent with great projection and depth.</p><p>Unlike light body sprays or perfumed waters, our compositions are made to stay on your skin for 12 hours and longer. You get an intense, refined scent at a fraction of the price of luxury brands.</p>"
+          }
+        },
+        "collapsible_row_2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What does 21% perfume oil mean?",
+            "row_content": "<p>The percentage is the concentration of pure fragrance oils in the product. In our case, 21% perfume concentration means:</p><p>✔️ It is an Eau de Parfum (EDP), one of the most intense perfume types for everyday wear.</p><p>✔️ The high fragrance oil content lasts. The scent stays noticeable on the skin for 12 hours and longer.</p><p>✔️ Strong projection and depth. The scent unfolds in layers and keeps a rich, lasting character.</p><p>For comparison, a regular Eau de Toilette often contains 5–15% fragrance oils. With 21% you get an intense, long-lasting, high-quality scent at an affordable price.</p>"
+          }
+        },
+        "collapsible_row_3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Do the scents smell like the designer scent they're inspired by?",
+            "row_content": "<p>Our scents are made to capture the character of popular designer fragrances. They are inspired interpretations with 95% scent similarity, based on verified customer ratings.</p>"
+          }
+        },
+        "collapsible_row_4": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How long does the scent last?",
+            "row_content": "<p>With 21% perfume oil the scent lasts 12 hours and longer on the skin. How long it lasts depends on your skin type and how you apply it. For the best result, spray it on your pulse points on clean, moisturised skin.</p>"
+          }
+        },
+        "collapsible_row_5": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Are your perfumes vegan and cruelty-free?",
+            "row_content": "<p>Yes. Our perfumes are <strong>vegan</strong> and <strong>cruelty-free</strong>.</p>"
+          }
+        },
+        "collapsible_row_6": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I return it if I don't like the scent?",
+            "row_content": "<p>Yes. We offer a 60-day money-back guarantee. If you're not completely happy, return the product within 60 days and get your money back.</p>"
+          }
+        },
+        "collapsible_row_7": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How long does delivery take?",
+            "row_content": "<p>We process orders in 1 day and deliver in 2–4 days. You'll see delivery times and shipping options at checkout.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_1",
+        "collapsible_row_2",
+        "collapsible_row_3",
+        "collapsible_row_4",
+        "collapsible_row_5",
+        "collapsible_row_6",
+        "collapsible_row_7"
+      ],
+      "settings": {
+        "caption": "",
+        "heading": "Frequently asked questions",
+        "heading_alignment": "center",
+        "closing_text": "",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "you_may_like_qhFiPV": {
+      "type": "you-may-like",
+      "name": "You May Like",
+      "settings": {
+        "background_color": "#ffffff",
+        "title": "You may also like",
+        "description": "",
+        "collection": "best-sellers",
+        "button_text": "View All",
+        "button_link": "shopify://collections/all",
+        "padding_top": 0,
+        "padding_bottom": 36
+      }
     }
   },
   "order": [
     "main",
-    "pdp_bundle_builder",
     "feature_highlights_F49xPK",
+    "stacks_up_xtpACd",
+    "you_may_like_qhFiPV",
+    "fmx_reviews",
+    "fmx_faq",
+    "image_and_text_iNik9g",
+    "pdp_bundle_builder",
     "cupid-video-reviews",
     "manus_smell_journey_enxN4a",
     "scent_breakdown_rG4H3T",
-    "stacks_up_xtpACd",
     "manus_why_it_last_hWmPFr",
-    "image_and_text_iNik9g",
     "massive_review_fTR8Jn",
     "massive_review_AMbkAd",
-    "fmx_reviews",
     "related-products",
     "cupid-images-slider",
     "1751863713a9594609",
