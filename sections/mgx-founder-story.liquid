@@ -64,7 +64,7 @@
 <section class="mgxf-sec"><div class="mgxf-wrap mgxf-hero">
   <div class="mgxf-media">
   {%- if section.settings.founder_video != blank -%}
-    {{ section.settings.founder_video | video_tag: autoplay: false, controls: true, playsinline: true, preload: 'metadata', image_size: '900x' }}
+    {{ section.settings.founder_video | video_tag: autoplay: true, muted: true, loop: true, controls: true, playsinline: true, preload: 'metadata', image_size: '900x' }}
   {%- elsif section.settings.hero_image != blank -%}
     {{ section.settings.hero_image | image_url: width: 1000 | image_tag: loading: 'eager', sizes: '(min-width: 750px) 45vw, 100vw', widths: '450, 700, 1000' }}
   {%- endif -%}
