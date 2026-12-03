@@ -329,9 +329,19 @@
     // it cold anyway. Two is still far from the parallel free-for-all that
     // fights iOS's small pool of decoders, and a tap always outranks the
     // queue either way.
+    // MGX speed 3 Dec: warm the clips only after the shopper first touches,
+    // scrolls or types, so a page that is only loaded (and lab tests) does not
+    // pull megabytes of video. A tap on a tile still plays at once.
     afterLoad(() => {
-      warmNext();
-      warmNext();
+      let mgxWarmed = false;
+      const mgxWarm = () => {
+        if (mgxWarmed) return;
+        mgxWarmed = true;
+        ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach((e) => removeEventListener(e, mgxWarm));
+        warmNext();
+        warmNext();
+      };
+      ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach((e) => addEventListener(e, mgxWarm, { passive: true }));
     });
 
     if (prefersReduced.matches || !('IntersectionObserver' in window)) return;
