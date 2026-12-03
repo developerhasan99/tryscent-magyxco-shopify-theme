@@ -65,7 +65,7 @@
 <section class="mgxf-sec"><div class="mgxf-wrap mgxf-hero">
   <div class="mgxf-media">
   {%- if section.settings.founder_video != blank -%}
-    {{ section.settings.founder_video | video_tag: autoplay: true, muted: true, loop: true, controls: true, playsinline: true, preload: 'metadata', image_size: '900x' }}
+    {%- assign mgxf_v = section.settings.founder_video -%}{%- assign mgxf_src = mgxf_v.sources | first -%}{%- for s in mgxf_v.sources -%}{%- if s.format == 'mp4' and s.height <= 480 -%}{%- assign mgxf_src = s -%}{%- break -%}{%- endif -%}{%- endfor -%}<video src="{{ mgxf_src.url }}" autoplay muted loop playsinline controls preload="metadata" poster="{{ mgxf_v.preview_image | image_url: width: 900 }}" width="{{ mgxf_src.width }}" height="{{ mgxf_src.height }}" aria-label="{{ mgxf_v.alt | escape }}"></video>
   {%- elsif section.settings.hero_image != blank -%}
     {{ section.settings.hero_image | image_url: width: 1000 | image_tag: loading: 'eager', sizes: '(min-width: 750px) 45vw, 100vw', widths: '450, 700, 1000' }}
   {%- endif -%}
@@ -112,13 +112,15 @@
   <p>Real people, real bottles. This is MAGYX in the wild.</p>
   <div class="mgxf-reel">
   {%- for block in section.blocks -%}{%- if block.type == 'ugc' and block.settings.video_url != blank -%}
-    <div class="mgxf-media" {{ block.shopify_attributes }}><video src="{{ block.settings.video_url }}" muted loop playsinline autoplay preload="none" aria-label="MAGYX customer video"></video></div>
+    <div class="mgxf-media" {{ block.shopify_attributes }}><video data-mgxf-lazy src="{{ block.settings.video_url }}" muted loop playsinline preload="none" aria-label="MAGYX customer video"></video></div>
   {%- endif -%}{%- endfor -%}
   </div>
   {%- if section.settings.team_image != blank -%}<div class="mgxf-team"><div class="mgxf-media">{{ section.settings.team_image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '800, 1200, 1600', alt: 'The MAGYX team' }}</div></div>{%- endif -%}
 </div></section>
 <div class="mgxf-wrap mgxf-details-head"><p class="mgxf-eyebrow">The details</p><h2 class="mgxf-h2">What's in every bottle</h2></div>
 </div>
+
+<script>(function(){var v=document.querySelectorAll('video[data-mgxf-lazy]');if(!v.length)return;if(!('IntersectionObserver' in window)){v.forEach(function(x){x.play&&x.play().catch(function(){})});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){x.preload='auto';var p=x.play();p&&p.catch(function(){})}else if(!x.paused){x.pause()}})},{rootMargin:'0px 0px 150px 0px',threshold:0.25});v.forEach(function(x){io.observe(x)})})();</script>
 {% schema %}
 {
  "name": "MAGYX founder story",
