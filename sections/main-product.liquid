@@ -114,13 +114,13 @@
                 {% if product.metafields.custom.inspiration != blank %}
                   {% if product.template_suffix == 'cro-deck' %}
                     <div class="flex items-center gap-2 mb-3">
-                      {% if product.metafields.custom.inspiration.value.image != blank %}<img style="filter: blur(2px);" class="object-contain object-center bg-white" src="{{ product.metafields.custom.inspiration.value.image |  image_url }}" alt="{{ product.metafields.custom.inspiration.value.image.alt | default: product.title | escape }}" width="24" height="24">{% endif %}
+                      {% if product.metafields.custom.inspiration.value.image != blank %}<img style="filter: blur(2px);" class="object-contain object-center bg-white" src="{{ product.metafields.custom.inspiration.value.image | image_url: width: 96 }}" alt="{{ product.metafields.custom.inspiration.value.image.alt | default: product.title | escape }}" width="24" height="24">{% endif %}
                       <p class="text-sm my-0">Inspired by:</p>
                       <p class="font-semibold my-0 inspiration_heading">{{ product.metafields.custom.inspiration.value.name }}</p>
                     </div>
                   {% else %}
                     <div class="flex items-center gap-2 mb-3">
-                      {% if product.metafields.custom.inspiration.value.image != blank %}<img style="filter: blur(2px);" class="object-contain object-center bg-white" src="{{ product.metafields.custom.inspiration.value.image |  image_url }}" alt="{{ product.metafields.custom.inspiration.value.image.alt | default: product.title | escape }}" width="45" height="45">{% endif %}
+                      {% if product.metafields.custom.inspiration.value.image != blank %}<img style="filter: blur(2px);" class="object-contain object-center bg-white" src="{{ product.metafields.custom.inspiration.value.image | image_url: width: 96 }}" alt="{{ product.metafields.custom.inspiration.value.image.alt | default: product.title | escape }}" width="45" height="45">{% endif %}
                       <div>
                         <p class="text-sm my-0">Inspired by:</p>
                         <p class="font-semibold my-0 inspiration_heading">{{ product.metafields.custom.inspiration.value.name }}</p>

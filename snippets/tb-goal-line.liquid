@@ -74,7 +74,7 @@
   endif
 -%}
 {%- if tg_on -%}
-  {{ 'tb-goal-line.css' | asset_url | stylesheet_tag }}
+  <style>{% render 'mgx-css-tb-goal-line' %}</style>
   {%- comment -%}
     Rules that change the bar's own parts. The bar scopes its styles to #shopify-section-[id], so these do too.
   {%- endcomment -%}

@@ -9,6 +9,7 @@
 
 
     <meta charset="utf-8">
+    {%- if template.name == 'index' and images['MAGYX_Perfume_Collection_Glow.jpg'] != blank -%}<link rel="preload" as="image" fetchpriority="high" media="(max-width: 749px)" href="{{ images['MAGYX_Perfume_Collection_Glow.jpg'] | image_url: width: 750 }}">{%- endif -%}
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="">
@@ -449,7 +450,7 @@ body {
   </head>
 
   <body class="{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
-    {{ 'subscribfy-custom-styles.css' | asset_url | stylesheet_tag }}
+    {%- comment -%}MGX speed 3 Dec: inlined (was render-blocking). Source of truth: snippets/mgx-css-subscribfy.liquid{%- endcomment -%}<style>{% render 'mgx-css-subscribfy' %}</style>
 
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
