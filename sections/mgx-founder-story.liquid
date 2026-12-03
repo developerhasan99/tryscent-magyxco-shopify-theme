@@ -47,6 +47,17 @@
  .mgxf-team .mgxf-media{aspect-ratio:21/9}
 }
 @media (max-width:749px){.mgxf-hero>.mgxf-media{order:2;aspect-ratio:4/5}}
+
+.mgxf,.mgxf p,.mgxf h2,.mgxf h3,.mgxf a,.mgxf span,.mgxf strong{letter-spacing:normal}
+.mgxf .mgxf-eyebrow{letter-spacing:.1em;font-size:11px;line-height:1.4}
+.mgxf-display,.mgxf-h2,.mgxf-quote{text-wrap:balance}
+.mgxf-hero p{font-size:16px;line-height:1.55;margin:0 0 12px;color:var(--g);text-wrap:pretty}
+.mgxf-hero p:first-of-type{font-size:18px;color:var(--k)}
+.mgxf-hero p:last-of-type{font-size:19px;line-height:1.35;color:var(--k);margin:20px 0 0;padding-left:14px;border-left:3px solid var(--a);text-wrap:balance}
+.mgxf-hero p:last-of-type strong{font-weight:800}
+.mgxf .mgxf-btns{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.mgxf .mgxf-btn{width:100%;white-space:nowrap}
+@media (min-width:750px){.mgxf .mgxf-btns{flex-direction:row}.mgxf .mgxf-btn{width:auto;padding:0 24px}.mgxf-hero p{font-size:17px}.mgxf-hero p:first-of-type{font-size:19px}.mgxf-hero p:last-of-type{font-size:21px}}
 </style>
 {%- assign fallback = section.settings.hero_image -%}
 <div class="mgxf">
