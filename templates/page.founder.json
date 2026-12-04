@@ -8,111 +8,111 @@
  * ------------------------------------------------------------
  */
 {
- "sections": {
-  "founder": {
-   "type": "mgx-founder-story",
-   "settings": {
-    "founder_video": "shopify://files/videos/magyx-about-founder-counter.mp4",
-    "hero_image": "shopify://shop_images/magyx-about-home-ritual.webp",
-    "display": "You shouldn't have to spend a million bucks to smell like a million bucks.",
-    "hero_copy": "<p><strong>You know the moment.</strong> You spray it at the counter, close your eyes, and for a second you feel unstoppable. Then you flip the box, see the price, and quietly put it back.</p><p>I started MAGYX for everyone who's ever walked away from that counter.</p><p>Our perfume oil is sourced from Grasse, France and Switzerland. We make every bottle in the EU at 21% concentration to last 12+ hours, for 90% less than the designer price.</p><p><strong>Smart with your money. Unforgettable in the room.</strong><br><em>Ronnie, founder of MAGYX</em></p>",
-    "story_heading": "Why I started MAGYX",
-    "story_img_1": "shopify://shop_images/magyx-about-home-ritual.webp",
-    "story": "<p>Walk into any high-street perfume store and watch the price tags climb past 150, then 200, for a single bottle. A famous name on a sticker, a beautiful box, and a price most people quietly walk away from.</p><p>Most of what you pay for in fine fragrance is marketing, brand prestige and packaging, not the scent itself. So I made a different choice: put the money into what's inside the bottle.</p><p>Our perfume oil is sourced from Grasse, France and Switzerland. Every standard MAGYX Eau de Parfum is made in the EU with 21% perfume oil, built for 12+ hours of wear, at 90% less than the designer price.</p><p><strong>How you smell shouldn't depend on what you earn. That's why I started MAGYX.</strong></p>",
-    "vision_quote": ""
-   },
-   "blocks": {
-    "card_1": {
-     "type": "card",
-     "settings": {
-      "image": "shopify://shop_images/466.webp",
-      "title": "Oils from Grasse and Switzerland",
-      "text": "<p>Our perfume oil is sourced from Grasse, France and Switzerland, so every scent starts with quality raw materials.</p>"
-     }
+  "sections": {
+    "founder": {
+      "type": "mgx-founder-story",
+      "settings": {
+        "founder_video": "shopify://files/videos/magyx-about-founder-counter.mp4",
+        "hero_image": "shopify://shop_images/magyx-about-home-ritual.webp",
+        "display": "You shouldn't have to spend a million bucks to smell like a million bucks.",
+        "hero_copy": "<p><strong>You know the moment.</strong> You spray it at the counter, close your eyes, and for a second you feel unstoppable. Then you flip the box, see the price, and quietly put it back.</p><p>I started MAGYX for everyone who's ever walked away from that counter.</p><p>Our perfume oil is sourced from Grasse, France and Switzerland. We make every bottle in the EU at 21% concentration to last 12+ hours, for 90% less than the designer price.</p><p><strong>Smart with your money. Unforgettable in the room.</strong><br><em>Ronnie, founder of MAGYX</em></p>",
+        "story_heading": "Why I started MAGYX",
+        "story_img_1": "shopify://shop_images/magyx-about-home-ritual.webp",
+        "story": "<p>It started at an airport duty-free.</p><p>I was walking past the perfume counters, the way you do when you have time to kill, and one scent stopped me. One breath, and I wasn't in an airport anymore. I was a kid again, growing up in Asia. The people, the places, the feeling of home, all of it came back at once.</p><p>That's the thing about scent. A photo shows you a memory. A fragrance puts you back inside it.</p><p>Then I looked at the price tag. About $400 for one bottle.</p><p>And I remember thinking: why should a feeling like that cost $400? Who decided that a memory, a little confidence, a moment of feeling like the best version of yourself, should be something most people walk away from?</p><p>So I did what I always do. I went looking for the answer.</p><p>What I found changed how I see every bottle on every counter. Most of that $400 has nothing to do with the scent. You pay for the bottle and the box. You pay for the marketing and the celebrity endorsements. You pay the brand's profit margin, and then the retailer's margin on top of that. The perfume inside, the part that actually moves you, is only a small part of what you pay.</p><p>That didn't sit right with me. So I asked myself a simple question: why not cut out the middlemen and go direct to you?</p><p>That's MAGYX. We put the money where it belongs, in what's inside the bottle. Our perfume oil is sourced from Grasse, France and Switzerland. Every standard MAGYX Eau de Parfum is made in the EU with 21% perfume oil, built for 12+ hours of wear, at 90% less than the designer price.</p><p>Because everyone deserves a scent that takes them somewhere. Everyone deserves to walk into a room and feel unforgettable.</p><p><strong>How you smell shouldn't depend on what you earn. That's why I started MAGYX.</strong></p>",
+        "vision_quote": ""
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/466.webp",
+            "title": "Oils from Grasse and Switzerland",
+            "text": "<p>Our perfume oil is sourced from Grasse, France and Switzerland, so every scent starts with quality raw materials.</p>"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/438.webp",
+            "title": "Made in the EU at 21%",
+            "text": "<p>Every standard MAGYX Eau de Parfum contains 21% perfume oil, and Intense versions use 24%. Our formulas are developed to comply with IFRA standards.</p>"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/magyx-about-real-inventory.webp",
+            "title": "Shipped close to you",
+            "text": "<p>We ship from a local warehouse in your market, with tracking from dispatch to your door.</p>"
+          }
+        },
+        "ugc_1": {
+          "type": "ugc",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/vp/69efa0f535d44e2893dc0ca6b1cac44b/69efa0f535d44e2893dc0ca6b1cac44b.SD-480p-1.5Mbps-97909046.mp4"
+          }
+        },
+        "ugc_2": {
+          "type": "ugc",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/vp/b68849a1f15e468c91129c1dfa5dca67/b68849a1f15e468c91129c1dfa5dca67.SD-480p-1.5Mbps-97909068.mp4"
+          }
+        },
+        "ugc_3": {
+          "type": "ugc",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/vp/e32f92205cb94086abcff5242c9fcd84/e32f92205cb94086abcff5242c9fcd84.SD-480p-1.5Mbps-97909065.mp4"
+          }
+        },
+        "ugc_4": {
+          "type": "ugc",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/vp/6150cfbafd1248fab291313ab06be78d/6150cfbafd1248fab291313ab06be78d.SD-480p-1.5Mbps-97909066.mp4"
+          }
+        },
+        "ugc_5": {
+          "type": "ugc",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/vp/5d77e4b73ea346f7b919dcce9cfac578/5d77e4b73ea346f7b919dcce9cfac578.SD-480p-1.2Mbps-100206489.mp4"
+          }
+        },
+        "ugc_6": {
+          "type": "ugc",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/vp/53aadbabaf0d41e1b95e4780a7bf94af/53aadbabaf0d41e1b95e4780a7bf94af.SD-480p-1.0Mbps-100206517.mp4"
+          }
+        },
+        "ugc_7": {
+          "type": "ugc",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/vp/d2690a1d89a443989278411774d9faea/d2690a1d89a443989278411774d9faea.SD-480p-1.5Mbps-100206535.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "ugc_1",
+        "ugc_2",
+        "ugc_3",
+        "ugc_4",
+        "ugc_5",
+        "ugc_6",
+        "ugc_7"
+      ]
     },
-    "card_2": {
-     "type": "card",
-     "settings": {
-      "image": "shopify://shop_images/438.webp",
-      "title": "Made in the EU at 21%",
-      "text": "<p>Every standard MAGYX Eau de Parfum contains 21% perfume oil, and Intense versions use 24%. Our formulas are developed to comply with IFRA standards.</p>"
-     }
-    },
-    "card_3": {
-     "type": "card",
-     "settings": {
-      "image": "shopify://shop_images/magyx-about-real-inventory.webp",
-      "title": "Shipped close to you",
-      "text": "<p>We ship from a local warehouse in your market, with tracking from dispatch to your door.</p>"
-     }
-    },
-    "ugc_1": {
-     "type": "ugc",
-     "settings": {
-      "video_url": "https://cdn.shopify.com/videos/c/vp/69efa0f535d44e2893dc0ca6b1cac44b/69efa0f535d44e2893dc0ca6b1cac44b.SD-480p-1.5Mbps-97909046.mp4"
-     }
-    },
-    "ugc_2": {
-     "type": "ugc",
-     "settings": {
-      "video_url": "https://cdn.shopify.com/videos/c/vp/b68849a1f15e468c91129c1dfa5dca67/b68849a1f15e468c91129c1dfa5dca67.SD-480p-1.5Mbps-97909068.mp4"
-     }
-    },
-    "ugc_3": {
-     "type": "ugc",
-     "settings": {
-      "video_url": "https://cdn.shopify.com/videos/c/vp/e32f92205cb94086abcff5242c9fcd84/e32f92205cb94086abcff5242c9fcd84.SD-480p-1.5Mbps-97909065.mp4"
-     }
-    },
-    "ugc_4": {
-     "type": "ugc",
-     "settings": {
-      "video_url": "https://cdn.shopify.com/videos/c/vp/6150cfbafd1248fab291313ab06be78d/6150cfbafd1248fab291313ab06be78d.SD-480p-1.5Mbps-97909066.mp4"
-     }
-    },
-    "ugc_5": {
-     "type": "ugc",
-     "settings": {
-      "video_url": "https://cdn.shopify.com/videos/c/vp/5d77e4b73ea346f7b919dcce9cfac578/5d77e4b73ea346f7b919dcce9cfac578.SD-480p-1.2Mbps-100206489.mp4"
-     }
-    },
-    "ugc_6": {
-     "type": "ugc",
-     "settings": {
-      "video_url": "https://cdn.shopify.com/videos/c/vp/53aadbabaf0d41e1b95e4780a7bf94af/53aadbabaf0d41e1b95e4780a7bf94af.SD-480p-1.0Mbps-100206517.mp4"
-     }
-    },
-    "ugc_7": {
-     "type": "ugc",
-     "settings": {
-      "video_url": "https://cdn.shopify.com/videos/c/vp/d2690a1d89a443989278411774d9faea/d2690a1d89a443989278411774d9faea.SD-480p-1.5Mbps-100206535.mp4"
-     }
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28,
+        "hide_title": true
+      }
     }
-   },
-   "block_order": [
-    "card_1",
-    "card_2",
-    "card_3",
-    "ugc_1",
-    "ugc_2",
-    "ugc_3",
-    "ugc_4",
-    "ugc_5",
-    "ugc_6",
-    "ugc_7"
-   ]
   },
-  "main": {
-   "type": "main-page",
-   "settings": {
-    "padding_top": 28,
-    "padding_bottom": 28,
-    "hide_title": true
-   }
-  }
- },
- "order": [
-  "founder",
-  "main"
- ]
+  "order": [
+    "founder",
+    "main"
+  ]
 }
