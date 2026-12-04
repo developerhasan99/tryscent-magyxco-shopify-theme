@@ -16,6 +16,8 @@
   <img
     class="w-full h-auto"
     src="{{ product.featured_image.src |  image_url: width: 300 }}"
+    loading="lazy"
+    decoding="async"
     alt="{{ product.featured_image.alt }}"
     height="{{ product.featured_image.height }}"
     width="{{ product.featured_image.width }}">
