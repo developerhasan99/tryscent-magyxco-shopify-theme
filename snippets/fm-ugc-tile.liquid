@@ -122,7 +122,7 @@
         loop
         playsinline
         preload="{% if poster != blank or video.preview_image != blank %}none{% else %}metadata{% endif %}"
-        {{ poster_attr }}="{% if poster != blank %}{{ poster | image_url: width: 600 }}{% else %}{{ video.preview_image | image_url: width: 600 }}{% endif %}">
+        {{ poster_attr }}="{% if poster != blank %}{{ poster | image_url: width: 360 }}{% else %}{{ video.preview_image | image_url: width: 360 }}{% endif %}">
         {%- if source_url != blank -%}
           <source src="{{ source_url }}" type="video/mp4">
         {%- endif -%}
@@ -155,7 +155,7 @@
         {%- if off_media != '' -%}<picture><source media="{{ off_media }}" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">{%- endif -%}
         <img
           class="fuel05-ugc__poster"
-          src="{{ poster_image | image_url: width: 600 }}"
+          src="{{ poster_image | image_url: width: 360 }}"
           width="{{ poster_image.width }}"
           height="{{ poster_image.height }}"
           alt="MAGYX customer video"
@@ -182,7 +182,7 @@
         loop
         playsinline
         preload="{% if poster != blank or poster_url != blank %}none{% else %}metadata{% endif %}"
-        {% if poster != blank %}{{ poster_attr }}="{{ poster | image_url: width: 600 }}"{% elsif poster_url != blank %}{{ poster_attr }}="{{ poster_url }}"{% endif %}>
+        {% if poster != blank %}{{ poster_attr }}="{{ poster | image_url: width: 360 }}"{% elsif poster_url != blank %}{{ poster_attr }}="{{ poster_url }}"{% endif %}>
         <source src="{{ link_url }}" type="video/mp4">
       </video>
       {%- comment -%}
@@ -197,7 +197,7 @@
         {%- if off_media != '' -%}<picture><source media="{{ off_media }}" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">{%- endif -%}
         <img
           class="fuel05-ugc__poster"
-          src="{{ poster | image_url: width: 600 }}"
+          src="{{ poster | image_url: width: 360 }}"
           width="{{ poster.width }}"
           height="{{ poster.height }}"
           alt="MAGYX customer video"

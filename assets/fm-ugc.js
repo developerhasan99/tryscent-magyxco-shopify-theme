@@ -525,7 +525,19 @@
       },
       { threshold: [0, 0.5] }
     );
-    afterLoad(() => videos.forEach((video) => playObserver.observe(video)));
+    // MGX speed 4 Dec: autoplay starts on the shopper's first move (touch, scroll, mouse, key), so a page that is only loaded does not pull megabytes of video.
+    afterLoad(() => {
+      const mgxEv = ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'wheel', 'keydown'];
+      let mgxOn = false;
+      const mgxStart = () => {
+        if (mgxOn) return;
+        mgxOn = true;
+        mgxEv.forEach((e) => removeEventListener(e, mgxStart));
+        videos.forEach((video) => playObserver.observe(video));
+      };
+      if (window.scrollY > 0) mgxStart();
+      else mgxEv.forEach((e) => addEventListener(e, mgxStart, { passive: true }));
+    });
   };
 
   const arm = (root) => {
@@ -543,9 +555,11 @@
           }
         });
       },
-      { rootMargin: '100% 0px' }
+      { rootMargin: '25% 0px' }
     );
-    visibilityObserver.observe(root);
+    // Speed (4 Dec): arm only after the page has loaded, so clip buffering never competes with the hero image.
+    const mgxGo = () => visibilityObserver.observe(root);
+    if (document.readyState === 'complete') mgxGo(); else addEventListener('load', mgxGo, { once: true });
   };
 
   // Safe to call as often as we like: arm() and initRow() both stamp the root
