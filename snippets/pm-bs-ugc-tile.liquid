@@ -91,7 +91,7 @@
         loop
         playsinline
         preload="{% if poster != blank or video.preview_image != blank %}none{% else %}metadata{% endif %}"
-        poster="{% if poster != blank %}{{ poster | image_url: width: 360 }}{% else %}{{ video.preview_image | image_url: width: 360 }}{% endif %}">
+        poster="{% if poster != blank %}{{ poster | image_url: width: 540 }}{% else %}{{ video.preview_image | image_url: width: 540 }}{% endif %}">
         {%- if source_url != blank -%}
           <source src="{{ source_url }}" type="video/mp4">
         {%- endif -%}
@@ -123,7 +123,7 @@
       {%- if poster_image != blank -%}
         <img
           class="fuel05-ugc__poster"
-          src="{{ poster_image | image_url: width: 360 }}"
+          src="{{ poster_image | image_url: width: 540 }}"
           width="{{ poster_image.width }}"
           height="{{ poster_image.height }}"
           alt="MAGYX customer video"
@@ -139,7 +139,7 @@
         loop
         playsinline
         preload="{% if poster != blank or poster_url != blank %}none{% else %}metadata{% endif %}"
-        {% if poster != blank %}poster="{{ poster | image_url: width: 360 }}"{% elsif poster_url != blank %}poster="{{ poster_url }}"{% endif %}>
+        {% if poster != blank %}poster="{{ poster | image_url: width: 540 }}"{% elsif poster_url != blank %}poster="{{ poster_url }}"{% endif %}>
         <source src="{{ video_url }}" type="video/mp4">
       </video>
       {%- comment -%}
@@ -153,7 +153,7 @@
       {%- if poster != blank -%}
         <img
           class="fuel05-ugc__poster"
-          src="{{ poster | image_url: width: 360 }}"
+          src="{{ poster | image_url: width: 540 }}"
           width="{{ poster.width }}"
           height="{{ poster.height }}"
           alt="MAGYX customer video"
