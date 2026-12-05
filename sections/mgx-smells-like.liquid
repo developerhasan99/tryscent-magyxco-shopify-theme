@@ -253,6 +253,7 @@
       {%- endif -%}
 
       {%- assign faq = p.metafields.custom.faq_json.value -%}
+      {%- assign xfaq = page.metafields.custom.extra_faq.value -%}
       {%- if faq != blank -%}
         <section class="mgx-block mgx-faq" aria-labelledby="mgx-faq">
           <h2 id="mgx-faq">Questions</h2>
@@ -260,9 +261,15 @@
             <details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
           {%- endfor -%}
         </section>
+      {%- endif -%}
+      {%- if faq != blank or xfaq != blank -%}
+        {%- capture mgx_faq_ld -%}{%- assign xq = '' -%}{%- for f in xfaq -%}{%- if f.q != blank and f.a != blank -%}{"@type":"Question","name":{{ f.q | json }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | json }}}},{%- assign xq = xq | append: '|' | append: f.q -%}{%- endif -%}{%- endfor -%}{%- for f in faq limit: 6 -%}{%- assign fq = '|' | append: f.q -%}{%- unless xq contains fq -%}{"@type":"Question","name":{{ f.q | json }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | json }}}},{%- endunless -%}{%- endfor -%}{%- endcapture -%}
+        {%- assign mgx_faq_ld = mgx_faq_ld | strip | remove_last: ',' -%}
+        {%- if mgx_faq_ld != blank -%}
         <script type="application/ld+json">
-          {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{%- for f in faq limit: 6 -%}{"@type":"Question","name":{{ f.q | json }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | json }}}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]}
+          {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{{ mgx_faq_ld }}]}
         </script>
+        {%- endif -%}
       {%- endif -%}
 
       {%- assign rel = p.metafields.custom.related_scents.value -%}{%- if rel == blank -%}{%- assign rel = p.metafields.custom.related_by_scent.value -%}{%- endif -%}{%- if rel == blank -%}{%- assign rel = p.metafields.custom.recommended_alternative.value -%}{%- endif -%}
