@@ -1,0 +1,28 @@
+{%- comment -%} mgx-ux-fold v1 (5 Dec 2026, store writer): mobile PDP fold (title, Inspired-by, ATC above 800px) and 56px story circles. Rollback: agentic/2026-12-05/rollback-mx-ux-fold.json {%- endcomment -%}
+{%- liquid
+  assign pdp_fold = false
+  if template.name == 'product' and product
+    assign pdp_fold = true
+    if product.handle contains 'bundle' or product.handle contains 'x-50ml' or product.handle contains 'mystery'
+      assign pdp_fold = false
+    endif
+  endif
+-%}
+<style>
+@media (max-width:749px){
+.mgx-stories .mgx-stories__ring{width:56px!important;height:56px!important}
+.mgx-stories .mgx-stories__pic{width:50px!important;height:50px!important}
+.mgx-stories .mgx-stories__img{width:46px!important;height:46px!important}
+.mgx-stories .mgx-stories__item,.mgx-stories .mgx-stories__link{min-width:60px}
+{%- if pdp_fold %}
+main .product__media-wrapper{padding-bottom:4px!important}
+main .product__media-wrapper [id^="productSwiper-"] .productSwiperImage{height:36vh!important;max-height:36vh!important;width:100%;object-fit:cover}
+main .product__media-wrapper [id^="productThumbnails-"]{display:none!important}
+main section.product__info-container{display:flex!important;flex-direction:column}
+main section.product__info-container>*{order:5}
+main section.product__info-container>.product__title{order:1;padding-top:6px!important}
+main section.product__info-container>div:has(.pm-designer-price){order:2;margin-bottom:4px!important}
+main section.product__info-container>#atc_scroll_target{order:3;margin:4px 0 10px}
+{%- endif %}
+}
+</style>

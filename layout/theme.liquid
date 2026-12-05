@@ -447,7 +447,8 @@ body {
     {% render 'fuel01-global' %}
     {% render 'sale-countdown' %}
 
-  </head>
+  {% render 'mgx-ux-fold' %}
+</head>
 
   <body class="{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     {%- comment -%}MGX speed 3 Dec: inlined (was render-blocking). Source of truth: snippets/mgx-css-subscribfy.liquid{%- endcomment -%}<style>{% render 'mgx-css-subscribfy' %}</style>
