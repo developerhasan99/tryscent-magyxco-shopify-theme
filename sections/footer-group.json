@@ -34,10 +34,18 @@
             "heading": "Address",
             "subtext": "<p>1209 Orange Street, Wilmington Delaware 19801, United States<br/><br/>Phone: +1 888 373 6114<br/>Email: hello@magyx.co</p>"
           }
+        },
+        "link_list_occasion": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Shop by occasion",
+            "menu": "footer-shop-occasion"
+          }
         }
       },
       "block_order": [
         "link_list_nemT7J",
+        "link_list_occasion",
         "link_list_VCpt9M",
         "text_FEF8Xw"
       ],
