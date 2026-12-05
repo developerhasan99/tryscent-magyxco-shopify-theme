@@ -1083,15 +1083,11 @@
         "padding_top": 60,
         "padding_bottom": 60
       }
-    },
-    "mx_market_faq": {
-      "type": "mx-market-faq",
-      "settings": {}
     }
   },
   "order": [
-    "homepage_hero_GDeBtq",
     "collection_stories_XqQN9E",
+    "homepage_hero_GDeBtq",
     "custom_liquid_tstrust",
     "fuel06_finder",
     "fm_home_tabs",
@@ -1106,7 +1102,6 @@
     "popular_products_XDHbay",
     "popular_products_pNDeh4",
     "marquee_labels_RLdqpN",
-    "home_occasions_BUcQ8i",
-    "mx_market_faq"
+    "home_occasions_BUcQ8i"
   ]
 }
