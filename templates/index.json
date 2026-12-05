@@ -1087,6 +1087,10 @@
     "mx_home_tiles": {
       "type": "mx-home-tiles",
       "settings": {}
+    },
+    "mx_market_faq": {
+      "type": "mx-market-faq",
+      "settings": {}
     }
   },
   "order": [
@@ -1107,6 +1111,7 @@
     "popular_products_XDHbay",
     "popular_products_pNDeh4",
     "marquee_labels_RLdqpN",
-    "home_occasions_BUcQ8i"
+    "home_occasions_BUcQ8i",
+    "mx_market_faq"
   ]
 }
