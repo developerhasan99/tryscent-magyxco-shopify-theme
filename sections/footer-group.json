@@ -41,11 +41,19 @@
             "heading": "Shop by occasion",
             "menu": "footer-shop-occasion"
           }
+        },
+        "link_list_about": {
+          "type": "link_list",
+          "settings": {
+            "heading": "About MAGYX",
+            "menu": "footer-about-magyx"
+          }
         }
       },
       "block_order": [
         "link_list_nemT7J",
         "link_list_occasion",
+        "link_list_about",
         "link_list_VCpt9M",
         "text_FEF8Xw"
       ],

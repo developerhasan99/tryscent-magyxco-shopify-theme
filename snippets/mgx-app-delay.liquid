@@ -1,7 +1,7 @@
 {%- comment -%} MGX speed: hold non-critical app scripts until first interaction or ~3s after load. Does not touch web pixels (WPM), checkout or the Wiz upsell. Remove the render line in theme.liquid to roll back. {%- endcomment -%}
 <script>(function(){
 if(/[?&]mgx_nodelay=1/.test(location.search))return;
-var RX=/free-gift-[0-9-]+\/assets\/(freeGiftV2|customDiscountLogic|globalWidgets)\.min\.js|blocky-app\.com\/get_script|news\.google\.com\/swg\/|addshoppers\.com\/minty|judgeme-[^\/]*\/assets\/loader\.js|\/checkouts\/internal\/preloads\.js/;
+var RX=/free-gift-[0-9-]+\/assets\/(freeGiftV2|customDiscountLogic|globalWidgets)\.min\.js|blocky-app\.com\/get_script|news\.google\.com\/swg\/|addshoppers\.com\/minty|clarity\.ms\/tag|judgeme-[^\/]*\/assets\/loader\.js|\/checkouts\/internal\/preloads\.js/;
 var Q=[],go=false,T='text/mgx-delay';
 function m(s){return s&&RX.test(s)}
 var ap=Node.prototype.appendChild,ib=Node.prototype.insertBefore;
