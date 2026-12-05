@@ -1084,10 +1084,6 @@
         "padding_bottom": 60
       }
     },
-    "mx_home_tiles": {
-      "type": "mx-home-tiles",
-      "settings": {}
-    },
     "mx_market_faq": {
       "type": "mx-market-faq",
       "settings": {}
@@ -1096,7 +1092,6 @@
   "order": [
     "homepage_hero_GDeBtq",
     "collection_stories_XqQN9E",
-    "mx_home_tiles",
     "custom_liquid_tstrust",
     "fuel06_finder",
     "fm_home_tabs",
