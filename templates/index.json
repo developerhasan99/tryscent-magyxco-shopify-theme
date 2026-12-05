@@ -1083,11 +1083,16 @@
         "padding_top": 60,
         "padding_bottom": 60
       }
+    },
+    "mx_home_tiles": {
+      "type": "mx-home-tiles",
+      "settings": {}
     }
   },
   "order": [
     "collection_stories_XqQN9E",
     "homepage_hero_GDeBtq",
+    "mx_home_tiles",
     "custom_liquid_tstrust",
     "fuel06_finder",
     "fm_home_tabs",
