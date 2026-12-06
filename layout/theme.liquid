@@ -73,6 +73,7 @@
       {%- endif -%}
     {%- endcapture -%}
     {%- assign mgx_desc = mgx_desc | strip -%}
+    {%- if mgx_desc == shop.description -%}{%- if template.name == 'policy' or request.path contains '/policies/' -%}{%- capture mgx_desc -%}{{ page_title | split: ' – ' | first | strip }}: Designer-inspired Eau de Parfum by MAGYX: 21% perfume oil, 12+ hours of wear, EU-made and cruelty-free, with a 60-day money-back guarantee.{%- endcapture -%}{%- else -%}{%- assign mgx_desc = 'Designer-inspired Eau de Parfum by MAGYX: 21% perfume oil, 12+ hours of wear, EU-made and cruelty-free, with a 60-day money-back guarantee.' -%}{%- endif -%}{%- endif -%}
     {%- if mgx_desc != blank -%}
       {%- if template.name == 'search' -%}{%- assign mgx_desc = 'Search the MAGYX catalog of Eau de Parfum alternatives to designer scents.' -%}{%- endif -%}
       {%- if current_tags -%}{%- assign mgx_tagstr = current_tags | join: ', ' -%}{%- assign mgx_desc = mgx_desc | append: ' Tagged: ' | append: mgx_tagstr -%}{%- endif -%}

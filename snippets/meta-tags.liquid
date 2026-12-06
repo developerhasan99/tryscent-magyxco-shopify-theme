@@ -3,6 +3,9 @@
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
   assign og_description = page_description | default: shop.description | default: 'MAGYX'
+  if og_description == shop.description
+    assign og_description = 'Designer-inspired Eau de Parfum by MAGYX: 21% perfume oil, 12+ hours of wear, EU-made and cruelty-free, with a 60-day money-back guarantee.'
+  endif
 
   if request.page_type == 'index'
     case localization.country.iso_code
