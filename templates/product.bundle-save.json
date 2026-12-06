@@ -68,8 +68,8 @@
           "type": "tier",
           "settings": {
             "bottles": 8,
-            "max_bottles": 20,
-            "label": "8+ bottles",
+            "max_bottles": 11,
+            "label": "8–11 bottles",
             "tag": "For the collector",
             "preselected": false
           }
@@ -142,6 +142,17 @@
             "question": "What if the scent isn't right for me?",
             "answer": "<p>You have a 60-day money-back guarantee. If the scent isn't right for you, send your order back.</p>"
           }
+        },
+        "t12": {
+          "type": "tier",
+          "settings": {
+            "bottles": 12,
+            "max_bottles": 12,
+            "label": "12 bottles",
+            "tag": "12 Days of Scent: your own advent calendar",
+            "highlight": "Christmas pick",
+            "preselected": false
+          }
         }
       },
       "block_order": [
@@ -152,6 +163,7 @@
         "t4",
         "t6",
         "t8",
+        "t12",
         "l_men",
         "l_women",
         "l_unisex",
