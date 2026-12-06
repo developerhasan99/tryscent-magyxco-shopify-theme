@@ -1,0 +1,9 @@
+{%- comment -%} 3-pack market test gate (6 Dec). Packs are only for the test countries; elsewhere: hidden from grids/search, PDP noindex, no add to cart. {%- endcomment -%}
+{%- assign p3c = localization.country.iso_code -%}
+{%- unless p3c == 'AU' or p3c == 'NZ' -%}
+<style>li:has(> * a[href*="-3-pack"]),li:has(a[href*="-3-pack"]):not(:has(a:not([href*="-3-pack"]))),.grid__item:has(a[href*="-3-pack"]),.predictive-search__list-item:has(a[href*="-3-pack"]){display:none!important}</style>
+{%- if template.name == 'product' and product.metafields.custom.single_product != blank -%}
+<meta name="robots" content="noindex,follow">
+<style>product-form,.product-form,.product-form__buttons,form[action*="/cart/add"],.shopify-payment-button,[class*="sticky-atc"],[class*="sticky_atc"]{display:none!important}</style>
+{%- endif -%}
+{%- endunless -%}

@@ -1,0 +1,23 @@
+{%- comment -%} 3-pack line (6 Dec). TEST: AU + NZ only. {%- endcomment -%}{%- assign p3c = localization.country.iso_code -%}{%- if p3c == 'AU' or p3c == 'NZ' -%}
+{%- assign pk = product.metafields.custom.three_pack.value -%}{%- if pk == blank -%}{%- assign pk_h = product.handle | append: '-3-pack' -%}{%- assign pk = all_products[pk_h] -%}{%- endif -%}
+{%- if pk != blank and pk.available and pk.id != product.id -%}
+  {%- assign pk_single = product.selected_or_first_available_variant.price -%}
+  {%- for v in product.variants -%}{%- if v.title contains '21%' -%}{%- assign pk_single = v.price -%}{%- endif -%}{%- endfor -%}
+  {%- assign pk_save = pk_single | times: 3 | minus: pk.price -%}
+  {%- if pk_save > 0 -%}
+  <a href="{{ pk.url }}" class="mgx-3pk" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 4px;padding:12px 14px;border:1.5px solid #184031;border-radius:10px;background:#F2F8F4;color:#184031;font-weight:700;font-size:15px;line-height:1.3;text-decoration:none">
+    <span>Or get 3 bottles for {{ pk.price | money }} and save {{ pk_save | money }}</span><span aria-hidden="true">→</span>
+  </a>
+  {%- endif -%}
+{%- endif -%}
+{%- assign pk1 = product.metafields.custom.single_product.value -%}
+{%- if pk1 != blank -%}
+  {%- assign pk1_price = pk1.selected_or_first_available_variant.price -%}
+  {%- for v in pk1.variants -%}{%- if v.title contains '21%' -%}{%- assign pk1_price = v.price -%}{%- endif -%}{%- endfor -%}
+  {%- assign pk1_three = pk1_price | times: 3 -%}{%- assign pk1_save = pk1_three | minus: product.price -%}
+  {%- if pk1_save > 0 -%}
+  <div class="mgx-3pk-save" style="margin:10px 0 4px;padding:12px 14px;border-radius:10px;background:#F2F8F4;color:#184031;font-size:15px;line-height:1.4">
+    <strong>You save {{ pk1_save | money }}</strong> vs buying 3 singles (<s>{{ pk1_three | money }}</s>). <a href="{{ pk1.url }}" style="color:#184031;text-decoration:underline">Just want one bottle? {{ pk1_price | money }}</a>
+  </div>
+  {%- endif -%}
+{%- endif -%}{%- endif -%}
