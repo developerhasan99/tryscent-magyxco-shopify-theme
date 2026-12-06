@@ -11,7 +11,12 @@
   # products_count is the number the grid prints ("82 products"), so the intro always agrees with it.
   # Looping collection.products here only sees the first 50, which is what made the line say 50.
   assign price_text = collection.price_min | money_without_trailing_zeros
-  assign lead = section.settings.lead | replace: '[count]', collection.products_count | replace: '[price]', price_text
+  assign lead_src = section.settings.lead
+  if collection.price_min == blank or collection.price_min == 0 or price_text == blank
+    # no resolvable lowest price (seen on best-sellers): drop the price phrase instead of printing "from ,"
+    assign lead_src = lead_src | remove: ' from [price]' | remove: ' fra [price]' | remove: '[price]'
+  endif
+  assign lead = lead_src | replace: '[count]', collection.products_count | replace: '[price]', price_text
   assign heading = section.settings.heading | default: collection.title
   assign more = section.settings.read_more | default: collection.description
   assign stats = section.blocks | where: 'type', 'stat'
