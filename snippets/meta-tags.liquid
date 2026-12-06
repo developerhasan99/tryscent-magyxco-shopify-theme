@@ -5,7 +5,22 @@
   assign og_description = page_description | default: shop.description | default: 'MAGYX'
 
   if request.page_type == 'index'
-    assign og_description = 'MAGYX parfum / parfüm: designer-inspired Eau de Parfum. 21% perfume oil, 12+ hours, made in the EU, vegan and cruelty-free. 60-day money-back guarantee.'
+    case localization.country.iso_code
+      when 'GB'
+        assign og_description = 'Perfume dupes UK from £21.99: designer-inspired Eau de Parfum with 21% perfume oil and 12+ hours of wear, priced in GBP. 60-day money-back guarantee.'
+      when 'CA'
+        assign og_description = 'Perfume dupes Canada from C$39.99: designer-inspired Eau de Parfum with 21% perfume oil and 12+ hours of wear, priced in CAD. 60-day money-back guarantee.'
+      when 'AU'
+        assign og_description = 'Perfume dupes Australia from A$44.99: designer-inspired Eau de Parfum, 21% perfume oil, 12+ hours of wear, priced in AUD. 60-day money-back guarantee.'
+      when 'NZ'
+        assign og_description = 'Perfume dupes NZ from NZ$54.99: designer-inspired Eau de Parfum, 21% perfume oil, 12+ hours of wear, priced in NZD. 60-day money-back guarantee.'
+      when 'SG'
+        assign og_description = 'Perfume dupes Singapore from S$49.99: designer-inspired Eau de Parfum, 21% perfume oil, 12+ hours of wear, priced in SGD. 60-day money-back guarantee.'
+      when 'IE'
+        assign og_description = 'Perfume dupes Ireland from €24.99: designer-inspired Eau de Parfum, 21% perfume oil, 12+ hours of wear, priced in EUR. 60-day money-back guarantee.'
+      else
+        assign og_description = 'Perfume dupes from $28.99: designer-inspired Eau de Parfum, 21% perfume oil, 12+ hours of wear. Free US shipping over $75. 60-day money-back guarantee.'
+    endcase
   endif
 
   if request.page_type == 'product'
