@@ -6,8 +6,7 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */
-{
+ */{
   "sections": {
     "main": {
       "type": "main-product",
@@ -157,6 +156,12 @@
           "settings": {
             "share_label": "Share"
           }
+        },
+        "pk3_line": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'mgx-3pack-line' %}"
+          }
         }
       },
       "block_order": [
@@ -169,6 +174,7 @@
         "money_back_cEqkRK",
         "dialect_notes_NHiwen",
         "reactive_variant_selector_JyFrkg",
+        "pk3_line",
         "shipping_text_HCVN8A",
         "custom_liquid_G7fm64",
         "custom_liquid_eKzwKK",
