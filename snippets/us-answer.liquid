@@ -1,0 +1,23 @@
+{%- comment -%} US root answer opener (6 Dec): metafield custom.us_answer (+ custom.us_answer_product for [[P]] and Offer LD). Root URL (US) only; /en-xx/ never renders it. Same for every visitor. {%- endcomment -%}
+{%- if routes.root_url == '/' -%}
+{%- liquid
+  assign ua = blank
+  assign up = blank
+  case request.page_type
+    when 'collection'
+      assign ua = collection.metafields.custom.us_answer.value
+      assign up = collection.metafields.custom.us_answer_product.value
+    when 'page'
+      assign ua = page.metafields.custom.us_answer.value
+      assign up = page.metafields.custom.us_answer_product.value
+    when 'article'
+      assign ua = article.metafields.custom.us_answer.value
+      assign up = article.metafields.custom.us_answer_product.value
+  endcase
+-%}
+{%- if ua != blank -%}
+{%- if up != blank -%}{%- assign upp = up.price | money -%}{%- assign ua = ua | replace: '[[P]]', upp -%}{%- endif -%}
+<div class="us-answer" style="margin:0 0 18px;padding:14px 16px;border-left:4px solid #184031;background:#F2F8F4;border-radius:8px;font-size:16px;line-height:1.55;color:inherit;text-align:left">{{ ua }}</div>
+{%- if up != blank -%}<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":{{ up.title | json }},"url":{{ shop.url | append: up.url | json }},"image":{{ up.featured_image | image_url: width: 800 | prepend: 'https:' | json }},"brand":{"@type":"Brand","name":"MAGYX"},"offers":{"@type":"Offer","price":{{ up.price | divided_by: 100.0 | json }},"priceCurrency":{{ cart.currency.iso_code | json }},"availability":"https://schema.org/{% if up.available %}InStock{% else %}OutOfStock{% endif %}","url":{{ shop.url | append: up.url | json }}}}</script>{%- endif -%}
+{%- endif -%}
+{%- endif -%}

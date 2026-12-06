@@ -18,6 +18,7 @@
         {{- collection.title | escape -}}
       </h1>
 
+      {%- render 'us-answer' -%}
       {%- if section.settings.show_collection_description and collection.description != blank -%}
         {%- comment -%}
           Folded to the first two sentences (theessencevault.co.uk pattern): the script below runs as the page is
