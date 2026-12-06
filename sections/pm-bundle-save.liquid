@@ -777,6 +777,12 @@
                         class="pm-bs-tier__compare"
                         {% if t_max_n > t_bottles %}x-text="liveTier({{ ti }}) ? money(liveTier({{ ti }}).compare) : {{ t_compare | money_without_trailing_zeros | json | escape }}"{% endif %}
                       >{{ t_compare | money_without_trailing_zeros }}</s>
+                      {%- assign t_save = t_compare | minus: t_price -%}
+                      <span
+                        class="pm-bs-tier__save"
+                        style="display:block;font-size:12px;line-height:1.3;font-weight:700;color:#1f7a3a;white-space:nowrap"
+                        {% if t_max_n > t_bottles %}x-text="liveTier({{ ti }}) ? 'You save ' + money(liveTier({{ ti }}).compare - liveTier({{ ti }}).price) : {{ t_save | money_without_trailing_zeros | prepend: 'You save ' | json | escape }}"{% endif %}
+                      >You save {{ t_save | money_without_trailing_zeros }}</span>
                     {%- endif -%}
                   </span>
                 </span>
