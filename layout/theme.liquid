@@ -31,7 +31,7 @@
     {%- endunless -%}
 
     {%- assign mgx_title = page_title | replace: 'Magyx Perfume', 'MAGYX Perfume' -%}
-    {%- if template.name == 'index' -%}{%- case localization.country.iso_code -%}{%- when 'GB' -%}{%- assign mgx_title = 'Designer-Inspired Perfume UK – 21% Oil Eau de Parfum from £21.99 | MAGYX' -%}{%- when 'CA' -%}{%- assign mgx_title = 'Designer-Inspired Perfume Canada – Eau de Parfum from C$39.99 | MAGYX' -%}{%- when 'AU' -%}{%- assign mgx_title = 'Perfume Dupes Australia – Designer-Inspired EdP from A$44.99 | MAGYX' -%}{%- when 'NZ' -%}{%- assign mgx_title = 'Perfume Dupes NZ – Designer-Inspired EdP from NZ$54.99 | MAGYX' -%}{%- when 'SG' -%}{%- assign mgx_title = 'Perfume Dupes Singapore – Designer-Inspired EdP from S$49.99 | MAGYX' -%}{%- when 'IE' -%}{%- assign mgx_title = 'Perfume Dupes Ireland – Designer-Inspired EdP from €24.99 | MAGYX' -%}{%- else -%}{%- assign mgx_title = 'Perfume Dupes &amp; Cologne Dupes – Designer-Inspired EdP from $28.99 | MAGYX' -%}{%- endcase -%}{%- endif -%}
+    {%- if template.name == 'index' -%}{%- case localization.country.iso_code -%}{%- when 'GB' -%}{%- assign mgx_title = 'Designer-Inspired Perfume UK – 21% Oil Eau de Parfum from £21.99 | MAGYX Perfume' -%}{%- when 'CA' -%}{%- assign mgx_title = 'Designer-Inspired Perfume Canada – Eau de Parfum from C$39.99 | MAGYX Perfume' -%}{%- when 'AU' -%}{%- assign mgx_title = 'Perfume Dupes Australia – Designer-Inspired EdP from A$44.99 | MAGYX Perfume' -%}{%- when 'NZ' -%}{%- assign mgx_title = 'Perfume Dupes NZ – Designer-Inspired EdP from NZ$54.99 | MAGYX Perfume' -%}{%- when 'SG' -%}{%- assign mgx_title = 'Perfume Dupes Singapore – Designer-Inspired EdP from S$49.99 | MAGYX Perfume' -%}{%- when 'IE' -%}{%- assign mgx_title = 'Perfume Dupes Ireland – Designer-Inspired EdP from €24.99 | MAGYX Perfume' -%}{%- else -%}{%- assign mgx_title = 'Perfume Dupes &amp; Cologne Dupes – Designer-Inspired EdP from $28.99 | MAGYX Perfume' -%}{%- endcase -%}{%- endif -%}
     {%- comment -%} MGX b19: /collections/all is Shopify's built-in collection (no SEO fields). {%- endcomment -%}{%- if template.name == 'collection' and collection.handle == 'all' -%}{%- assign mgx_title = 'All Perfume Dupes – Designer-Inspired Scents | MAGYX' -%}{%- endif -%}
 {%- comment -%} MGX pilot 247 (preview only): copy from custom.pilot_copy_v1, guarded; other products unchanged. {%- endcomment -%}{%- liquid
   assign mgx_pb = blank
@@ -84,6 +84,9 @@
     {%- liquid
       assign mgx_noindex = false
       if template.name == 'search' or current_tags
+        assign mgx_noindex = true
+      endif
+      if template.name == 'cart'
         assign mgx_noindex = true
       endif
       if request.path contains '/collections/vendors' or request.path contains '/collections/types'
