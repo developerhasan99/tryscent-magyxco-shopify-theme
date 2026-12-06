@@ -51,6 +51,14 @@
       assign mgx_to = '"https://www.magyx.co' | append: mgx_root | append: mgx_s
       assign mgx_html = mgx_html | replace: mgx_from, mgx_to
     endfor
+    comment
+      B-011 6 Dec: page.content can arrive already market-localised, so the rewrite above doubles the prefix (/en-au/en-au/). Collapse it.
+    endcomment
+    assign mgx_dbl = 'href="' | append: mgx_root | append: mgx_root | append: '/'
+    assign mgx_html = mgx_html | replace: mgx_dbl, mgx_rep
+    assign mgx_dbl = '"https://www.magyx.co' | append: mgx_root | append: mgx_root | append: '/'
+    assign mgx_one = '"https://www.magyx.co' | append: mgx_root | append: '/'
+    assign mgx_html = mgx_html | replace: mgx_dbl, mgx_one
   endif
 -%}
 {%- render 'mgx-us-alt', html: mgx_html -%}
