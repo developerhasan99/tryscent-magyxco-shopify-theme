@@ -60,6 +60,15 @@
 .mgxf .mgxf-btn{width:100%;white-space:nowrap}
 @media (min-width:750px){.mgxf .mgxf-btns{flex-direction:row}.mgxf .mgxf-btn{width:auto;padding:0 24px}.mgxf-hero p{font-size:17px}.mgxf-hero p:first-of-type{font-size:19px}.mgxf-hero p:last-of-type{font-size:21px}}
 .mgxf-gallery:has(> .mgxf-media:only-child){grid-template-columns:1fr}.mgxf-gallery:has(> .mgxf-media:only-child) .mgxf-media{aspect-ratio:4/5}
+.mgxf-400{max-width:860px}.mgxf-400 .mgxf-row{margin:22px 0 0}.mgxf-400 .mgxf-row-t{font-size:15px;font-weight:700;margin:0 0 8px}
+.mgxf-bar{display:flex;width:100%;border-radius:10px;overflow:hidden;border:1px solid var(--s)}
+.mgxf-seg{flex:1 1 0;padding:12px 8px;font-size:13px;line-height:1.3;color:#fff;background:#3A3A3C;border-right:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;text-align:center}
+.mgxf-seg:nth-child(2){background:#48484b}.mgxf-seg:nth-child(3){background:#56565a}.mgxf-seg:nth-child(4){background:#636367}.mgxf-seg:nth-child(5){background:#707075}
+.mgxf-seg--scent{flex:0 0 13%;background:var(--a)!important;border-right:0}
+.mgxf-bar--m .mgxf-seg--main{flex:1 1 auto;background:var(--a);justify-content:flex-start;text-align:left;padding:14px 12px}
+.mgxf-bar--m .mgxf-seg--ship{flex:0 0 22%;background:#C7C9CB;color:var(--k);border-right:0}
+.mgxf-400-foot{margin:18px 0 0;font-size:17px;font-weight:700;color:var(--a)}
+@media (max-width:749px){.mgxf-bar{flex-direction:column}.mgxf-seg,.mgxf-seg--scent,.mgxf-bar--m .mgxf-seg--ship{flex:0 0 auto;border-right:0;border-bottom:1px solid rgba(255,255,255,.25);justify-content:flex-start;text-align:left;padding:10px 12px}}
 </style>
 {%- assign fallback = section.settings.hero_image -%}
 <div class="mgxf">
@@ -88,6 +97,14 @@
   </div>{%- endif -%}
 </div></section>
 {%- endif -%}
+<section class="mgxf-sec" style="padding-top:0"><div class="mgxf-wrap mgxf-400">
+  <p class="mgxf-eyebrow">The honest breakdown</p><h2 class="mgxf-h2">Where your $400 goes</h2>
+  <div class="mgxf-row"><p class="mgxf-row-t">A designer bottle, about $400</p>
+    <div class="mgxf-bar" role="list"><div class="mgxf-seg" role="listitem">The bottle and the box</div><div class="mgxf-seg" role="listitem">Marketing</div><div class="mgxf-seg" role="listitem">Celebrity endorsements</div><div class="mgxf-seg" role="listitem">The brand's margin</div><div class="mgxf-seg" role="listitem">The retailer's margin</div><div class="mgxf-seg mgxf-seg--scent" role="listitem">The scent</div></div></div>
+  <div class="mgxf-row"><p class="mgxf-row-t">A bottle of MAGYX</p>
+    <div class="mgxf-bar mgxf-bar--m" role="list"><div class="mgxf-seg mgxf-seg--main" role="listitem">The scent: perfume oil sourced from Grasse, France and Switzerland, 21% concentration, made in the EU</div><div class="mgxf-seg mgxf-seg--ship" role="listitem">Shipping direct to you</div></div></div>
+  <p class="mgxf-400-foot">90% less than the designer price.</p>
+</div></section>
 <section class="mgxf-sec" style="padding-top:0"><div class="mgxf-wrap">
   <p class="mgxf-eyebrow">How we make it</p><h2 class="mgxf-h2">From Grasse to your door</h2>
   <div class="mgxf-cards">
