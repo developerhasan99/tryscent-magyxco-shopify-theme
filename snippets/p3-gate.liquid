@@ -1,9 +1,12 @@
-{%- comment -%} 3-pack market test gate (6 Dec). Packs are only for the test countries; elsewhere: hidden from grids/search, PDP noindex, no add to cart. {%- endcomment -%}
+{%- comment -%} 3-pack market test gate (6 Dec; 7 Dec CA moved to pick-any-3 builder). Packs are only for the test countries; elsewhere: hidden from grids/search, PDP noindex, no add to cart. {%- endcomment -%}
 {%- assign p3c = localization.country.iso_code -%}
-{%- unless p3c == 'AU' or p3c == 'NZ' or p3c == 'CA' -%}
+{%- unless p3c == 'AU' or p3c == 'NZ' -%}
 <style>li:has(> * a[href*="-3-pack"]),li:has(a[href*="-3-pack"]):not(:has(a:not([href*="-3-pack"]))),.grid__item:has(a[href*="-3-pack"]),.predictive-search__list-item:has(a[href*="-3-pack"]){display:none!important}</style>
 {%- if template.name == 'product' and product.metafields.custom.single_product != blank -%}
 <meta name="robots" content="noindex,follow">
 <style>product-form,.product-form,.product-form__buttons,form[action*="/cart/add"],.shopify-payment-button,[class*="sticky-atc"],[class*="sticky_atc"]{display:none!important}</style>
 {%- endif -%}
 {%- endunless -%}
+{%- if p3c == 'CA' and template.name == 'product' and product.metafields.custom.single_product != blank -%}{%- assign p3b = all_products['3-x-50ml-perfume-starter-pack-40'] -%}{%- if p3b != blank and p3b.available -%}
+<link rel="canonical" href="{{ shop.url }}{{ p3b.url }}"><script>location.replace({{ p3b.url | json }});</script>
+{%- endif -%}{%- endif -%}

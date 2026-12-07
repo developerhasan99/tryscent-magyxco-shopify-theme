@@ -1,4 +1,14 @@
-{%- comment -%} 3-pack line (6 Dec). TEST: AU + NZ only. {%- endcomment -%}{%- assign p3c = localization.country.iso_code -%}{%- if p3c == 'AU' or p3c == 'NZ' or p3c == 'CA' -%}
+{%- comment -%} 3-pack line (6 Dec). AU + NZ: same-scent 3-pack. CA (7 Dec): pick-any-3 builder. {%- endcomment -%}{%- assign p3c = localization.country.iso_code -%}{%- if p3c == 'CA' and product.metafields.custom.single_product == blank -%}{%- assign p3b = all_products['3-x-50ml-perfume-starter-pack-40'] -%}{%- assign p3x = product.metafields.custom.three_pack.value -%}{%- if p3x == blank -%}{%- assign p3x_h = product.handle | append: '-3-pack' -%}{%- assign p3x = all_products[p3x_h] -%}{%- endif -%}
+{%- if p3b != blank and p3b.available and p3x != blank -%}
+  {%- assign pk_single = product.selected_or_first_available_variant.price -%}
+  {%- for v in product.variants -%}{%- if v.title contains '21%' -%}{%- assign pk_single = v.price -%}{%- endif -%}{%- endfor -%}
+  {%- assign pk_save = pk_single | times: 3 | minus: p3b.price -%}
+  {%- if pk_save > 0 -%}
+  <a href="{{ p3b.url }}" class="mgx-3pk" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 4px;padding:12px 14px;border:1.5px solid #184031;border-radius:10px;background:#F2F8F4;color:#184031;font-weight:700;font-size:15px;line-height:1.3;text-decoration:none">
+    <span>Pick any 3 scents for {{ p3b.price | money }} and save {{ pk_save | money }}</span><span aria-hidden="true">→</span>
+  </a>
+  {%- endif -%}
+{%- endif -%}{%- endif -%}{%- if p3c == 'AU' or p3c == 'NZ' -%}
 {%- assign pk = product.metafields.custom.three_pack.value -%}{%- if pk == blank -%}{%- assign pk_h = product.handle | append: '-3-pack' -%}{%- assign pk = all_products[pk_h] -%}{%- endif -%}
 {%- if pk != blank and pk.available and pk.id != product.id -%}
   {%- assign pk_single = product.selected_or_first_available_variant.price -%}
