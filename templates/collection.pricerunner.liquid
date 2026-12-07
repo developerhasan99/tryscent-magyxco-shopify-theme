@@ -17,7 +17,7 @@
 <g:description>{{ product.description | strip_html | strip_newlines | truncate: 480 | escape }}</g:description>
 <g:price>{{ v.price | money_without_currency | remove: ',' }} GBP</g:price>
 <g:availability>{% if v.available %}in_stock{% else %}out_of_stock{% endif %}</g:availability>
-<g:image_link>https:{{ v.image | default: product.featured_image | image_url: width: 1200 }}</g:image_link>
+<g:image_link>https:{{ v.image | default: product.featured_image | image_url: width: 1200 | escape }}</g:image_link>
 <g:brand>MAGYX</g:brand>
 <g:mpn>{{ v.sku | escape }}</g:mpn>
 {%- if v.barcode != blank %}<g:gtin>{{ v.barcode }}</g:gtin>{% endif %}
