@@ -1,0 +1,66 @@
+{%- comment -%} MAGYX Number Index (7 Dec 2026, store writer). Lists every MAGYX number with the designer scent it is inspired by. Market-aware: currency via money filter, units via country. Rollback: agentic/2026-12-07/rollback-number-index.json {%- endcomment -%}
+{%- assign cc = localization.country.iso_code -%}
+{%- capture intro -%}
+{%- case cc -%}
+{%- when 'US' -%}Every MAGYX scent has a number. Find the designer fragrance you love, note its number, and you have its MAGYX version: a 1.7 fl oz (50 ml) Eau de Parfum with 21% perfume oil, shipped across the US in 2–4 days.
+{%- when 'GB' -%}Every MAGYX fragrance carries a number. Look up the designer scent you already love, take its number, and that is the MAGYX bottle for you: 50 ml Eau de Parfum, 21% perfume oil, delivered across the UK.
+{%- when 'CA' -%}Each MAGYX fragrance has its own number. Search for the designer scent you know, and the number beside it is your MAGYX match: 50 ml (1.7 fl oz) Eau de Parfum with 21% perfume oil, shipped across Canada.
+{%- when 'AU' -%}Every MAGYX scent is numbered. Find your favourite designer fragrance below and grab its number: that is your MAGYX bottle, 50 ml Eau de Parfum with 21% perfume oil, shipped Australia-wide.
+{%- when 'NZ' -%}Every MAGYX scent has a number. Find the designer fragrance you love below, note the number, and that is your MAGYX match: 50 ml Eau de Parfum, 21% perfume oil, shipped across New Zealand.
+{%- when 'SG' -%}Each MAGYX scent is numbered. Look up the designer fragrance you like, and its number is your MAGYX bottle: 50 ml Eau de Parfum with 21% perfume oil, delivered in Singapore.
+{%- when 'IE' -%}Every MAGYX fragrance has a number. Find the designer scent you love, note the number beside it, and that is your MAGYX bottle: 50 ml Eau de Parfum with 21% perfume oil, delivered across Ireland.
+{%- else -%}Every MAGYX scent has a number. Find the designer fragrance you love and the number beside it is your MAGYX version: 50 ml Eau de Parfum with 21% perfume oil.
+{%- endcase -%}
+{%- endcapture -%}
+{%- if cc == 'US' -%}{%- assign size = '1.7 fl oz (50 ml)' -%}{%- elsif cc == 'CA' -%}{%- assign size = '50 ml (1.7 fl oz)' -%}{%- else -%}{%- assign size = '50 ml' -%}{%- endif -%}
+<div class="page-width mgx-nidx" style="max-width:960px;margin:0 auto;padding:0 16px 40px">
+  <p class="mgx-nidx__intro" style="font-size:1.05em;line-height:1.6">{{ intro }}</p>
+  <p style="line-height:1.6">MAGYX is not affiliated with any designer brand. Designer names are used only to describe each scent's style.</p>
+  {%- assign rows = 0 -%}
+  {%- capture ld_items -%}
+  {%- paginate collections.all.products by 250 -%}
+  {%- for p in collections.all.products -%}
+    {%- assign ins = p.metafields.custom.inspired_by_scent.value | default: p.metafields.custom.inspired_by_scent -%}
+    {%- if ins == blank -%}{%- continue -%}{%- endif -%}
+    {%- assign h = p.handle -%}
+    {%- if h contains 'pack' or h contains 'bundle' or h contains 'gift' or h contains 'set' or h contains 'sample' or h contains 'mystery' -%}{%- continue -%}{%- endif -%}
+    {%- assign insd = ins | downcase -%}
+    {%- if insd contains 'burberry her' -%}{%- continue -%}{%- endif -%}
+    {%- assign at = p.metafields.custom.agent_title.value | default: p.metafields.custom.agent_title | default: p.title -%}
+    {%- assign no = at | split: 'No. ' | last | split: ' ' | first | remove: ',' -%}
+    {%- assign rows = rows | plus: 1 -%}
+    {%- if rows > 1 -%},{%- endif -%}{"@type":"ListItem","position":{{ rows }},"item":{"@type":"Product","name":{{ 'MAGYX No. ' | append: no | append: ' – Inspired by ' | append: ins | json }},"url":{{ request.origin | append: p.url | json }}}}
+  {%- endfor -%}
+  {%- endpaginate -%}
+  {%- endcapture -%}
+  <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
+  <table class="mgx-nidx__table" style="width:100%;border-collapse:collapse;font-size:.95em">
+    <thead><tr style="text-align:left;border-bottom:2px solid currentColor">
+      <th style="padding:10px 8px">MAGYX number</th><th style="padding:10px 8px">Inspired by</th><th style="padding:10px 8px">Scent family</th><th style="padding:10px 8px">{{ size }}</th></tr></thead>
+    <tbody>
+    {%- paginate collections.all.products by 250 -%}
+    {%- for p in collections.all.products -%}
+      {%- assign ins = p.metafields.custom.inspired_by_scent.value | default: p.metafields.custom.inspired_by_scent -%}
+      {%- if ins == blank -%}{%- continue -%}{%- endif -%}
+      {%- assign h = p.handle -%}
+      {%- if h contains 'pack' or h contains 'bundle' or h contains 'gift' or h contains 'set' or h contains 'sample' or h contains 'mystery' -%}{%- continue -%}{%- endif -%}
+      {%- assign insd = ins | downcase -%}
+      {%- if insd contains 'burberry her' -%}{%- continue -%}{%- endif -%}
+      {%- assign at = p.metafields.custom.agent_title.value | default: p.metafields.custom.agent_title | default: p.title -%}
+      {%- assign no = at | split: 'No. ' | last | split: ' ' | first | remove: ',' -%}
+      {%- assign fam = p.metafields.custom.scent_family.value | default: p.metafields.custom.scent_family -%}
+      <tr style="border-bottom:1px solid rgba(128,128,128,.25)">
+        <td style="padding:10px 8px;white-space:nowrap"><a href="{{ p.url }}"><strong>MAGYX No. {{ no }}</strong></a></td>
+        <td style="padding:10px 8px">{{ ins }}</td>
+        <td style="padding:10px 8px">{{ fam }}</td>
+        <td style="padding:10px 8px;white-space:nowrap">{% if p.available %}{{ p.price | money }}{% else %}Sold out{% endif %}</td>
+      </tr>
+    {%- endfor -%}
+    {%- endpaginate -%}
+    </tbody>
+  </table>
+  </div>
+  <p style="margin-top:20px;line-height:1.6">Every bottle is covered by our 60-day money-back guarantee. Not sure which number to pick? Start with our <a href="/pages/best-perfume-dupes-2026">best perfume guide</a>.</p>
+</div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"MAGYX Number Index","url":{{ request.origin | append: request.path | json }},"numberOfItems":{{ rows }},"itemListElement":[{{ ld_items | strip }}]}</script>
+{% schema %}{"name":"MAGYX Number Index","settings":[]}{% endschema %}
