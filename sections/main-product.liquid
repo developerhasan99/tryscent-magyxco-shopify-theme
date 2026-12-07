@@ -284,7 +284,7 @@
                     </div>
                     {% if product.compare_at_price > product.price %}
                       {% assign you_save = product.compare_at_price | minus: product.price %}
-                      <div class="inline-flex items-center gap-1 mt-2 mgx-badge-sale-soft font-bold text-sm rounded-full py-1 px-2 border border-solid mgx-border-sale"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z"></path></svg>{% if product.metafields.custom.bundle_product_count == 3 and b2g1_mkt %}Buy 2 Get 1 Free · you save {{ you_save | money }}{% else %}You save {{ you_save | money }} today{% endif %}</div>
+                      <div class="inline-flex items-center gap-1 mt-2 mgx-badge-sale-soft font-bold text-sm rounded-full py-1 px-2 border border-solid mgx-border-sale"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z"></path></svg>{% if product.metafields.custom.bundle_product_count == 3 and b2g1_mkt %}Buy 2 Get 1 Free · you save {{ you_save | money }}{% else %}You save {{ you_save | money }} today{% endif %}</div>{%- if product.metafields.custom.bundle_product_count == 3 and b2g1_mkt -%}<div class="mgx-b2g1-guar" style="display:flex;gap:6px;align-items:center;font-size:14px;font-weight:600;color:#184031;margin-top:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#184031" stroke-width="2.2" style="flex:0 0 16px" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>60-day money-back guarantee</span></div>{%- endif -%}
                     {% endif %}
                   </div>
                 {% endif %}
