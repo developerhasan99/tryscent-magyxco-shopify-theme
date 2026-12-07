@@ -8,7 +8,13 @@
 {%- paginate blog.articles by 50 -%}
 {%- assign n = 0 -%}
 {%- for article in blog.articles -%}
-{%- if n < 25 and article.image -%}
+{%- assign img = '' -%}
+{%- if article.image -%}{%- capture img -%}https:{{ article.image | image_url: width: 1000, format: 'jpg' }}{%- endcapture -%}
+{%- else -%}{%- assign parts = article.content | split: '<img' -%}{%- if parts.size > 1 -%}{%- assign src = parts[1] | split: 'src="' | slice: 1 | first | split: '"' | first -%}{%- if src contains '//' -%}{%- capture img -%}{% if src contains 'http' %}{{ src }}{% else %}https:{{ src }}{% endif %}{%- endcapture -%}{%- endif -%}{%- endif -%}
+{%- if img == '' and shop.brand.cover_image -%}{%- capture img -%}https:{{ shop.brand.cover_image | image_url: width: 1000, format: 'jpg' }}{%- endcapture -%}{%- endif -%}
+{%- if img == '' and shop.brand.logo -%}{%- capture img -%}https:{{ shop.brand.logo | image_url: width: 1000, format: 'jpg' }}{%- endcapture -%}{%- endif -%}
+{%- endif -%}
+{%- if n < 25 and img != '' -%}
 {%- assign n = n | plus: 1 -%}
 <item>
 <title>{{ article.title | escape }}</title>
@@ -16,7 +22,7 @@
 <guid isPermaLink="true">https://www.magyx.co{{ article.url }}</guid>
 <pubDate>{{ article.published_at | date: '%a, %d %b %Y %H:%M:%S %z' }}</pubDate>
 <description>{% if article.excerpt != blank %}{{ article.excerpt | strip_html | strip_newlines | truncate: 300 | escape }}{% else %}{{ article.content | strip_html | strip_newlines | truncate: 300 | escape }}{% endif %}</description>
-<enclosure url="https:{{ article.image | image_url: width: 1000, format: 'jpg' }}" type="image/jpeg" length="0"/>
+<enclosure url="{{ img | escape }}" type="image/jpeg" length="0"/>
 </item>
 {%- endif -%}
 {%- endfor -%}
