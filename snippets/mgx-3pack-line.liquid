@@ -1,4 +1,4 @@
-{%- comment -%} 3-pack line (6 Dec). TEST: AU + NZ only. {%- endcomment -%}{%- assign p3c = localization.country.iso_code -%}{%- if p3c == 'AU' or p3c == 'NZ' -%}
+{%- comment -%} 3-pack line (6 Dec). TEST: AU + NZ only. {%- endcomment -%}{%- assign p3c = localization.country.iso_code -%}{%- if p3c == 'AU' or p3c == 'NZ' or p3c == 'CA' -%}
 {%- assign pk = product.metafields.custom.three_pack.value -%}{%- if pk == blank -%}{%- assign pk_h = product.handle | append: '-3-pack' -%}{%- assign pk = all_products[pk_h] -%}{%- endif -%}
 {%- if pk != blank and pk.available and pk.id != product.id -%}
   {%- assign pk_single = product.selected_or_first_available_variant.price -%}
