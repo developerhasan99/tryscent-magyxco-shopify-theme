@@ -333,8 +333,8 @@
         };
         // Add each selected product as a separate property
         this.selectedProducts.forEach((product, index) => {
-          properties[`Flasche ${index + 1}`] =
-            `${product.name} Inspiriert von ${product.inspiration_name} - ${product.variant.title}`;
+          properties[`Bottle ${index + 1}`] =
+            `${product.name} - ${product.variant.title}`;
         });
         // Prepare cart items
         const items = {
