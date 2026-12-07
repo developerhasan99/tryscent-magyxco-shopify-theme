@@ -12,8 +12,9 @@
 {%- if article.image -%}{%- assign img = article.image | image_url: width: 1000, format: 'jpg' | prepend: 'https:' -%}
 {%- elsif article.content contains '<img' -%}{%- assign bits = article.content | split: 'src="' -%}{%- assign src = bits[1] | split: '"' | first -%}{%- if src contains '//' -%}{%- if src contains 'http' -%}{%- assign img = src -%}{%- else -%}{%- assign img = src | prepend: 'https:' -%}{%- endif -%}{%- endif -%}
 {%- endif -%}
+{%- if img == '' and article.content contains '/products/' and n < 20 -%}{%- assign pbits = article.content | split: '/products/' -%}{%- assign ph = pbits[1] | split: '"' | first | split: '?' | first | split: '#' | first -%}{%- assign pp = all_products[ph] -%}{%- if pp.featured_image -%}{%- assign img = pp.featured_image | image_url: width: 1000, format: 'jpg' | prepend: 'https:' -%}{%- endif -%}{%- endif -%}
 {%- if img == '' -%}{%- assign img = 'https://www.magyx.co/cdn/shop/files/372_629104ba-96ea-448c-84c9-e1dca5b538b7.webp?format=jpg&width=1000' -%}{%- endif -%}
-{%- if n < 25 and img != '' -%}
+{%- if n < 20 and img != '' -%}
 {%- assign n = n | plus: 1 -%}
 <item>
 <title>{{ article.title | escape }}</title>
