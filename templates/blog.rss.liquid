@@ -9,11 +9,10 @@
 {%- assign n = 0 -%}
 {%- for article in blog.articles -%}
 {%- assign img = '' -%}
-{%- if article.image -%}{%- capture img -%}https:{{ article.image | image_url: width: 1000, format: 'jpg' }}{%- endcapture -%}
-{%- else -%}{%- assign parts = article.content | split: '<img' -%}{%- if parts.size > 1 -%}{%- assign src = parts[1] | split: 'src="' | slice: 1 | first | split: '"' | first -%}{%- if src contains '//' -%}{%- capture img -%}{% if src contains 'http' %}{{ src }}{% else %}https:{{ src }}{% endif %}{%- endcapture -%}{%- endif -%}{%- endif -%}
-{%- if img == '' and shop.brand.cover_image -%}{%- capture img -%}https:{{ shop.brand.cover_image | image_url: width: 1000, format: 'jpg' }}{%- endcapture -%}{%- endif -%}
-{%- if img == '' and shop.brand.logo -%}{%- capture img -%}https:{{ shop.brand.logo | image_url: width: 1000, format: 'jpg' }}{%- endcapture -%}{%- endif -%}
+{%- if article.image -%}{%- assign img = article.image | image_url: width: 1000, format: 'jpg' | prepend: 'https:' -%}
+{%- elsif article.content contains '<img' -%}{%- assign bits = article.content | split: 'src="' -%}{%- assign src = bits[1] | split: '"' | first -%}{%- if src contains '//' -%}{%- if src contains 'http' -%}{%- assign img = src -%}{%- else -%}{%- assign img = src | prepend: 'https:' -%}{%- endif -%}{%- endif -%}
 {%- endif -%}
+{%- if img == '' -%}{%- assign img = 'https://www.magyx.co/cdn/shop/files/372_629104ba-96ea-448c-84c9-e1dca5b538b7.webp?format=jpg&width=1000' -%}{%- endif -%}
 {%- if n < 25 and img != '' -%}
 {%- assign n = n | plus: 1 -%}
 <item>
