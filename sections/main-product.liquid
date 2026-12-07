@@ -257,7 +257,7 @@
                   <div id="price-{{ section.id }}" class="bundle-price-pdp" role="status" {{ block.shopify_attributes }}>
                     {%- liquid
  assign b2g1_mkt = false
- if localization.country.iso_code == 'CA' or localization.country.iso_code == 'US'
+ if localization.country.iso_code == 'CA' or localization.country.iso_code == 'US' or localization.country.iso_code == 'SG'
   assign b2g1_mkt = true
  endif
 -%}{%- if product.metafields.custom.bundle_product_count == 3 and b2g1_mkt -%}<div class="mgx-b2g1" style="background:#184031;color:#fff;border-radius:12px;padding:12px 14px;margin:4px 0 14px;text-align:center"><div style="font-size:24px;font-weight:800;letter-spacing:.5px;line-height:1.15">BUY 2 GET 1 FREE</div><div style="font-size:14px;opacity:.9;margin-top:4px;line-height:1.35">Pick any 3 scents. You pay for 2, the 3rd is on us.</div></div>{%- endif -%}

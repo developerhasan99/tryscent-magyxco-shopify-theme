@@ -7,6 +7,6 @@
 <style>product-form,.product-form,.product-form__buttons,form[action*="/cart/add"],.shopify-payment-button,[class*="sticky-atc"],[class*="sticky_atc"]{display:none!important}</style>
 {%- endif -%}
 {%- endunless -%}
-{%- assign p3r = false -%}{%- if p3c == 'CA' or p3c == 'US' -%}{%- assign p3r = true -%}{%- endif -%}{%- if template.name == 'product' and product.metafields.custom.single_product != blank and p3r -%}{%- assign p3b = all_products['3-x-50ml-perfume-starter-pack-40'] -%}{%- if p3b != blank and p3b.available -%}
+{%- assign p3r = false -%}{%- if p3c == 'CA' or p3c == 'US' or p3c == 'SG' -%}{%- assign p3r = true -%}{%- endif -%}{%- if template.name == 'product' and product.metafields.custom.single_product != blank and p3r -%}{%- assign p3b = all_products['3-x-50ml-perfume-starter-pack-40'] -%}{%- if p3b != blank and p3b.available -%}
 <link rel="canonical" href="{{ shop.url }}{{ p3b.url }}"><script>location.replace({{ p3b.url | json }});</script>
 {%- endif -%}{%- endif -%}
