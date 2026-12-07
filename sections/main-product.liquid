@@ -255,7 +255,12 @@
               {% when 'bundle_price' %}
                 {% if product.tags contains 'Bundle_Price_Show' %}
                   <div id="price-{{ section.id }}" class="bundle-price-pdp" role="status" {{ block.shopify_attributes }}>
-                    {%- if localization.country.iso_code == 'CA' and product.metafields.custom.bundle_product_count == 3 or localization.country.iso_code == 'US' and product.metafields.custom.bundle_product_count == 3 -%}<div class="mgx-b2g1" style="background:#184031;color:#fff;border-radius:12px;padding:12px 14px;margin:4px 0 14px;text-align:center"><div style="font-size:24px;font-weight:800;letter-spacing:.5px;line-height:1.15">BUY 2 + 1 FREE</div><div style="font-size:14px;opacity:.9;margin-top:4px;line-height:1.35">Pick any 3 scents. You pay for 2, the 3rd is on us.</div></div>{%- endif -%}
+                    {%- liquid
+ assign b2g1_mkt = false
+ if localization.country.iso_code == 'CA' or localization.country.iso_code == 'US'
+  assign b2g1_mkt = true
+ endif
+-%}{%- if product.metafields.custom.bundle_product_count == 3 and b2g1_mkt -%}<div class="mgx-b2g1" style="background:#184031;color:#fff;border-radius:12px;padding:12px 14px;margin:4px 0 14px;text-align:center"><div style="font-size:24px;font-weight:800;letter-spacing:.5px;line-height:1.15">BUY 2 + 1 FREE</div><div style="font-size:14px;opacity:.9;margin-top:4px;line-height:1.35">Pick any 3 scents. You pay for 2, the 3rd is on us.</div></div>{%- endif -%}
                     <div class="flex flex-wrap items-center gap-x-3">
                       {% if product.compare_at_price > product.price %}
                         <span class="text-gray-500 font-semibold line-through text-base md:text-[19px]">
@@ -279,7 +284,7 @@
                     </div>
                     {% if product.compare_at_price > product.price %}
                       {% assign you_save = product.compare_at_price | minus: product.price %}
-                      <div class="inline-flex items-center gap-1 mt-2 mgx-badge-sale-soft font-bold text-sm rounded-full py-1 px-2 border border-solid mgx-border-sale"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z"></path></svg>{% if localization.country.iso_code == 'CA' and product.metafields.custom.bundle_product_count == 3 or localization.country.iso_code == 'US' and product.metafields.custom.bundle_product_count == 3 %}Buy 2 + 1 FREE · you save {{ you_save | money }}{% else %}You save {{ you_save | money }} today{% endif %}</div>
+                      <div class="inline-flex items-center gap-1 mt-2 mgx-badge-sale-soft font-bold text-sm rounded-full py-1 px-2 border border-solid mgx-border-sale"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z"></path></svg>{% if product.metafields.custom.bundle_product_count == 3 and b2g1_mkt %}Buy 2 + 1 FREE · you save {{ you_save | money }}{% else %}You save {{ you_save | money }} today{% endif %}</div>
                     {% endif %}
                   </div>
                 {% endif %}
