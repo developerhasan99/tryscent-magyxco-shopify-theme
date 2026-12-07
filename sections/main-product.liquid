@@ -303,6 +303,7 @@
                   {% else %}
                     {% render 'reactive-variant-selector', product: product, section: section %}
                   {% endif %}
+                  {%- unless mgx_bx_done -%}{%- render 'mgx-buybox-extras', product: product, part: 'both' -%}{%- assign mgx_bx_done = true -%}{%- endunless -%}
                 </div>
               {% when 'bundle_builder_2' %}
                 {% render 'bundle-builder', block: block %}
@@ -482,7 +483,9 @@
                     price_class: 'price--large',
                     show_compare_at_price: true
                   -%}
+                  {%- render 'mgx-buybox-extras', product: product, part: 'unit' -%}
                 </div>
+                {%- render 'mgx-buybox-extras', product: product, part: 'ship' -%}{%- assign mgx_bx_done = true -%}
                 {%- if product.quantity_price_breaks_configured? -%}
                   <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
                     <span>{{ 'products.product.volume_pricing.note' | t }}</span>
@@ -577,7 +580,8 @@
                   {{- product.selected_or_first_available_variant.sku -}}
                 </p>
               {%- when 'custom_liquid' -%}
-                {{ block.settings.custom_liquid }}
+                {%- capture mgx_cl -%}{{ block.settings.custom_liquid }}{%- endcapture -%}{{ mgx_cl }}
+                {%- if mgx_cl contains 'id="atc_scroll_target"' -%}{%- unless mgx_bx_done -%}{%- render 'mgx-buybox-extras', product: product, part: 'both' -%}{%- assign mgx_bx_done = true -%}{%- endunless -%}{%- endif -%}
               {%- when 'quantity_selector' -%}
                 <div
                   id="Quantity-Form-{{ section.id }}"
