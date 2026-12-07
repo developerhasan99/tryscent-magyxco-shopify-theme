@@ -83,7 +83,8 @@
         assign fmt = 'uk'
     endcase
   -%}
-  <p class="mgx-ship-eta" data-tz="{% if cc == 'US' or cc == 'CA' %}America/New_York{% else %}Europe/Warsaw{% endif %}" data-fmt="{{ fmt }}" data-fs="{{ fs | escape }}" style="margin:10px 0 0;font-size:14px;line-height:1.4;min-height:1.4em"></p>
+  {%- capture mgx_from -%}{%- render 'ships-from-location' -%}{%- endcapture -%}
+  <p class="mgx-ship-eta" data-from="{{ mgx_from | strip | escape }}" data-tz="{% if cc == 'US' or cc == 'CA' %}America/New_York{% else %}Europe/Warsaw{% endif %}" data-fmt="{{ fmt }}" data-fs="{{ fs | escape }}" style="margin:10px 0 0;font-size:14px;line-height:1.4;min-height:1.4em"></p>
   <script>
   (function(){
     var els=document.querySelectorAll('.mgx-ship-eta:not([data-done])');
@@ -98,7 +99,7 @@
     if(off(d)||(+p.hour%24)>=14)d=next(d);
     var a=next(next(d)),b=next(next(a));
     function f(x,fm){return fm==='us'?D[x.getUTCDay()]+', '+M[x.getUTCMonth()]+' '+x.getUTCDate():D[x.getUTCDay()]+' '+x.getUTCDate()+' '+M[x.getUTCMonth()];}
-    els.forEach(function(el){var fm=el.getAttribute('data-fmt'),fs=el.getAttribute('data-fs');el.textContent='🚚 Order today, get it '+f(a,fm)+' – '+f(b,fm)+'.'+(fs?' '+fs:'');el.setAttribute('data-done','1');});
+    els.forEach(function(el){var fm=el.getAttribute('data-fmt'),fs=el.getAttribute('data-fs');var fr=el.getAttribute('data-from');fs=(fs||'').replace(/\.$/,'');el.textContent='🚚 '+(fr?'Ships next day from '+fr+' · ':'')+'Order today, get it '+f(a,fm)+' – '+f(b,fm)+(fs?' · '+fs:'');el.setAttribute('data-done','1');});
   })();
   </script>
 {%- endif -%}{%- endif -%}
