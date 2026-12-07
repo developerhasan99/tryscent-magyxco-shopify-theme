@@ -1,0 +1,24 @@
+{%- layout none -%}{%- comment -%} RSS 2.0 for Pinterest auto-pin (7 Dec, Ronnie yes 06:42Z). /blogs/news?view=rss. Rollback = delete this file. {%- endcomment -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>{{ blog.title | escape }} – MAGYX</title>
+<link>https://www.magyx.co/blogs/{{ blog.handle }}</link>
+<description>MAGYX perfume guides, scent comparisons and gift ideas.</description>
+<language>en</language>
+{%- paginate blog.articles by 50 -%}
+{%- assign n = 0 -%}
+{%- for article in blog.articles -%}
+{%- if n < 25 and article.image -%}
+{%- assign n = n | plus: 1 -%}
+<item>
+<title>{{ article.title | escape }}</title>
+<link>https://www.magyx.co{{ article.url }}</link>
+<guid isPermaLink="true">https://www.magyx.co{{ article.url }}</guid>
+<pubDate>{{ article.published_at | date: '%a, %d %b %Y %H:%M:%S %z' }}</pubDate>
+<description>{% if article.excerpt != blank %}{{ article.excerpt | strip_html | strip_newlines | truncate: 300 | escape }}{% else %}{{ article.content | strip_html | strip_newlines | truncate: 300 | escape }}{% endif %}</description>
+<enclosure url="https:{{ article.image | image_url: width: 1000, format: 'jpg' }}" type="image/jpeg" length="0"/>
+</item>
+{%- endif -%}
+{%- endfor -%}
+{%- endpaginate -%}
+</channel></rss>
