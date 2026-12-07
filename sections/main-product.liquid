@@ -1238,6 +1238,7 @@
     {%- comment -%} MGX b13: native product | structured_data (ProductGroup) removed; snippets/schema-product is the single Product record. {%- endcomment -%}
   </div>
 </product-info>
+{% render 'mgx-pdp-video' %}
 
 {% if product.metafields.custom.bundle_product_count != blank %}
     {% render 'bundle-builder-modal' %}

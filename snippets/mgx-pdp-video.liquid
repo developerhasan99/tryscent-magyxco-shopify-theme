@@ -1,0 +1,38 @@
+{%- comment -%} mgx-pdp-video v1 (7 Dec 2026, store writer): YouTube Shorts on selected PDPs, click-to-play facade (no iframe until tap, fixed box = no CLS) + VideoObject JSON-LD. Add a handle below to add a video. Rollback: agentic/2026-12-07/rollback-pdp-video.json {%- endcomment -%}
+{%- liquid
+  assign vids = ''
+  case product.handle
+    when 'baccarat-rouge-540-dupe-no-466'
+      assign vids = 'uzFT3gRFALw|Baccarat Rouge 540 Dupe: MAGYX No. 466|Inspired by Baccarat Rouge 540: MAGYX No. 466~FdPNyvGFGno|Smells Like Baccarat Rouge 540 for Less: MAGYX No. 466 Perfume Dupe|MAGYX No. 466, inspired by Baccarat Rouge 540'
+    when 'lost-cherry-dupe-no-438'
+      assign vids = '7b5Eh8Ot9uw|Lost Cherry Dupe: MAGYX No. 438|Inspired by Tom Ford Lost Cherry: MAGYX No. 438'
+  endcase
+  assign cc = localization.country.iso_code
+-%}
+{%- if vids != '' -%}
+{%- assign list = vids | split: '~' -%}
+<div class="mgx-pdp-video page-width" style="margin:28px auto 8px;padding:0 16px">
+  <h2 style="font-size:1.25em;margin:0 0 12px">See it on YouTube</h2>
+  <div style="display:flex;gap:14px;overflow-x:auto;-webkit-overflow-scrolling:touch">
+  {%- for v in list -%}
+    {%- assign p = v | split: '|' -%}
+    {%- if cc == 'GB' or cc == 'CA' -%}{%- assign cap = p[2] -%}{%- else -%}{%- assign cap = p[1] -%}{%- endif -%}
+    <figure style="margin:0;flex:0 0 auto;width:min(260px,70vw)">
+      <button type="button" class="mgx-yt" data-yt="{{ p[0] }}" aria-label="Play video: {{ cap | escape }}" style="position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:0;border-radius:12px;overflow:hidden;background:#111;cursor:pointer">
+        <img src="https://i.ytimg.com/vi/{{ p[0] }}/hqdefault.jpg" alt="{{ cap | escape }}" width="480" height="360" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+        <span aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center"><span style="width:0;height:0;border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px"></span></span>
+      </button>
+      <figcaption style="font-size:.9em;line-height:1.4;margin-top:8px">{{ cap }}</figcaption>
+    </figure>
+  {%- endfor -%}
+  </div>
+  <p style="font-size:.9em;margin:10px 0 0">More on our <a href="https://www.youtube.com/@MagyxPerfume" target="_blank" rel="noopener">YouTube channel</a>.</p>
+</div>
+<script type="application/ld+json">[
+{%- for v in list -%}{%- assign p = v | split: '|' -%}
+{"@context":"https://schema.org","@type":"VideoObject","name":{{ p[1] | json }},"description":{{ p[1] | append: '. 50 ml Eau de Parfum with 21% perfume oil and 12+ hours of wear.' | json }},"thumbnailUrl":["https://i.ytimg.com/vi/{{ p[0] }}/hqdefault.jpg"],"uploadDate":"2026-12-07","embedUrl":"https://www.youtube.com/embed/{{ p[0] }}","contentUrl":"https://www.youtube.com/shorts/{{ p[0] }}","publisher":{"@type":"Organization","name":"MAGYX","url":"https://www.magyx.co"}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}]</script>
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.mgx-yt');if(!b)return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-yt')+'?autoplay=1&playsinline=1&rel=0';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';b.innerHTML='';b.appendChild(f);b.style.cursor='default';},false);
+</script>
+{%- endif -%}
