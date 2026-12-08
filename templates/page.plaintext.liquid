@@ -31,7 +31,18 @@
 {%- if cc != 'US' -%}{%- assign mgx_pl = '- Pricing (21% / Intense 24%), charged in local currency: United States $39.99 / $44.99; United Kingdom £21.99 / £24.99; Canada C$39.99 / C$44.99; Australia A$44.99 / A$47.99; New Zealand NZ$54.99 / NZ$59.99; Singapore S$49.99 / S$54.99; Ireland €24.99 / €29.99.
 ' -%}{%- assign mgx_body = mgx_body | remove: mgx_pl | remove: ' US shipping is $6.99.' -%}{%- endif -%}
 {%- assign mgx_parts = mgx_body | split: '## Key facts' -%}
-{{ mgx_parts[0] }}{{ mgx_head }}
+{%- if page.handle == 'llms' -%}{%- assign mk = page.metafields.custom.llms_market.value[cc] -%}{%- if mk -%}{%- capture mgx_mk %}
+
+## {{ mk.title }}
+{% for l in mk.lines %}- {{ l | replace: 'MGXBASE', mgx_base }}
+{% endfor %}
+### {{ mk.picks_title }}
+{% for pk in mk.picks %}{%- assign pp = all_products[pk[0]] -%}{%- if pp.available %}- {{ pk[1] }}: {{ mgx_sym }}{{ pp.price | money_without_currency | strip_html }} | {{ mgx_base }}/products/{{ pp.handle }}
+{% endif %}{% endfor %}
+### {{ mk.faq_title }}
+{% for f in mk.faq %}- Q: {{ f[0] }} A: {{ f[1] | replace: 'MGXBASE', mgx_base }}
+{% endfor %}{%- endcapture -%}{%- endif -%}{%- endif -%}
+{{ mgx_parts[0] }}{{ mgx_head }}{{ mgx_mk }}
 
 ## Key facts{{ mgx_parts[1] }}
 {%- if page.handle == 'llms-full' %}
