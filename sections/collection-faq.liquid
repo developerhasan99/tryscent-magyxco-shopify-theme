@@ -1,4 +1,4 @@
-{%- comment -%} collection-faq: renders collection.metafields.custom.faq_v2 ([{"q","a"}]) as an accordion + FAQPage schema, below the grid. Added 2026-12-05. {%- endcomment -%}
+{%- comment -%} collection-faq: renders collection.metafields.custom.faq_v2 ([{"q","a"}]) as an accordion + FAQPage schema, below the grid. Added 2026-12-05. 8 Dec C5: no FAQPage LD when the description or the seo-* template bottom section already emits one. {%- endcomment -%}
 {%- assign faq = collection.metafields.custom.faq_v2.value -%}
 {%- if faq != blank and faq.size > 0 -%}
 <section class="cfaq page-width" aria-labelledby="cfaq-h-{{ section.id }}">
@@ -21,9 +21,12 @@
       <div class="cfaq-a"><p>{{ item.a }}</p></div>
     </details>
   {%- endfor -%}
+  {%- assign cfaq_ld = true -%}{%- if collection.description contains 'FAQPage' or template.suffix contains 'seo-' -%}{%- assign cfaq_ld = false -%}{%- endif -%}
+  {%- if cfaq_ld -%}
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{%- for item in faq -%}{"@type":"Question","name":{{ item.q | json }},"acceptedAnswer":{"@type":"Answer","text":{{ item.a | strip_html | json }}}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}
   </script>
+  {%- endif -%}
 </section>
 {%- endif -%}
 {% schema %}
