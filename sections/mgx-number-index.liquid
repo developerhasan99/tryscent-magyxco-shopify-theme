@@ -29,7 +29,7 @@
     {%- assign at = p.metafields.custom.agent_title.value | default: p.metafields.custom.agent_title | default: p.title -%}
     {%- assign no = at | split: 'No. ' | last | split: ' ' | first | remove: ',' -%}
     {%- assign rows = rows | plus: 1 -%}
-    {%- if rows > 1 -%},{%- endif -%}{"@type":"ListItem","position":{{ rows }},"item":{"@type":"Product","name":{{ 'MAGYX No. ' | append: no | append: ' – Inspired by ' | append: ins | json }},"url":{{ request.origin | append: p.url | json }}}}
+    {%- if rows > 1 -%},{%- endif -%}{"@type":"ListItem","position":{{ rows }},"url":{{ request.origin | append: p.url | json }},"name":{{ 'MAGYX No. ' | append: no | append: ' – Inspired by ' | append: ins | json }}}
   {%- endfor -%}
   {%- endpaginate -%}
   {%- endcapture -%}

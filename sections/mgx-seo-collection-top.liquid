@@ -100,24 +100,7 @@
             {%- unless p.available -%}{%- continue -%}{%- endunless -%}
             {%- assign pos = pos | plus: 1 -%}
             {%- if pos > 1 -%},{%- endif -%}
-            {
-              "@type": "ListItem",
-              "position": {{ pos }},
-              "item": {
-                "@type": "Product",
-                "name": {{ p.title | json }},
-                "url": {{ shop.url | append: p.url | json }},
-                {%- if p.featured_image -%}"image": {{ p.featured_image | image_url: width: 800 | prepend: 'https:' | json }},{%- endif -%}
-                "brand": { "@type": "Brand", "name": {{ shop.name | json }} },
-                "offers": {
-                  "@type": "Offer",
-                  "price": {{ p.price_min | divided_by: 100.0 | json }},
-                  "priceCurrency": {{ cart.currency.iso_code | json }},
-                  "availability": "https://schema.org/InStock",
-                  "itemCondition": "https://schema.org/NewCondition"
-                }
-              }
-            }
+            { "@type": "ListItem", "position": {{ pos }}, "url": {{ request.origin | append: p.url | json }} }
           {%- endfor -%}
         ]
       }
