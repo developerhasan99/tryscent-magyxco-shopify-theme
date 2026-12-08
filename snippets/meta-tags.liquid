@@ -47,7 +47,7 @@
 
 <meta property="og:site_name" content="MAGYX">
 <meta property="og:url" content="{{ og_url }}">
-<meta property="og:title" content="{{ og_title | escape }}">
+<meta property="og:title" content="{{ og_title | replace: '&amp;', '&' | escape }}">
 <meta property="og:type" content="{{ og_type }}">
 <meta property="og:description" content="{{ og_description | escape }}">
 
@@ -73,5 +73,5 @@
   <meta name="twitter:site" content="{{ settings.social_twitter_link | split: 'twitter.com/' | last | prepend: '@' }}">
 {%- endif -%}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ og_title | escape }}">
+<meta name="twitter:title" content="{{ og_title | replace: '&amp;', '&' | escape }}">
 <meta name="twitter:description" content="{{ og_description | escape }}">
