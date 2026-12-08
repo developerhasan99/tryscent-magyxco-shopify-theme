@@ -265,6 +265,7 @@
       {%- if faq != blank or xfaq != blank -%}
         {%- capture mgx_faq_ld -%}{%- assign xq = '' -%}{%- for f in xfaq -%}{%- if f.q != blank and f.a != blank -%}{"@type":"Question","name":{{ f.q | json }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | json }}}},{%- assign xq = xq | append: '|' | append: f.q -%}{%- endif -%}{%- endfor -%}{%- for f in faq limit: 6 -%}{%- assign fq = '|' | append: f.q -%}{%- unless xq contains fq -%}{"@type":"Question","name":{{ f.q | json }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | json }}}},{%- endunless -%}{%- endfor -%}{%- endcapture -%}
         {%- assign mgx_faq_ld = mgx_faq_ld | strip | remove_last: ',' -%}
+        {%- if mgx_faq_ld != blank and page.content contains 'FAQPage' -%}{%- assign mgx_faq_ld = blank -%}{%- endif -%}
         {%- if mgx_faq_ld != blank -%}
         <script type="application/ld+json">
           {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{{ mgx_faq_ld }}]}
