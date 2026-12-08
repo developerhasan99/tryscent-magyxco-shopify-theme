@@ -165,7 +165,7 @@
 {%- if collection.metafields.custom.guide_url != blank and articles[mgx_guide_key] != blank -%}
 <div class="page-width"><p class="caption" style="margin:0.5rem 0;"><a href="{{ collection.metafields.custom.guide_url }}" style="color:rgb(var(--color-foreground));text-underline-offset:3px;display:inline-block;padding:10px 0;min-height:44px">Read the buying guide: {{ collection.metafields.custom.guide_title | default: 'best picks for 2026' | escape }}</a></p></div>
 {%- endif -%}
-{%- if collection.metafields.custom.faq_jsonld != blank -%}
+{%- comment -%}F-20261208-C1: default template also renders collection-faq (faq_v2 FAQPage); skip faq_jsonld there{%- endcomment -%}{%- assign mgx_show_ld = true -%}{%- if collection.metafields.custom.faq_v2 != blank and template.suffix == blank -%}{%- assign mgx_show_ld = false -%}{%- endif -%}{%- if collection.metafields.custom.faq_jsonld != blank and mgx_show_ld -%}
 <script type="application/ld+json">{{ collection.metafields.custom.faq_jsonld.value | json }}</script>
 {%- endif -%}
 {%- if collection != blank -%}
