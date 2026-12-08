@@ -89,7 +89,9 @@ Namespace/key can be changed below.
         "applicableCountry": {{ mgx_cc | json }},
         "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
         "merchantReturnDays": 60,
-        "refundType": ["https://schema.org/StoreCreditRefund", "https://schema.org/ExchangeRefund"],
+        "refundType": ["https://schema.org/FullRefund", "https://schema.org/ExchangeRefund"],
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility",
         "merchantReturnLink": "https://www.magyx.co/policies/refund-policy"
       }
     }{% unless forloop.last %},{% endunless %}
