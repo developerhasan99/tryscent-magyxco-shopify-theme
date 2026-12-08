@@ -180,6 +180,11 @@
         "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
         "disabled": false,
         "settings": {}
+      },
+      "17809907239693950494": {
+        "type": "shopify://apps/ribbon/blocks/ribbon-embed/01a23cea-d3f8-7e72-822f-5d890ab6ddd4",
+        "disabled": false,
+        "settings": {}
       }
     },
     "color_schemes": {
