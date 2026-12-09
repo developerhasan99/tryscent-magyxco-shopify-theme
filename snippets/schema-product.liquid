@@ -51,6 +51,13 @@ Namespace/key can be changed below.
     "@type": "Brand",
     "name": {{ product.vendor | default: "MAGYX" | json }}
   },
+  {%- comment -%} AB-14 9 Dec: isSimilarTo restates the visible "Inspired by" line (custom.inspired_by_scent + custom.nuta). IE skips Coty houses. {%- endcomment -%}
+  {%- assign mgx_sim = product.metafields.custom.inspired_by_scent.value | strip -%}{%- assign mgx_simh = product.metafields.custom.nuta.value | strip -%}
+  {%- assign mgx_simok = false -%}{%- if mgx_sim != blank and mgx_simh != blank and product.title contains 'Inspired by' -%}{%- assign mgx_simok = true -%}{%- endif -%}
+  {%- if mgx_simok and localization.country.iso_code == 'IE' -%}{%- assign mgx_coty = 'Gucci,Hugo Boss,Burberry,Chlo,Marc Jacobs,Calvin Klein,Davidoff,Miu Miu,Kylie,Jil Sander,Joop,Tiffany' | split: ',' -%}{%- for h in mgx_coty -%}{%- if mgx_simh contains h -%}{%- assign mgx_simok = false -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+  {%- if mgx_simok %}
+  "isSimilarTo": { "@type": "Product", "name": {{ mgx_sim | json }}, "brand": { "@type": "Brand", "name": {{ mgx_simh | json }} } },
+  {%- endif %}
   "sku": {{ current_variant.sku | default: current_variant.id | json }},
   "image": [
     {%- for image in product_images limit: 10 -%}
