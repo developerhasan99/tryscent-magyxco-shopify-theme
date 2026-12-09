@@ -101,6 +101,7 @@
         endfor
       endif
     -%}
+    {%- if template.name == 'article' and localization.country.iso_code == 'IE' and article.tags contains 'mgx-noindex-ie' -%}{%- assign mgx_noindex = true -%}{%- endif -%}
     {%- if mgx_noindex %}
     <meta name="robots" content="noindex,follow">
     {%- endif %}
