@@ -254,9 +254,6 @@
           <span class="pm-timebar__ends">{{ 'aaroma.timer.ends_in' | t }} <span class="pm-timebar__clock" data-pm-countdown>00:00:00</span></span>
         {%- endif -%}
       </span>
-      {%- if tb_append != blank -%}
-        <span class="pm-timebar__cta">{{ tb_append }}{% render 'pm-icon', icon: 'arrow-right', size: 12, stroke: 2, class: 'pm-timebar__arrow' %}</span>
-      {%- endif -%}
     </a>
     <div class="tb-goal-slot">{% render 'tb-goal-line', section: section, minimal: true %}</div>
   </div>
