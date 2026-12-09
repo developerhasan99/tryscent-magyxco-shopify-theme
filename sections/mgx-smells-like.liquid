@@ -214,6 +214,10 @@
         </table>
       </section>
       {%- endif -%}
+      {%- assign mgx_vsh = page.metafields.custom.vs_handle.value -%}
+      {%- if mgx_vsh != blank -%}
+      <p class="mgx-vs-link">Compare: <a href="{% if routes.root_url != '/' %}{{ routes.root_url }}{% endif %}/blogs/news/{{ mgx_vsh }}">{{ page.metafields.custom.vs_anchor.value | default: 'the original vs MAGYX' }}</a> – notes, price and wear time</p>
+      {%- endif -%}
 
       {%- if p.metafields.custom.top_notes_text != blank -%}
         <section class="mgx-block" aria-labelledby="mgx-notes">
