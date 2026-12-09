@@ -53,7 +53,7 @@ Namespace/key can be changed below.
   },
   {%- comment -%} AB-14 9 Dec: isSimilarTo restates the visible "Inspired by" line (custom.inspired_by_scent + custom.nuta). IE skips Coty houses. {%- endcomment -%}
   {%- assign mgx_sim = product.metafields.custom.inspired_by_scent.value | strip -%}{%- assign mgx_simh = product.metafields.custom.nuta.value | strip -%}
-  {%- assign mgx_simok = false -%}{%- if mgx_sim != blank and mgx_simh != blank and product.title contains 'Inspired by' -%}{%- assign mgx_simok = true -%}{%- endif -%}
+  {%- assign mgx_simok = false -%}{%- if mgx_sim != blank and mgx_simh != blank and product.title contains 'Inspired by' -%}{%- assign mgx_simok = true -%}{%- endif -%}{%- assign mgx_simx = 'tom-ford-extreme-dupe-no-286,acqua-di-gio-dupe-no-221,coco-mademoiselle-dupe-no-67,born-in-roma-uomo-dupe-no-360,1-million-elixir-dupe-no-334' | split: ',' -%}{%- if mgx_simx contains product.handle -%}{%- assign mgx_simok = false -%}{%- endif -%}
   {%- if mgx_simok and localization.country.iso_code == 'IE' -%}{%- assign mgx_coty = 'Gucci,Hugo Boss,Burberry,Chlo,Marc Jacobs,Calvin Klein,Davidoff,Miu Miu,Kylie,Jil Sander,Joop,Tiffany' | split: ',' -%}{%- for h in mgx_coty -%}{%- if mgx_simh contains h -%}{%- assign mgx_simok = false -%}{%- endif -%}{%- endfor -%}{%- endif -%}
   {%- if mgx_simok %}
   "isSimilarTo": { "@type": "Product", "name": {{ mgx_sim | json }}, "brand": { "@type": "Brand", "name": {{ mgx_simh | json }} } },
