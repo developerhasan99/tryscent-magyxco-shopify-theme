@@ -251,7 +251,7 @@
         <span class="pm-timebar__text">{{ tb_prepend }}</span>
         {%- if section.settings.enable_timer -%}
           <span class="pm-timebar__sep" aria-hidden="true">&middot;</span>
-          <span class="pm-timebar__ends">{{ 'aaroma.timer.ends_in' | t }} <span class="pm-timebar__clock" data-pm-countdown>00:00:00</span></span>
+          <span class="pm-timebar__ends"> Christmas delivery ends in <span class="pm-timebar__clock" data-pm-countdown>00:00:00</span></span>
         {%- endif -%}
       </span>
     {%- comment -%}{%- if tb_append != blank -%}
@@ -281,7 +281,7 @@
 
       {%- if section.settings.enable_timer -%}
         <div class="mgx-tb__timer">
-          <div class="mgx-tb__ends">{{ 'aaroma.timer.ends_in' | t }}</div>
+          <div class="mgx-tb__ends">Christmas delivery ends in</div>
           <div class="mgx-tb__clock" data-mgx-countdown role="timer" aria-live="off">
             {%- if settings.sale_countdown_end != blank -%}
               <div class="mgx-tb__unit"><div class="mgx-tb__num" data-unit="d">00</div><div class="mgx-tb__cap">{{ 'aaroma.timer.days' | t }}</div></div>
@@ -512,17 +512,18 @@
         "default": "#FFFFFF"
       },
       {
-        "type": "text",
-        "id": "top_banner_text",
-        "label": "Top Banner Text",
-        "info": "Leaving this field empty will also disable the top banner."
-      },
-      {
-        "type": "text",
-        "id": "prepend_text",
-        "label": "Prepend Text",
-        "default": "Exclusive Offer"
-      },
+  "type": "text",
+  "id": "top_banner_text",
+  "label": "Top Banner Text",
+  "default": "CHRISTMAS SALE IS HERE",
+  "info": "Leaving this field empty will also disable the top banner."
+  },
+  {
+  "type": "text",
+  "id": "prepend_text",
+  "label": "Prepend Text",
+  "default": "30% OFF YOUR ENTIRE CART"
+   },
       {
         "type": "text",
         "id": "countdown_date",
