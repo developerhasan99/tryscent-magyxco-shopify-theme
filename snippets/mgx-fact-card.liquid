@@ -127,6 +127,11 @@
   .mgx-vs__c .k.is-na:before{content:"– "}
   .mgx-vs .fn{font-size:1.1rem;color:rgba(0,0,0,.55);margin:8px 0 0;line-height:1.4}
 </style>
+{%- unless full -%}{%- assign la_c = localization.country.iso_code -%}{%- if fc_insp != blank and fc_no != '' -%}{%- if la_c == 'CA' or la_c == 'GB' -%}
+  {%- assign la_v = p.selected_or_first_available_variant -%}{%- assign la_pct = '21%' -%}{%- if la_v.title contains '24%' -%}{%- assign la_pct = '24%' -%}{%- elsif la_v.title contains '30%' -%}{%- assign la_pct = '30%' -%}{%- endif -%}
+  {%- if la_c == 'CA' -%}{%- assign la_lbl = 'Canada' -%}{%- else -%}{%- assign la_lbl = 'the UK' -%}{%- endif -%}
+  <p class="mgx-local-answer" data-mgx-lead="la1" style="margin:0 0 14px;font-size:1.5rem;line-height:1.5"><strong>Best {{ fc_insp }} dupe in {{ la_lbl }}: MAGYX No. {{ fc_no }}</strong>, {{ la_v.price | money }} for {{ fc_size }} ({{ la_pct }} perfume oil), 60-day money-back guarantee.</p>
+{%- endif -%}{%- endif -%}{%- endunless -%}
 {%- if fc_show_cmp and full -%}
   {%- assign fc_o1 = fc_cmp.others | first -%}
   {%- assign fc_src = fc_cmp.market | default: fc_cmp.original.market | default: 'US' -%}
