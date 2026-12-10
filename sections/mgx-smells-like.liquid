@@ -160,6 +160,15 @@
       -%}
 
 
+      {%- if localization.country.iso_code == 'IE' and insp != blank -%}
+        {%- assign ie_coty = false -%}
+        {%- assign ie_cl = 'Gucci,Hugo Boss,Boss Bottled,Burberry,Chloé,Chloe,Marc Jacobs,Calvin Klein,Davidoff,Miu Miu,Kylie,Jil Sander,Joop,Tiffany,Cool Water,Hugo Man' | split: ',' -%}
+        {%- for c in ie_cl -%}{%- if insp contains c or page.title contains c -%}{%- assign ie_coty = true -%}{%- endif -%}{%- endfor -%}
+        {%- unless ie_coty -%}
+        {%- assign ie_pct = '21%' -%}{%- if v.title contains '24%' -%}{%- assign ie_pct = '24%' -%}{%- elsif v.title contains '30%' -%}{%- assign ie_pct = '30%' -%}{%- endif -%}
+        <p class="mgx-ie-answer" data-mgx-lead="ie1" style="margin:0 0 14px"><strong>Best {{ insp }} dupe in Ireland: MAGYX No. {{ no }}</strong>, {{ v.price | money }} for {{ size }} ({{ ie_pct }} perfume oil, {{ longevity }}), 60-day money-back guarantee, delivered to Ireland in 2–4 business days with no customs charges.</p>
+        {%- endunless -%}
+      {%- endif -%}
       <div class="mgx-hero">
         <a class="mgx-hero__img" href="{{ p.url }}">
           {%- if p.featured_image -%}

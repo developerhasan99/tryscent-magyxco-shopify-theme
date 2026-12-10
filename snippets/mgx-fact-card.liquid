@@ -142,7 +142,8 @@
       </div>
       <div class="mgx-vs__c">
         <span class="t">{{ fc_cmp.original.short | default: fc_cmp.original.name }}</span>
-        <span class="p">{{ fc_cmp.original.big | default: fc_cmp.original.price }}</span>
+        {%- assign fc_origm = p.metafields.custom.original_retail_price.value -%}{%- assign fc_loc = false -%}{%- if localization.country.iso_code != 'US' and fc_origm != blank -%}{%- assign fc_loc = true -%}{%- endif -%}
+        <span class="p"{% if fc_loc %} data-fx="1"{% endif %}>{% if fc_loc %}≈ {{ fc_origm | money_without_trailing_zeros }}{% else %}{{ fc_cmp.original.big | default: fc_cmp.original.price }}{% endif %}</span>
         <span class="s">{%- if fc_cmp.original.ml != blank or fc_cmp.original.cs != blank -%}{{ fc_cmp.original.ml }}{% if fc_cmp.original.ml != blank and fc_cmp.original.cs != blank %} · {% endif %}{{ fc_cmp.original.cs }}{%- else -%}Designer retail{%- endif -%}</span>
         <span class="k">The original</span>
         <span class="k is-na">No guarantee stated</span>
@@ -157,7 +158,7 @@
       </div>
       {%- endif -%}
     </div>
-    {%- assign fc_mkt = fc_cmp.market | default: fc_cmp.original.market | default: 'US' -%}<p class="fn">Other prices are approximate {% if fc_mkt == 'GB' %}UK{% elsif fc_mkt == 'AU' %}Australian{% else %}US{% endif %} retail, checked {{ fc_cmp.checked | default: 'Dec 2026' }}. EDP = Eau de Parfum, EDT = Eau de Toilette. Not affiliated with these brands.</p>
+    {%- assign fc_mkt = fc_cmp.market | default: fc_cmp.original.market | default: 'US' -%}<p class="fn">{% if localization.country.iso_code != 'US' %}Designer and other prices are approximate retail, shown in {{ cart.currency.iso_code }}, checked{% else %}Other prices are approximate {% if fc_mkt == 'GB' %}UK{% elsif fc_mkt == 'AU' %}Australian{% else %}US{% endif %} retail, checked{% endif %} {{ fc_cmp.checked | default: 'Dec 2026' }}. EDP = Eau de Parfum, EDT = Eau de Toilette. Not affiliated with these brands.</p>
   </div>
 {%- elsif reviews_only -%}
   <div class="mgx-cmp mgx-rw" data-src="{{ 'mgx-reviews-wall.json' | asset_url }}" data-total="759">
