@@ -75,6 +75,7 @@
         "payment_icon_GE6fq4": {
           "type": "payment_icon",
           "settings": {
+            "markets": "",
             "use_country_flag": true,
             "icon": "shopify://shop_images/us-flag.webp",
             "label": "Local delivery"
@@ -83,6 +84,7 @@
         "payment_icon_qP37UR": {
           "type": "payment_icon",
           "settings": {
+            "markets": "",
             "use_country_flag": false,
             "icon": "shopify://shop_images/download.png",
             "label": "Fast"
@@ -91,6 +93,7 @@
         "payment_icon_yexejk": {
           "type": "payment_icon",
           "settings": {
+            "markets": "",
             "use_country_flag": false,
             "icon": "shopify://shop_images/Mastercard_logo.jpg",
             "label": "Secure"
@@ -104,19 +107,20 @@
       ],
       "name": "Offer Timebar",
       "settings": {
-        "style": "minimal",
+        "style": "classic",
         "color_scheme": "scheme-4",
         "enable_top_bar": false,
         "enable_timer": true,
         "enable_badges": false,
-        "primary_color": "#B33206",
-        "secondary_color": "#FFFFFF",
-        "timer_box_color": "#0B0B0B",
-        "timer_label_color": "#FFFFFF",
+        "primary_color": "#b33206",
+        "secondary_color": "#ffffff",
+        "timer_box_color": "#0b0b0b",
+        "timer_label_color": "#ffffff",
         "top_banner_text": "CHRISTMAS SALE",
         "prepend_text": "CHRISTMAS SALE",
-        "countdown_date": "",
-        "append_text": "UP TO 40% OFF",
+        "append_text": "",
+        "countdown_label": "Christmas delivery ends in",
+        "countdown_end_datetime": "2026-12-18 23:59:59",
         "link": "shopify://products/bundle-and-save",
         "goal_line_enable": true,
         "goal_line_markets": "",
