@@ -153,6 +153,13 @@
                         {%- if mgx_guide != blank -%}
                           <a class="text-xs underline my-0 inline-block mgx-guide-link" style="margin-left:10px" href="{% if routes.root_url != '/' %}{{ routes.root_url }}{% endif %}/blogs/news/{{ mgx_guide }}">Best {{ mgx_house }} dupes</a>
                         {%- endif -%}
+                        {%- assign mgx_sg = product.metafields.custom.dupe_guide.value | default: '' | strip -%}
+                        {%- if mgx_sg != blank -%}
+                          {%- assign mgx_sg_key = 'news/' | append: mgx_sg -%}
+                          {%- if articles[mgx_sg_key] != blank -%}
+                            <a class="text-xs underline my-0 inline-block mgx-scent-guide-link" style="margin-left:10px" href="{% if routes.root_url != '/' %}{{ routes.root_url }}{% endif %}/blogs/news/{{ mgx_sg }}">Best {{ product.metafields.custom.inspiration.value.name | escape }} dupes 2026</a>
+                          {%- endif -%}
+                        {%- endif -%}
                         {%- comment -%} Designer price struck through (custom.original_retail_price, money = cents in the shopper's
                           currency), as tryscent.co. Only when the template has no designer_price block, so it never prints twice. {%- endcomment -%}
                         {%- liquid
