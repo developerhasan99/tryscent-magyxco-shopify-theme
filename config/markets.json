@@ -23,6 +23,9 @@
     },
     "united-kingdome": {
       "parent": "@default"
+    },
+    "ireland": {
+      "parent": "@default"
     }
   }
 }
