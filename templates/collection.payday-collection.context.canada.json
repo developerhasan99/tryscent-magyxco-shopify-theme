@@ -1,0 +1,29 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "collection.payday-collection.json",
+  "context": {
+    "market": "canada"
+  },
+  "sections": {
+    "collection_header_UT7VMF": {
+      "settings": {
+        "collection_description": "Shop your favourite scents at even better prices! And save even more with bundle deals!"
+      },
+      "blocks": {
+        "step_iFG4n8": {
+          "settings": {
+            "step_description": "Pick your favourite scents and add them to your cart"
+          }
+        }
+      }
+    }
+  }
+}
