@@ -37,7 +37,9 @@
   .qb-atc-price__compare { font-size: 0.7em; font-weight: 500; opacity: 0.7; }
 </style>
 
-<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+{% comment %} CRO04 fallback: if Alpine never boots, send only items[0][id] (not the legacy id too) so ATC adds exactly 1 {% endcomment %}
+<script>document.addEventListener('submit',function(e){var f=e.target;if(window.Alpine||!f||!f.querySelector)return;var i=f.querySelector('input[name="items[0][id]"]'),l=f.querySelector('input[name="id"]');if(i&&i.value&&l){l.disabled=true;}},true);</script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js"></script>
 
 {% comment %} #atc_scroll_target: the buy box anchor; the UGC videos row's card for this page's own product scrolls here. {% endcomment %}
 <div
@@ -244,7 +246,7 @@
         class="product-variant-id">
 
       {% comment %} slot 0 — the pre-selected current product {% endcomment %}
-      <input type="hidden" name="items[0][id]" :value="$store.qb.selectedVariantId">
+      <input type="hidden" name="items[0][id]" value="{{ selected_variant.id }}" :value="$store.qb.selectedVariantId">
       <input type="hidden" name="items[0][quantity]" value="1">
 
       {% comment %} slots 1..n — customer-chosen bonus fragrances {% endcomment %}

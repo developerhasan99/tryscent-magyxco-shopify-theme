@@ -42,7 +42,7 @@
 {{ 'scent-bundle-builder.css' | asset_url | stylesheet_tag }}
 {{ 'scent-bundle-builder-single.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js"></script>
 
 {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
 <div class="sbb sbb--single" x-data="sbbSingleBuilder()">
