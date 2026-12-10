@@ -1,0 +1,46 @@
+{%- layout none -%}{%- comment -%} UK price-comparison feed (PriceRunner UK / PriceSpy UK / Pricesearcher), 10 Dec. Comparator-safe: titles+descriptions built ONLY from MAGYX No., gender, family, notes, size, oil %. No house/designer names, no dupe/inspired/smells-like. Additive alternate view; rollback = delete this file. {%- endcomment -%}
+{%- assign badt = 'bundle|hidden|free gift|mystery-box|giftbox_ghost_product|bundle_no_show|hide_bundle' | split: '|' -%}
+{%- assign badpt = 'Bundle|giftbox_ghost_product|Free Gift|subscribfy_subscription_product|product' | split: '|' -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>MAGYX UK</title><link>{{ shop.url }}/en-gb</link><description>MAGYX UK price comparison feed</description>
+{%- paginate collection.products by 250 -%}
+{%- for product in collection.products -%}
+{%- assign skip = false -%}
+{%- if badpt contains product.type or product.vendor == 'subscribfy' or product.images.size == 0 or product.handle contains 'mystery' or product.handle contains 'bundle' -%}{%- assign skip = true -%}{%- endif -%}
+{%- unless product.title contains 'MAGYX No. ' -%}{%- assign skip = true -%}{%- endunless -%}
+{%- for t in product.tags -%}{%- assign tl = t | downcase -%}{%- if badt contains tl -%}{%- assign skip = true -%}{%- endif -%}{%- endfor -%}
+{%- unless skip -%}
+{%- assign num = product.title | split: 'MAGYX No. ' | last | split: ' ' | first | remove: ',' | remove: ':' | remove: '–' | strip -%}
+{%- assign mf = product.metafields.custom -%}
+{%- assign g = mf.target_gender.value | default: '' | downcase -%}
+{%- if g == 'men' %}{% assign gl = ' for Men' %}{% elsif g == 'women' %}{% assign gl = ' for Women' %}{% elsif g != '' %}{% assign gl = ' Unisex' %}{% else %}{% assign gl = '' %}{% endif -%}
+{%- assign kn = mf.key_notes.value | default: '' | strip -%}
+{%- assign fam = mf.scent_family.value | default: mf.fragrance_family.value | default: '' | strip -%}
+{%- assign pack = false -%}{%- if product.handle contains '3-pack' -%}{%- assign pack = true -%}{%- endif -%}
+{%- for v in product.variants -%}
+{%- assign oil = '' -%}{%- if v.title contains '24%' %}{% assign oil = '24%' %}{% elsif v.title contains '30%' %}{% assign oil = '30%' %}{% elsif v.title contains '21%' %}{% assign oil = '21%' %}{% endif -%}
+{%- if oil == '' -%}{%- assign c = mf.concentration.value | default: '' -%}{%- if c contains '21%' %}{% assign oil = '21%' %}{% elsif c contains '24%' %}{% assign oil = '24%' %}{% endif -%}{%- endif -%}
+{%- assign sz = '50ml' -%}{%- if v.title contains '100ml' %}{% assign sz = '100ml' %}{% elsif v.title contains '30ml' %}{% assign sz = '30ml' %}{% elsif v.title contains '10ml' %}{% assign sz = '10ml' %}{% endif -%}
+{%- if pack %}{% assign sz = '3 x 50ml' %}{% endif -%}
+<item>
+<g:id>{{ v.id }}</g:id>
+<title>MAGYX No. {{ num }} Eau de Parfum{{ gl }} {{ sz }}{% if oil != '' %} {{ oil }} Perfume Oil{% endif %}{% if kn != '' %} – {{ kn | capitalize | escape }}{% endif %}</title>
+<link>{{ shop.url }}/en-gb/products/{{ product.handle }}?variant={{ v.id }}</link>
+<g:description>MAGYX No. {{ num }} eau de parfum{{ gl | downcase }}, {{ sz }}{% if oil != '' %}, {{ oil }} perfume oil{% endif %}.{% if fam != '' %} {{ fam | escape }}.{% endif %}{% if mf.top_notes_text.value != blank %} Notes: {{ mf.top_notes_text.value | escape }}; {{ mf.heart_notes_text.value | escape }}; {{ mf.base_notes_text.value | escape }}.{% endif %} Lasts 12+ hours. 60-day money-back guarantee.</g:description>
+<g:product_type>Health &amp; Beauty &gt; Fragrance &gt; Perfume</g:product_type>
+<g:google_product_category>479</g:google_product_category>
+<g:price>{{ v.price | money_without_currency | remove: ',' }} GBP</g:price>
+<g:availability>{% if v.available %}in_stock{% else %}out_of_stock{% endif %}</g:availability>
+<g:image_link>https:{{ v.image | default: product.featured_image | image_url: width: 1200 | escape }}</g:image_link>
+<g:brand>MAGYX</g:brand>
+<g:mpn>{{ v.sku | escape }}</g:mpn>
+{%- if v.barcode != blank %}<g:gtin>{{ v.barcode }}</g:gtin>{% else %}<g:identifier_exists>no</g:identifier_exists>{% endif %}
+<g:condition>new</g:condition>
+<g:shipping><g:country>GB</g:country><g:service>Standard</g:service><g:price>{% if v.price >= 7900 %}0.00{% else %}3.99{% endif %} GBP</g:price></g:shipping>
+<delivery_time>2-4 working days</delivery_time>
+</item>
+{%- endfor -%}
+{%- endunless -%}
+{%- endfor -%}
+{%- endpaginate -%}
+</channel></rss>
