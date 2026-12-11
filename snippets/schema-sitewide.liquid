@@ -12,6 +12,7 @@
         "@type": "Organization",
         "@id": "{{ shop.url | strip }}/#organization",
         "name": "MAGYX",
+        "alternateName": ["MAGYX Perfume","Magyx"],
         "legalName": "MAGIX GLOBAL PTE. LTD.",
         "description": "Luxury scents accessible to everyone, without compromising on longevity.",
         "url": {{ shop.url | json }},
@@ -23,7 +24,7 @@
           "@type": "ImageObject",
           "url": {{ settings.logo | image_url: width: 600 | prepend: "https:" | json }}
         }
-        ,"sameAs": ["https://www.tiktok.com/@magyxeu", "https://www.instagram.com/magyxusa/", "https://www.facebook.com/p/MAGYX-CO-100091802103562/", "https://www.youtube.com/@MagyxPerfume"]
+        ,"sameAs": ["https://www.tiktok.com/@magyxeu", "https://www.instagram.com/magyxusa/", "https://www.facebook.com/p/MAGYX-CO-100091802103562/", "https://www.youtube.com/@MagyxPerfume","https://www.fragrantica.com/designers/MAGYX.html"]
       },
       {
         "@type": "WebSite",

@@ -316,7 +316,7 @@
       {%- endif -%}
 
       {%- render 'mgx-fact-card', p: p, reviews_only: true -%}
-      <p class="mgx-links"><a href="{{ p.url }}">See full product details</a><a href="/pages/smells-like">All smells-like matches</a></p>
+      <p class="mgx-links"><a href="{{ p.url }}">See full product details</a><a href="{{ routes.root_url | append: '/pages/smells-like' | replace: '//', '/' }}">All smells-like matches</a></p>
       <p class="mgx-disclaimer">MAGYX is not affiliated with {{ p.metafields.custom.nuta.value | default: 'the brands we name' }} or any brand we name. We use the names only to describe the scent. Trademarks belong to their owners.</p>
 
       {%- if v.available -%}
