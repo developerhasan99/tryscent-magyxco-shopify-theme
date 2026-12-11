@@ -130,12 +130,12 @@
     {%- if faq != blank -%}
       <section class="mgx-block mgx-faq" aria-labelledby="mgx-faq">
         <h2 id="mgx-faq">Questions</h2>
-        {%- for f in faq limit: 6 -%}
+        {%- for f in faq limit: 8 -%}
           <details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
         {%- endfor -%}
       </section>
       <script type="application/ld+json">
-        {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{%- for f in faq limit: 6 -%}{"@type":"Question","name":{{ f.q | json }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | json }}}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]}
+        {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{%- for f in faq limit: 8 -%}{"@type":"Question","name":{{ f.q | json }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | json }}}}{% unless forloop.last %},{% endunless %}{%- endfor -%}]}
       </script>
     {%- endif -%}
 
