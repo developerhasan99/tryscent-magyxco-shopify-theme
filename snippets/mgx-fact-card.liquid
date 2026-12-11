@@ -147,8 +147,8 @@
       </div>
       <div class="mgx-vs__c">
         <span class="t">{{ fc_cmp.original.short | default: fc_cmp.original.name }}</span>
-        {%- assign fc_origm = p.metafields.custom.original_retail_price.value -%}{%- assign fc_loc = false -%}{%- if localization.country.iso_code != 'US' and fc_origm != blank -%}{%- assign fc_loc = true -%}{%- endif -%}
-        <span class="p"{% if fc_loc %} data-fx="1"{% endif %}>{% if fc_loc %}≈ {{ fc_origm | money_without_trailing_zeros }}{% else %}{{ fc_cmp.original.big | default: fc_cmp.original.price }}{% endif %}</span>
+        {%- assign fc_origm = p.metafields.custom.original_retail_price.value -%}{%- assign fc_mkt0 = fc_cmp.market | default: fc_cmp.original.market | default: 'US' -%}{%- assign fc_xmkt = false -%}{%- if localization.country.iso_code != fc_mkt0 -%}{%- assign fc_xmkt = true -%}{%- endif -%}{%- assign fc_loc = false -%}{%- if localization.country.iso_code != 'US' and fc_origm != blank -%}{%- assign fc_loc = true -%}{%- endif -%}
+        <span class="p"{% if fc_loc %} data-fx="1"{% endif %}>{% if fc_loc %}≈ {{ fc_origm | money_without_trailing_zeros }}{% elsif fc_xmkt %}Designer price{% else %}{{ fc_cmp.original.big | default: fc_cmp.original.price }}{% endif %}</span>
         <span class="s">{%- if fc_cmp.original.ml != blank or fc_cmp.original.cs != blank -%}{{ fc_cmp.original.ml }}{% if fc_cmp.original.ml != blank and fc_cmp.original.cs != blank %} · {% endif %}{{ fc_cmp.original.cs }}{%- else -%}Designer retail{%- endif -%}</span>
         <span class="k">The original</span>
         <span class="k is-na">No guarantee stated</span>
@@ -156,7 +156,7 @@
       {%- if fc_o1 -%}
       <div class="mgx-vs__c">
         <span class="t">{{ fc_o1.short | default: fc_o1.name }}</span>
-        <span class="p">{{ fc_o1.big | default: fc_o1.price }}</span>
+        <span class="p">{% if fc_xmkt %}Price varies{% else %}{{ fc_o1.big | default: fc_o1.price }}{% endif %}</span>
         {%- assign fc_o1cs = fc_o1.cs | default: fc_o1.conc -%}{%- if fc_o1cs == 'n/a' or fc_o1cs == 'N/A' -%}{%- assign fc_o1cs = '' -%}{%- endif -%}<span class="s">{{ fc_o1.ml }}{% if fc_o1.ml != blank and fc_o1cs != blank %} · {% endif %}{{ fc_o1cs }}</span>
         <span class="k is-na">Match not stated</span>
         <span class="k is-na">No guarantee stated</span>
