@@ -2,7 +2,7 @@
 {%- comment -%}
   Offer Timebar
   Classic: offer panel + countdown panel.
-  Minimal: one-line offer bar.
+  Minimal: one-line offer bar (legacy goal line retained only in minimal style).
   Countdown deadline priority:
   1. Section setting: Countdown End Date & Time.
   2. Shared Theme setting: mgxSaleCountdown.
@@ -366,7 +366,7 @@
 
             </div>
 
-            {% render 'tb-goal-line', section: section %}
+            {% render 'tb-ribbon-bar', section: section %}
 
             {%- if section.settings.enable_badges and tb_badge_count > 0 -%}
               <span class="mgx-tb__badges">
@@ -400,7 +400,7 @@
         {%- else -%}
 
           <div class="tb-goal-slot">
-            {% render 'tb-goal-line', section: section %}
+            {% render 'tb-ribbon-bar', section: section %}
           </div>
 
         {%- endif -%}
@@ -709,16 +709,16 @@
     },
     {
       "type": "header",
-      "content": "Goal line"
+      "content": "Ribbon progress"
     },
     {
       "type": "paragraph",
-      "content": "One sentence about the next discount step above a track with one marker per goal. Display only: discounts and gifts are applied by their respective apps."
+      "content": "Classic style only. The Ribbon app's progress bar (tiers, amounts and labels are set in Ribbon), shown after the countdown in the bar's colours; fill and reached tiers in the bar's accent."
     },
     {
       "type": "checkbox",
       "id": "goal_line_enable",
-      "label": "Show the goal line",
+      "label": "Show Ribbon progress",
       "default": true
     },
     {
@@ -726,67 +726,6 @@
       "id": "goal_line_markets",
       "label": "Markets",
       "info": "Market handles, comma separated. Empty = every market."
-    },
-    {
-      "type": "text",
-      "id": "goal_line_lang",
-      "label": "Language of the texts",
-      "info": "Weglot language code (e.g. en)."
-    },
-    {
-      "type": "text",
-      "id": "goal_steps",
-      "label": "Discount steps",
-      "info": "bottles:percent, comma separated. Must match the discount codes. Every bottle size counts as 1.",
-      "default": "2:25, 4:30, 6:35, 8:40"
-    },
-    {
-      "type": "text",
-      "id": "goal_bs_handle",
-      "label": "Choose & Save product handle",
-      "default": "bundle-and-save"
-    },
-    {
-      "type": "text",
-      "id": "goal_text_empty",
-      "label": "Text, empty cart",
-      "default": "Add [n] and get [pct] OFF"
-    },
-    {
-      "type": "text",
-      "id": "goal_text_step",
-      "label": "Text, next discount step",
-      "default": "Add [n] more and get [pct] OFF"
-    },
-    {
-      "type": "text",
-      "id": "goal_text_unlocked",
-      "label": "Text, step reached",
-      "default": "[rewards] unlocked"
-    },
-    {
-      "type": "text",
-      "id": "goal_text_done",
-      "label": "Text, every step reached",
-      "default": "You get [pct] OFF"
-    },
-    {
-      "type": "text",
-      "id": "goal_label_pct",
-      "label": "Label, discount",
-      "default": "[pct] OFF"
-    },
-    {
-      "type": "text",
-      "id": "goal_word_one",
-      "label": "Word, 1 bottle",
-      "default": "bottle"
-    },
-    {
-      "type": "text",
-      "id": "goal_word_many",
-      "label": "Word, bottles",
-      "default": "bottles"
     }
   ],
   "blocks": [
