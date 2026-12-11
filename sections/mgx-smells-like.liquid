@@ -150,6 +150,9 @@
         assign orig = p.metafields.custom.original_retail_price.value
         assign size = p.metafields.custom.size.value | default: '50 ml'
         assign longevity = p.metafields.custom.longevity.value | default: '12+ hours'
+        if orig != blank and localization.country.iso_code == 'IE' and cart.currency.iso_code != orig.currency.iso_code
+          assign orig = blank
+        endif
         if orig != blank
           if cart.currency.iso_code == orig.currency.iso_code
             assign orig_txt = orig | money_without_trailing_zeros
