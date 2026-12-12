@@ -35,7 +35,7 @@
           {%- endif -%}
         </div>
         {%- if pm_dupes -%}
-          <div class="pm-compare__cell pm-compare__cell--theirs pm-compare__cell--dupes" role="columnheader">{{ section.settings.dupes_label }}</div>
+          <div class="pm-compare__cell pm-compare__cell--theirs pm-compare__cell--dupes" role="columnheader">{%- if localization.country.iso_code == 'IE' or localization.country.iso_code == 'SG' -%}Other alternatives{%- else -%}{{ section.settings.dupes_label }}{%- endif -%}</div>
         {%- endif -%}
         <div class="pm-compare__cell pm-compare__cell--theirs" role="columnheader">{{ section.settings.theirs_label }}</div>
       </div>
