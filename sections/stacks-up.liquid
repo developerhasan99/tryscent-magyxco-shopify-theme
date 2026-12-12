@@ -147,7 +147,7 @@
           {%- endif -%}
         </div>
         <div class="mgx-cmp__cell" role="columnheader">
-          <span class="mgx-cmp__col">{{ section.settings.dupes_label | default: 'Other dupes' }}</span>
+          <span class="mgx-cmp__col">{%- if localization.country.iso_code == 'IE' or localization.country.iso_code == 'SG' -%}Other alternatives{%- else -%}{{ section.settings.dupes_label | default: 'Other dupes' }}{%- endif -%}</span>
         </div>
         <div class="mgx-cmp__cell" role="columnheader">
           <span class="mgx-cmp__col">{{ section.settings.designer_label | default: 'Designer brands' }}</span>

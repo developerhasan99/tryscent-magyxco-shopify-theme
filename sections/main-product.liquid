@@ -150,14 +150,14 @@
                             endif
                           endif
                         -%}
-                        {%- if mgx_guide != blank -%}
-                          <a class="text-xs underline my-0 inline-block mgx-guide-link" style="margin-left:10px" href="{% if routes.root_url != '/' %}{{ routes.root_url }}{% endif %}/blogs/news/{{ mgx_guide }}">Best {{ mgx_house }} dupes</a>
+{%- assign mgx_altw = false -%}{%- if localization.country.iso_code == 'IE' or localization.country.iso_code == 'SG' -%}{%- assign mgx_altw = true -%}{%- endif -%}                        {%- if mgx_guide != blank -%}
+                          <a class="text-xs underline my-0 inline-block mgx-guide-link" style="margin-left:10px" href="{% if routes.root_url != '/' %}{{ routes.root_url }}{% endif %}/blogs/news/{{ mgx_guide }}">Best {{ mgx_house }} {% if mgx_altw %}alternatives{% else %}dupes{% endif %}</a>
                         {%- endif -%}
                         {%- assign mgx_sg = product.metafields.custom.dupe_guide.value | default: '' | strip -%}
                         {%- if mgx_sg != blank -%}
                           {%- assign mgx_sg_key = 'news/' | append: mgx_sg -%}
                           {%- if articles[mgx_sg_key] != blank -%}
-                            <a class="text-xs underline my-0 inline-block mgx-scent-guide-link" style="margin-left:10px" href="{% if routes.root_url != '/' %}{{ routes.root_url }}{% endif %}/blogs/news/{{ mgx_sg }}">Best {{ product.metafields.custom.dupe_guide_name.value | default: product.metafields.custom.inspiration.value.name | escape }} dupes 2026</a>
+                            <a class="text-xs underline my-0 inline-block mgx-scent-guide-link" style="margin-left:10px" href="{% if routes.root_url != '/' %}{{ routes.root_url }}{% endif %}/blogs/news/{{ mgx_sg }}">Best {{ product.metafields.custom.dupe_guide_name.value | default: product.metafields.custom.inspiration.value.name | escape }} {% if mgx_altw %}alternatives{% else %}dupes{% endif %} 2026</a>
                           {%- endif -%}
                         {%- endif -%}
                         {%- comment -%} Designer price struck through (custom.original_retail_price, money = cents in the shopper's
