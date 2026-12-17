@@ -11,6 +11,10 @@
   if cp_product != blank and cp_product.available and product.available
     assign cp_show = true
   endif
+  # Size x Concentration products show the twin inside the concentration row (snippets/reactive-variant-selector.liquid)
+  if product.options contains 'Concentration'
+    assign cp_show = false
+  endif
   assign cp_this_intense = false
   if product.tags contains 'Intense'
     assign cp_this_intense = true

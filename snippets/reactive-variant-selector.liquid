@@ -52,7 +52,143 @@
       endif
       assign visible_count = visible_count | plus: 1
     endfor
+    assign rvs_split = false
+    if product.options.size == 2 and product.options contains 'Concentration'
+      assign rvs_split = true
+    endif
   -%}
+  {%- if rvs_split -%}
+  {%- comment -%}
+    Size x Concentration products: a size row and a concentration row instead of combined "50ml / 20%"
+    buttons. Display only: each button carries the id of the variant it selects with the other row's
+    current value (kept in sync by relinkSplit below), so ids, prices and the cart stay the same.
+    The 30% Intense twin (custom.concentration_pair) joins the concentration row as a link;
+    snippets/concentration-swatch.liquid skips these products.
+  {%- endcomment -%}
+  {%- liquid
+    for option in product.options_with_values
+      if option.name == 'Concentration'
+        assign rvs_conc = option
+      else
+        assign rvs_size = option
+      endif
+    endfor
+    assign rvs_size_i = rvs_size.position | minus: 1
+    assign rvs_conc_i = rvs_conc.position | minus: 1
+    for variant in product.variants
+      if variant.title contains '50'
+        assign rvs_pop_conc = variant.options[rvs_conc_i]
+        break
+      endif
+    endfor
+    assign rvs_twin = product.metafields.custom.concentration_pair.value
+    assign rvs_twin_show = false
+    if rvs_twin != blank and rvs_twin.available
+      assign rvs_twin_show = true
+    endif
+  -%}
+  <style>
+    .rvs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .rvs-head{margin:20px 0 12px}
+    .rvs-twin{grid-column:span 2;display:flex;align-items:center;gap:8px;padding:6px 10px;border:2px solid #e5e7eb;border-radius:8px;background:#fff;color:inherit;text-decoration:none;font-size:14px;font-weight:600;line-height:1.2}
+    .rvs-twin:hover{border-color:#9ca3af}
+    .rvs-twin img{width:36px;height:36px;object-fit:cover;border-radius:8px;flex:none}
+    @media (min-width:990px){.rvs-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}.rvs-twin{grid-column:auto}}
+  </style>
+  <div class="rvs-grid{% if rvs_twin_show %} rvs-grid--3{% endif %}" id="variant-selector" role="group" aria-label="Choose size">
+    {%- for size in size_order -%}
+    {%- for value in rvs_size.values -%}
+      {%- liquid
+        assign variant_ml = 0
+        if value contains '100'
+          assign variant_ml = 100
+        elsif value contains '50'
+          assign variant_ml = 50
+        elsif value contains '30'
+          assign variant_ml = 30
+        endif
+        assign variant_ml_s = variant_ml | append: ''
+        if variant_ml_s != size
+          continue
+        endif
+        if hide_30 and variant_ml == 30
+          continue
+        endif
+        assign rvs_v = nil
+        for variant in product.variants
+          if variant.options[rvs_size_i] == value
+            if rvs_v == nil
+              assign rvs_v = variant
+            endif
+            if variant.options[rvs_conc_i] == selected_variant.options[rvs_conc_i]
+              assign rvs_v = variant
+              break
+            endif
+          endif
+        endfor
+        if variant_ml > 0
+          assign price_per_ml = rvs_v.price | times: 1.0 | divided_by: variant_ml
+        endif
+      -%}
+      <button
+        type="button"
+        class="variant-button rounded-lg px-2 pt-4 pb-3 bg-white border-2 border-solid cursor-pointer font-['Figtree'] relative {% if rvs_v.id == selected_variant.id %}mgx-selected{% else %}border-gray-200{% endif %}"
+        data-variant-id="{{ rvs_v.id }}"
+        data-variant-ml="{{ variant_ml }}"
+        data-variant-title="{{ value | escape }}"
+        data-rvs-pos="{{ rvs_size_i }}"
+        data-rvs-value="{{ value | escape }}">
+        <div class="text-sm font-semibold">{{ value }}</div>
+        {% if variant_ml == 100 %}
+          <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] mgx-badge-amber px-2 py-0.5 whitespace-nowrap">Best value</span>
+        {% endif %}
+        {% if variant_ml > 0 %}
+          <div class="text-xs text-gray-500 price-per-ml">{{ price_per_ml | money }} / ml</div>
+        {% endif %}
+      </button>
+    {%- endfor -%}
+    {%- endfor -%}
+  </div>
+  <h2 class="rvs-head text-base font-semibold">Choose concentration:</h2>
+  <div class="rvs-grid{% if rvs_twin_show %} rvs-grid--3{% endif %}" role="group" aria-label="Choose concentration">
+    {%- for value in rvs_conc.values -%}
+      {%- liquid
+        assign rvs_v = nil
+        for variant in product.variants
+          if variant.options[rvs_conc_i] == value
+            if rvs_v == nil
+              assign rvs_v = variant
+            endif
+            if variant.options[rvs_size_i] == selected_variant.options[rvs_size_i]
+              assign rvs_v = variant
+              break
+            endif
+          endif
+        endfor
+      -%}
+      <button
+        type="button"
+        class="variant-button rounded-lg px-2 py-3 bg-white border-2 border-solid cursor-pointer font-['Figtree'] relative {% if rvs_v.id == selected_variant.id %}mgx-selected{% else %}border-gray-200{% endif %}"
+        data-variant-id="{{ rvs_v.id }}"
+        data-variant-title="{{ value | escape }}"
+        data-rvs-pos="{{ rvs_conc_i }}"
+        data-rvs-value="{{ value | escape }}">
+        <div class="text-sm font-semibold">{{ value }} EDP</div>
+        {% if value == rvs_pop_conc %}
+          <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] mgx-badge-amber px-2 py-0.5 whitespace-nowrap">Most Popular</span>
+        {% endif %}
+      </button>
+    {%- endfor -%}
+    {%- if rvs_twin_show -%}
+      <a class="rvs-twin" href="{{ rvs_twin.url }}" data-rvs-twin>
+        {%- if rvs_twin.featured_image -%}
+          {{ rvs_twin.featured_image | image_url: width: 120 | image_tag: width: 36, height: 36, loading: 'lazy', alt: '' }}
+        {%- endif -%}
+        <span>30% Intense EDP</span>
+      </a>
+    {%- endif -%}
+  </div>
+  {%- else -%}
   <div class="grid {% if visible_count == 2 %}grid-cols-2{% else %}grid-cols-3{% endif %} gap-3" id="variant-selector">
     {% for size in size_order %}
     {% for variant in product.variants %}
@@ -100,6 +236,7 @@
     {% endfor %}
     {% endfor %}
   </div>
+  {%- endif -%}
   {% if product.tags contains 'variant_note' %}
     <div id="variantSuggestion" class="mb-4 text-black text-lg"></div>
   {% endif %}
@@ -167,8 +304,20 @@
     // Variant data object
     const variantsData = {
       {% for variant in product.variants %}
+        {%- liquid
+          assign variant_ml = 0
+          if variant.title contains '100'
+            assign variant_ml = 100
+          elsif variant.title contains '50'
+            assign variant_ml = 50
+          elsif variant.title contains '30'
+            assign variant_ml = 30
+          endif
+        -%}
         "{{ variant.id }}": {
           title: "{{ variant.title }}",
+          options: {{ variant.options | json }},
+          perMl: "{% if variant_ml > 0 %}{{ variant.price | times: 1.0 | divided_by: variant_ml | money }}{% endif %}",
           originalPrice: "{{ variant.price | money }}",
           compareAtPrice: "{{ variant.compare_at_price | money }}",
           hasComparePrice: {% if variant.compare_at_price > variant.price %}true{% else %}false{% endif %},
@@ -191,10 +340,34 @@
     const variantSuggestion = document.getElementById('variantSuggestion');
     const afterpayPriceEl = document.getElementById('afterpay_price');
 
+    // Size x Concentration rows: point each button at the variant it selects with the other row's current value
+    const splitButtons = document.querySelectorAll('.variant-button[data-rvs-pos]');
+    function relinkSplit(variantId) {
+      const current = variantsData[variantId].options;
+      const ids = Object.keys(variantsData);
+      splitButtons.forEach(button => {
+        const pos = Number(button.dataset.rvsPos);
+        const value = button.dataset.rvsValue;
+        const match = ids.find(id => variantsData[id].options.every((v, i) => v === (i === pos ? value : current[i])))
+          || ids.find(id => variantsData[id].options[pos] === value);
+        if (!match) return;
+        button.dataset.variantId = match;
+        const perMl = button.querySelector('.price-per-ml');
+        if (perMl && variantsData[match].perMl) perMl.textContent = variantsData[match].perMl + ' / ml';
+      });
+    }
+    const twinLink = document.querySelector('[data-rvs-twin]');
+    if (twinLink) twinLink.addEventListener('click', function (e) {
+      // keep the chosen size on the Intense page (its swatch script reads #cp-<ml>)
+      const ml = (variantsData[selectedVariantId].title.match(/(\d+)\s*ml/i) || [])[1];
+      if (ml) { e.preventDefault(); location.href = this.href.split('#')[0] + '#cp-' + ml; }
+    });
+
     // Update variant selection
     function updateVariant(variantId) {
       selectedVariantId = variantId;
       const variantData = variantsData[variantId];
+      if (splitButtons.length) relinkSplit(variantId);
 
       // Update hidden input
       variantIdInput.value = variantId;
