@@ -1,0 +1,13 @@
+{%- comment -%} UTIQUE gel gender label on product cards (18.12.2026): same source (custom.gender) and same words as the gel product page eyebrow. Gels only (handle contains 'utique'); nothing for gels without custom.gender. Usage: render 'mgx-card-gender', p: product, cls: 'css classes' {%- endcomment -%}
+{%- liquid
+  assign cg_label = ''
+  if p.handle contains 'utique'
+    assign cg_g = p.metafields.custom.gender.value | downcase
+    if cg_g contains 'unisex'
+      assign cg_label = 'Unisex'
+    elsif cg_g contains 'woman' or cg_g contains 'women'
+      assign cg_label = 'For her'
+    endif
+  endif
+-%}
+{%- if cg_label != blank -%}<p class="mgx-card-gender {{ cls }}">{{ cg_label }}</p>{%- endif -%}
