@@ -5,6 +5,8 @@
   Then, only on the template product.tsr-fm-utique-shower-gel, the shower gel marketing images: metaobject
   shower_gel_marketing_images, entry english, field images; without that entry the two assets/shower-gel-*.jpg files.
   On product.tsr-fm-utique-body-balm: metaobject body_balm_marketing_images, entry english; nothing extra without it.
+  On product.tsr-fm-utique-candle: metaobject candle_marketing_images, entry english. A candle without any photo of its
+  own shows assets/utique-candle-<scent>.jpg, matched on the product handle.
   The shared marketing_images entries are about perfume and are not used here.
   Swiper is loaded by layout/theme.liquid. Styles: assets/fmx-pdp.css.
 
@@ -22,6 +24,17 @@
     endif
   elsif template.suffix == 'tsr-fm-utique-body-balm'
     assign marketing_images = shop.metaobjects['body_balm_marketing_images']['english'].images.value
+  elsif template.suffix == 'tsr-fm-utique-candle'
+    assign marketing_images = shop.metaobjects['candle_marketing_images']['english'].images.value
+    if fm_images == blank and product.images.size == 0
+      assign candle_scents = 'flamingo,violet-oud,gold,ruby,muffin,ambre-royal,bubble,sexy-cashmere,ambergris,malachite,midnight-drama,black' | split: ','
+      for scent in candle_scents
+        if product.handle contains scent
+          assign marketing_files = 'utique-candle-' | append: scent | append: '.jpg'
+          break
+        endif
+      endfor
+    endif
   endif
   assign marketing_files = marketing_files | split: ','
   assign own_limit = 50
@@ -62,8 +75,8 @@
       <div class="swiper-wrapper">{{ slides }}</div>
     </div>
   </div>
-  {%- comment -%} The body balm page shows the counter, arrows and thumbnail with one image too, as on tryscent.co. {%- endcomment -%}
-  {%- if index > 1 or index == 1 and template.suffix == 'tsr-fm-utique-body-balm' -%}
+  {%- comment -%} The body balm and candle pages show the counter, arrows and thumbnail with one image too, as on tryscent.co. {%- endcomment -%}
+  {%- if index > 1 or index == 1 and template.suffix == 'tsr-fm-utique-body-balm' or index == 1 and template.suffix == 'tsr-fm-utique-candle' -%}
     <div class="pm-gallery__bar">
       <span class="pm-gallery__count" aria-live="polite"><span data-fmx-current>1</span> / {{ index }}</span>
       <div class="pm-gallery__arrows">
