@@ -81,6 +81,8 @@
                         assign fmx_eyebrow = 'Unisex'
                       elsif fmx_gender contains 'woman' or fmx_gender contains 'women'
                         assign fmx_eyebrow = 'For her'
+                      elsif fmx_gender contains 'man' or fmx_gender contains 'men'
+                        assign fmx_eyebrow = 'For him'
                       endif
                     endif
                   -%}

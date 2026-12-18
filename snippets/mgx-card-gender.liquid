@@ -7,6 +7,8 @@
       assign cg_label = 'Unisex'
     elsif cg_g contains 'woman' or cg_g contains 'women'
       assign cg_label = 'For her'
+    elsif cg_g contains 'man' or cg_g contains 'men'
+      assign cg_label = 'For him'
     endif
   endif
 -%}
