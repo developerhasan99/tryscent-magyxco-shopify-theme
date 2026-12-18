@@ -19,7 +19,13 @@
   for card_variant in product.variants
     assign card_variant_title = card_variant.title | downcase
     if product.variants.size > 1 and card_variant_title contains '30'
-      continue
+      comment
+        A real 30 ml size counts toward the "From" price (Intense 30/50/100); other titles with 30 ("300 ml", "50ml / 30%") stay out.
+      endcomment
+      assign card_size_head = card_variant_title | remove: ' ' | slice: 0, 4
+      if card_size_head != '30ml'
+        continue
+      endif
     endif
     if card_price_found == false or card_variant.price < card_price_variant.price
       assign card_price_variant = card_variant
