@@ -11,6 +11,11 @@
       break
     endif
   endfor
+
+  # Never preselect a sold-out variant (e.g. a ?variant= link to a sold-out concentration)
+  unless selected_variant.available
+    assign selected_variant = product.first_available_variant | default: selected_variant
+  endunless
 %}
 
 {% unless product.available %}
@@ -94,6 +99,9 @@
     .rvs-twin:hover{border-color:#9ca3af}
     .rvs-twin img{width:36px;height:36px;object-fit:cover;border-radius:8px;flex:none}
     @media (min-width:990px){.rvs-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}.rvs-twin{grid-column:auto}}
+    {%- comment -%} Sold-out option: greyed and crossed out like the theme's sold-out pills; disabled, so it cannot be selected or added {%- endcomment -%}
+    .variant-button.rvs-soldout{border-color:#e5e7eb;background:#f9fafb;color:rgba(17,17,17,.45);text-decoration:line-through;cursor:not-allowed}
+    .variant-button.rvs-soldout .mgx-badge-amber{display:none}
   </style>
   <div class="rvs-grid{% if rvs_twin_show %} rvs-grid--3{% endif %}" id="variant-selector" role="group" aria-label="Choose size">
     {%- for size in size_order -%}
@@ -132,7 +140,8 @@
       -%}
       <button
         type="button"
-        class="variant-button rounded-lg px-2 pt-4 pb-3 bg-white border-2 border-solid cursor-pointer font-['Figtree'] relative {% if rvs_v.id == selected_variant.id %}mgx-selected{% else %}border-gray-200{% endif %}"
+        class="variant-button rounded-lg px-2 pt-4 pb-3 bg-white border-2 border-solid cursor-pointer font-['Figtree'] relative {% if rvs_v.id == selected_variant.id %}mgx-selected{% else %}border-gray-200{% endif %}{% unless rvs_v.available %} rvs-soldout{% endunless %}"
+        {% unless rvs_v.available %}disabled{% endunless %}
         data-variant-id="{{ rvs_v.id }}"
         data-variant-ml="{{ variant_ml }}"
         data-variant-title="{{ value | escape }}"
@@ -168,7 +177,8 @@
       -%}
       <button
         type="button"
-        class="variant-button rounded-lg px-2 py-3 bg-white border-2 border-solid cursor-pointer font-['Figtree'] relative {% if rvs_v.id == selected_variant.id %}mgx-selected{% else %}border-gray-200{% endif %}"
+        class="variant-button rounded-lg px-2 py-3 bg-white border-2 border-solid cursor-pointer font-['Figtree'] relative {% if rvs_v.id == selected_variant.id %}mgx-selected{% else %}border-gray-200{% endif %}{% unless rvs_v.available %} rvs-soldout{% endunless %}"
+        {% unless rvs_v.available %}disabled{% endunless %}
         data-variant-id="{{ rvs_v.id }}"
         data-variant-title="{{ value | escape }}"
         data-rvs-pos="{{ rvs_conc_i }}"
@@ -317,6 +327,7 @@
         "{{ variant.id }}": {
           title: "{{ variant.title }}",
           options: {{ variant.options | json }},
+          available: {{ variant.available }},
           perMl: "{% if variant_ml > 0 %}{{ variant.price | times: 1.0 | divided_by: variant_ml | money }}{% endif %}",
           originalPrice: "{{ variant.price | money }}",
           compareAtPrice: "{{ variant.compare_at_price | money }}",
@@ -352,6 +363,9 @@
           || ids.find(id => variantsData[id].options[pos] === value);
         if (!match) return;
         button.dataset.variantId = match;
+        const soldOut = !variantsData[match].available;
+        button.disabled = soldOut;
+        button.classList.toggle('rvs-soldout', soldOut);
         const perMl = button.querySelector('.price-per-ml');
         if (perMl && variantsData[match].perMl) perMl.textContent = variantsData[match].perMl + ' / ml';
       });
