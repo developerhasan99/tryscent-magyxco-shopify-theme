@@ -51,9 +51,10 @@
     {%- if part == 'both' -%}
     <script>
     (function(){var el=document.currentScript.previousElementSibling;if(!el||!el.classList.contains('mgx-unit-price'))return;var m={};try{m=JSON.parse('{'+el.getAttribute('data-map')+'}');}catch(e){return;}
-      function vid(){try{var s=window.Alpine&&Alpine.store&&Alpine.store('qb');if(s&&s.selectedVariantId)return String(s.selectedVariantId);}catch(e){}var i=document.getElementById('product-variant-id');return i?String(i.value):'';}
-      function up(){var t=m[vid()];if(t){el.textContent=t;el.style.display='';}else if(vid()&&!(vid() in m)){}}
+      function vid(){try{var s=window.Alpine&&Alpine.store&&Alpine.store('qb');if(s&&s.selectedVariantId)return String(s.selectedVariantId);}catch(e){}var i=document.querySelector('section.product__info-container product-form:not(.mgx-cart-upsell) input[name="id"]')||document.getElementById('product-variant-id');return i?String(i.value):'';}
+      function up(){var t=m[vid()];if(t){el.textContent=t;el.style.display='';}}
       ['click','change'].forEach(function(ev){document.addEventListener(ev,function(){setTimeout(up,60);setTimeout(up,400);},true);});
+      up();window.addEventListener('load',up);
     })();
     </script>
     {%- endif -%}
