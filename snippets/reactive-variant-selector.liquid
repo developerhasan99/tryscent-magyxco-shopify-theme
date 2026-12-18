@@ -32,31 +32,12 @@
   </div>
 
   {%- comment -%}
-    Sizes show largest first (100 ml on the left). 30 ml is hidden when the product
-    also has 50 ml and 100 ml; any variant without a ml size keeps its place at the end.
+    Sizes show largest first (100 ml on the left), then 50 ml and 30 ml; any variant
+    without a ml size keeps its place at the end.
   {%- endcomment -%}
   {%- liquid
-    assign has_50 = false
-    assign has_100 = false
-    for variant in product.variants
-      if variant.title contains '100'
-        assign has_100 = true
-      elsif variant.title contains '50'
-        assign has_50 = true
-      endif
-    endfor
-    assign hide_30 = false
-    if has_50 and has_100
-      assign hide_30 = true
-    endif
     assign size_order = '100,50,30,0' | split: ','
-    assign visible_count = 0
-    for variant in product.variants
-      if hide_30 and variant.title contains '30'
-        continue
-      endif
-      assign visible_count = visible_count | plus: 1
-    endfor
+    assign visible_count = product.variants.size
     assign rvs_split = false
     if product.options.size == 2 and product.options contains 'Concentration'
       assign rvs_split = true
@@ -117,9 +98,6 @@
         endif
         assign variant_ml_s = variant_ml | append: ''
         if variant_ml_s != size
-          continue
-        endif
-        if hide_30 and variant_ml == 30
           continue
         endif
         assign rvs_v = nil
@@ -215,9 +193,6 @@
         if variant_ml_s != size
           continue
         endif
-        if hide_30 and variant_ml == 30
-          continue
-        endif
 
         if variant_ml > 0
           assign price_per_ml = variant.price | times: 1.0 | divided_by: variant_ml
@@ -232,7 +207,7 @@
         data-original-price="{{ variant.price | money }}"
         data-afterpay-price="{{ variant.price |  divided_by: 4 |  money }}"
         data-compare-price="{{ variant.compare_at_price | money }}">
-        <div class="text-sm font-semibold">{{ variant.title }}</div>
+        <div class="text-sm font-semibold" style="text-wrap:balance">{{ variant.title }}</div>
         {% if variant.title contains '50' and mgx_pop_done != true %}{% assign mgx_pop_done = true %}
           <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] mgx-badge-amber px-2 py-0.5 whitespace-nowrap">Most Popular</span>
         {% endif %}
