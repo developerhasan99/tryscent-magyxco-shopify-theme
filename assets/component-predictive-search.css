@@ -223,3 +223,6 @@ predictive-search[loading] .predictive-search__results-groups-wrapper ~ .predict
   object-fit: contain;
   font-family: 'object-fit: contain';
 }
+
+/* mgx: keep search panel usable in short windows (JS max-height collapses it) */
+.predictive-search--header { min-height: min(40vh, 22rem); }
