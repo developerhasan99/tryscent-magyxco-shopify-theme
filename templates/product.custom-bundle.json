@@ -14,6 +14,7 @@
       "blocks": {
         "custom_rating_text_mx7Rt2": {
           "type": "custom_rating_text",
+          "disabled": true,
           "settings": {
             "text": "Rated 4.3 on Trustpilot"
           }
