@@ -1,3 +1,4 @@
+{%- assign mgx_lim = 1 -%}{%- if product.tags contains 'own_gallery' -%}{%- assign mgx_lim = 12 -%}{%- endif -%}
 {% if product == blank %}
   {% assign product = product_param %}
 {% endif %}
@@ -67,7 +68,7 @@
             {% endfor %}
           {% endif %}
         {% else %}
-          {% for image in product.images limit: 1 %}
+          {% for image in product.images limit: mgx_lim %}
             {%- assign mgx_n = mgx_n | plus: 1 -%}<img
               {% if mgx_n == 1 %}src="{{ image.src | image_url: width: 1080 }}" srcset="{% else %}src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-mgx-src="{{ image.src | image_url: width: 1080 }}" data-mgx-srcset="{% endif %}{{ image.src | image_url: width: 360 }} 360w, {{ image.src | image_url: width: 540 }} 540w, {{ image.src | image_url: width: 720 }} 720w, {{ image.src | image_url: width: 900 }} 900w, {{ image.src | image_url: width: 1080 }} 1080w" sizes="(min-width: 990px) 50vw, 100vw" {% if mgx_n == 1 %}fetchpriority="high" loading="eager"{% else %}loading="lazy"{% endif %} decoding="async" 
               alt="{{ image.alt | default: product.title | escape }}"
@@ -220,7 +221,7 @@
             {% endfor %}
           {% endif %}
         {% else %}
-          {% for image in product.images limit: 1 %}
+          {% for image in product.images limit: mgx_lim %}
             <img loading="lazy"
               id="slider-thumbnail-{{ forloop.index0 }}"
               src="{{ image | image_url: width: 150, height: 150 }}"
