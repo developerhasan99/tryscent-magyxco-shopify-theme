@@ -122,8 +122,26 @@
                     <div class="flex items-center gap-2 mb-3">
                       {% if product.metafields.custom.inspiration.value.image != blank %}<img style="filter: blur(2px);" class="object-contain object-center bg-white" src="{{ product.metafields.custom.inspiration.value.image | image_url: width: 96 }}" alt="{{ product.metafields.custom.inspiration.value.image.alt | default: product.title | escape }}" width="45" height="45">{% endif %}
                       <div>
-                        <p class="text-sm my-0">Inspired by:</p>
-                        <p class="font-semibold my-0 inspiration_heading">{{ product.metafields.custom.inspiration.value.name }}</p>
+                        {%- comment -%} "Inspired by: <scent>" on one line, with one "Compare to original" pill after it (19 Dec 2026, replaces the old blue text links). The pill shows only when the product's smells_like_page metafield points to a page that exists, and drops under the name when the line is full. {%- endcomment -%}
+                        {%- liquid
+                          assign mgx_cmp_url = ''
+                          if product.metafields.custom.smells_like_page != blank and pages[product.metafields.custom.smells_like_page.value] != blank
+                            assign mgx_cmp_url = routes.root_url | append: '/pages/' | append: product.metafields.custom.smells_like_page.value | replace: '//', '/'
+                          endif
+                        -%}
+                        <style>
+                          .mgx-insp-line { line-height: 1.5; }
+                          .mgx-insp-line .mgx-insp-label { margin-right: 4px; }
+                          .mgx-insp-line .inspiration_heading { display: inline; }
+                          .mgx-dp-line .mgx-dp-text { margin-right: 10px; }
+                          .mgx-compare-pill { display: inline-flex; align-items: center; gap: 4px; margin: 2px 0; padding: 3px 10px; vertical-align: middle; border: 1px solid rgba(35, 35, 35, .22); border-radius: 999px; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--pm-ink, #232323); text-decoration: none; white-space: nowrap; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+                          .mgx-compare-pill svg { width: 12px; height: 12px; flex: none; transition: transform .15s ease; }
+                          .mgx-compare-pill:hover { background: var(--pm-ink, #232323); border-color: var(--pm-ink, #232323); color: #fff; }
+                          .mgx-compare-pill:hover svg { transform: translateX(2px); }
+                          .mgx-compare-pill:focus-visible { outline: 2px solid var(--pm-ink, #232323); outline-offset: 2px; }
+                        </style>
+                        <p class="my-0 mgx-insp-line"><span class="text-sm mgx-insp-label">Inspired by:</span><span class="font-semibold inspiration_heading">{{ product.metafields.custom.inspiration.value.name }}</span>
+                        </p>
                         {%- comment -%} Designer price struck through (custom.original_retail_price, money = cents in the shopper's
                           currency), as tryscent.co. Only when the template has no designer_price block, so it never prints twice. {%- endcomment -%}
                         {%- liquid
@@ -133,8 +151,8 @@
                             assign mgx_dp_cents = product.metafields.custom.original_retail_price.value | append: '' | plus: 0
                           endif
                         -%}
-                        {%- if mgx_dp_cents > 0 -%}
-                          <p class="text-sm my-0 text-gray-500">Designer price {% render 'pm-designer-price', cents: mgx_dp_cents, strike: true, class: 'font-semibold text-black' %}</p>
+                        {%- if mgx_dp_cents > 0 or mgx_cmp_url != blank -%}
+                          <p class="text-sm my-0 text-gray-500 mgx-dp-line">{%- if mgx_dp_cents > 0 -%}<span class="mgx-dp-text">Designer price {% render 'pm-designer-price', cents: mgx_dp_cents, strike: true, class: 'font-semibold text-black' %}</span>{%- endif -%}{%- if mgx_cmp_url != blank -%}<a class="mgx-compare-pill" href="{{ mgx_cmp_url }}" aria-label="Compare to original: {{ product.metafields.custom.inspiration.value.name | escape }}">Compare to original<svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M3 8h9m-3.5-4L12.5 8l-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>{%- endif -%}</p>
                         {%- endif -%}
                       </div>
                     </div>
