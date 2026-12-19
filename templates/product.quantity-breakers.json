@@ -280,7 +280,7 @@
             "icon": "bottle",
             "perk_image": "shopify://shop_images/quality_check.webp",
             "perk_title": "French Fragrance Quality",
-            "perk_content": "Made with 20% perfume oil, the same care as leading luxury brands."
+            "perk_content": "Made with 21% perfume oil, the same care as leading luxury brands."
           }
         },
         "perks_yTdgqz": {
@@ -488,7 +488,7 @@
         "kicker": "MAGYX vs. original",
         "title": "How MAGYX compares",
         "ours_label": "MAGYX",
-        "ours_note": "20% perfume oil",
+        "ours_note": "21% perfume oil",
         "theirs_label": "Designer brands",
         "dupes_enable": true,
         "dupes_label": "Other dupes",
