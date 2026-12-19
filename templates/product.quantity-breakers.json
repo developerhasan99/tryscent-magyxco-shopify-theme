@@ -6,7 +6,8 @@
  * or related systems. Please exercise caution as any changes
  * made to this file may be overwritten.
  * ------------------------------------------------------------
- */{
+ */
+{
   "sections": {
     "main": {
       "type": "main-product",
@@ -202,6 +203,12 @@
           "settings": {
             "custom_liquid": "{% render 'mgx-3pack-line' %}"
           }
+        },
+        "mgx_b3_card": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% if product.handle == 'creed-aventus-dupe' or product.handle == 'born-in-roma-dupe-no-469' or product.handle == '1-million-dupe-no-275' or product.handle == 'black-opium-dupe-no-132' %}<div class=\"mgx-b3\" data-mgx=\"b3\" hidden style=\"display:none\"><a class=\"mgx-b3__img\" href=\"/products/bundle-and-save\" tabindex=\"-1\" aria-hidden=\"true\"><img alt=\"\" width=\"72\" height=\"72\" loading=\"lazy\" style=\"width:72px;height:72px;object-fit:cover;border-radius:10px;display:block\"></a><div class=\"mgx-b3__body\"><div class=\"mgx-b3__k\">BEST DEAL</div><div class=\"mgx-b3__h\">Pick any 3 bottles</div><div class=\"mgx-b3__p\"><b class=\"mgx-b3__now\"></b> <s class=\"mgx-b3__was\"></s></div><div class=\"mgx-b3__s\"></div></div><a class=\"mgx-b3__cta mgx-btn-primary\" href=\"/products/bundle-and-save\">Build your 3-pack</a></div><script>(function(){var bx=document.currentScript.previousElementSibling;if(!bx||bx.getAttribute('data-mgx')!=='b3')return;if(!(window.Shopify&&Shopify.country==='US'))return;var st=document.createElement('style');st.textContent='.mgx-b3{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0 6px;padding:12px;border:1.5px solid #b88a3e;border-radius:14px;background:#fffaf0;color:#1c1a17}.mgx-b3__body{flex:1 1 150px;min-width:0}.mgx-b3__k{font:700 10px/1 system-ui,sans-serif;letter-spacing:.14em;color:#b88a3e}.mgx-b3__h{font:700 16px/1.25 system-ui,sans-serif;margin:3px 0}.mgx-b3__p{font:15px/1.2 system-ui,sans-serif}.mgx-b3__now{font-size:22px}.mgx-b3__was{color:#7a6d5b;margin-left:4px}.mgx-b3__s{font:13px/1.35 system-ui,sans-serif;color:#2a6b22;margin-top:3px}.mgx-b3__cta{flex:1 1 100%;display:block;text-align:center;text-decoration:none;padding:13px 16px;border-radius:12px;min-height:44px;box-sizing:border-box}';document.head.appendChild(st);fetch('/products/bundle-and-save.js').then(function(r){return r.json()}).then(function(d){var v=(d.variants||[]).filter(function(x){return /^3 Bottles/.test(x.title)})[0];if(!v||!v.compare_at_price||!v.available)return;var f=function(c){return new Intl.NumberFormat('en-US',{style:'currency',currency:(Shopify.currency&&Shopify.currency.active)||'USD'}).format(c/100)};var sv=v.compare_at_price-v.price,pc=Math.round(sv/v.compare_at_price*100);bx.querySelector('.mgx-b3__now').textContent=f(v.price);bx.querySelector('.mgx-b3__was').textContent=f(v.compare_at_price);bx.querySelector('.mgx-b3__s').textContent='Only '+f(Math.round(v.price/3))+' a bottle \\\\u00b7 save '+f(sv)+' ('+pc+'%)';var im=bx.querySelector('img');var src=d.featured_image||(d.images&&d.images[0]);if(src){im.src=src.replace(/(\\\\.[a-z]+)(\\\\?|$)/i,'_144x144$1$2')}else{bx.querySelector('.mgx-b3__img').style.display='none'}var fm=document.querySelector('section.product__info-container product-form:not(.mgx-cart-upsell)');if(fm&&fm.parentNode){fm.insertAdjacentElement('afterend',bx)}bx.removeAttribute('hidden');bx.style.display='flex'}).catch(function(){})})();</script>{% endif %}"
+          }
         }
       },
       "block_order": [
@@ -213,6 +220,7 @@
         "custom_liquid_7fWyxx",
         "atc_bundle_builder_aLJUaV",
         "pk3_line",
+        "mgx_b3_card",
         "tsr_block_eMWiKb",
         "money_back_cEqkRK",
         "dialect_notes_NHiwen",
