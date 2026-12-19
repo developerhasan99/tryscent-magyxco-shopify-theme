@@ -61,16 +61,6 @@
             "label": "6 bottles",
             "tag": "",
             "highlight": "Most popular",
-            "preselected": true
-          }
-        },
-        "t8": {
-          "type": "tier",
-          "settings": {
-            "bottles": 8,
-            "max_bottles": 11,
-            "label": "8–11 bottles",
-            "tag": "For the collector",
             "preselected": false
           }
         },
@@ -153,6 +143,17 @@
             "highlight": "Christmas pick",
             "preselected": false
           }
+        },
+        "t3": {
+          "type": "tier",
+          "settings": {
+            "bottles": 3,
+            "max_bottles": 3,
+            "label": "3 bottles",
+            "tag": "Pick your three",
+            "highlight": "Best deal",
+            "preselected": true
+          }
         }
       },
       "block_order": [
@@ -160,9 +161,9 @@
         "b2",
         "b3",
         "t2",
+        "t3",
         "t4",
         "t6",
-        "t8",
         "t12",
         "l_men",
         "l_women",
