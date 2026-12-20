@@ -22,7 +22,7 @@
 {%- capture mgx_head -%}
 ## This version: {{ localization.country.name }} ({{ cart.currency.iso_code }})
 - Store for {{ localization.country.name }}: {{ mgx_base }}/
-- Prices are charged in {{ cart.currency.iso_code }}. MAGYX 50 ml Eau de Parfum: {{ mgx_sym }}{{ ref.price_min | money_without_currency | strip_html }} (20% perfume oil){%- if ref.price_varies %}; Intense: {{ mgx_sym }}{{ ref.price_max | money_without_currency | strip_html }} (24% perfume oil){%- endif %}
+- Prices are charged in {{ cart.currency.iso_code }}. MAGYX 50 ml Eau de Parfum: {{ mgx_sym }}{{ ref.price_min | money_without_currency | strip_html }} (21% perfume oil){%- if ref.price_varies %}; Intense: {{ mgx_sym }}{{ ref.price_max | money_without_currency | strip_html }} (24% perfume oil){%- endif %}
 - Bottle size: {{ mgx_size }}
 - Shipping to {{ localization.country.name }}: {{ mgx_ship }}. Orders are processed in 1 business day and delivered in 2–4 business days, tracked.
 - Every link below points to the {{ localization.country.name }} store.{%- if cc == 'US' %} Some scents are sold outside the US only and are not listed here.{%- endif %}
