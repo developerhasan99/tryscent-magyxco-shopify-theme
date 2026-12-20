@@ -34,6 +34,17 @@
   -%}
   {%- capture mgx_from -%}{%- render 'ships-from-location' -%}{%- endcapture -%}
   {%- comment -%} 19 Dec 2026: the dated "Order today, get it ..." estimate and the price-per-unit line were taken off product pages at the merchant's request; this line now shows only where it ships from and the free-shipping threshold. {%- endcomment -%}
+  {%- comment -%} 20 Dec 2026 (Ronnie 19 Dec 04:28Z go): offer math under the buy button, US, single-scent PDPs only. Price = live 6-bottle tier of bundle-and-save / 6. Rollback: agentic rollback-magyxco-per-bottle-1220.json {%- endcomment -%}
+  {%- if cc == 'US' and template.suffix != 'intense-pdp' and template.suffix != 'custom-bundle' and template.suffix != 'bundle-save' -%}
+    {%- unless product.handle contains 'pack' or product.handle contains 'gift' or product.handle contains 'utique' or product.handle contains 'bundle' or product.handle contains 'wardrobe' -%}
+      {%- assign mgx_b = all_products['bundle-and-save'] -%}
+      {%- assign mgx_v6 = nil -%}
+      {%- for v in mgx_b.variants -%}{%- if v.title == '6 Bottles' -%}{%- assign mgx_v6 = v -%}{%- endif -%}{%- endfor -%}
+      {%- if mgx_v6 and mgx_v6.price > 0 -%}
+        <p class="mgx-offer6" style="margin:10px 0 0;font-size:15px;line-height:1.4;font-weight:700"><a href="/products/bundle-and-save" style="color:inherit;text-decoration:none">Build your own bundle: 6 bottles, {{ mgx_v6.price | divided_by: 6.0 | money }} each</a></p>
+      {%- endif -%}
+    {%- endunless -%}
+  {%- endif -%}
   {%- assign mgx_from = mgx_from | strip -%}
   {%- assign mgx_fs = fs | remove_last: '.' | strip -%}
   {%- if mgx_from != blank or mgx_fs != blank -%}
