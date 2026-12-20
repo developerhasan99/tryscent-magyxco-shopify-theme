@@ -4,6 +4,8 @@
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 {{ 'component-discounts.css' | asset_url | stylesheet_tag }}
 {{ 'quantity-popover.css' | asset_url | stylesheet_tag }}
+{{ 'mgx-bundle-picks.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'mgx-bundle-picks.js' | asset_url }}" defer="defer"></script>
 
 {%- style -%}
   .section-{{ section.id }}-padding {
@@ -144,7 +146,7 @@
 
                           {%- for property in item.properties -%}
                             {%- assign property_first_char = property.first | slice: 0 -%}
-                            {%- if property.last != blank and property_first_char != '_' -%}
+                            {%- if property.last != blank and property_first_char != '_' and item.properties['_bundle_items'] == blank -%}
                               <div class="product-option">
                                 <dt>{{ property.first }}:</dt>
                                 <dd>
@@ -160,6 +162,9 @@
                             {%- endif -%}
                           {%- endfor -%}
                         </dl>
+                        {%- if item.properties['_bundle_items'] != blank -%}
+                          {%- render 'mgx-bundle-picks', item: item -%}
+                        {%- endif -%}
 
                         <p class="product-option">{{ item.selling_plan_allocation.selling_plan.name }}</p>
                       {%- endif -%}

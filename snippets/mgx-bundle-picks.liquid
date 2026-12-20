@@ -1,0 +1,38 @@
+{%- comment -%}
+  One sub-line per scent of a bundle cart line (cart drawer and /cart).
+  Source: the real variant ids in _bundle_items (same order as the "Bottle n" properties).
+  The server renders the "Bottle n" text; assets/mgx-bundle-picks.js swaps in the variant's own title and image.
+  An id that no longer resolves keeps its "Bottle n" text. A row with neither stays hidden (never blank).
+  Display only: the cart line, its properties, price and the cart transform are untouched.
+
+  Usage: {% render 'mgx-bundle-picks', item: item %}
+{%- endcomment -%}
+{%- liquid
+  assign mgx_ids = item.properties['_bundle_items'] | split: ','
+  assign mgx_labels = ''
+  for mgx_prop in item.properties
+    assign mgx_first = mgx_prop.first | slice: 0
+    if mgx_first != '_' and mgx_prop.last != blank
+      assign mgx_labels = mgx_labels | append: mgx_prop.last | append: '~|~'
+    endif
+  endfor
+  assign mgx_labels = mgx_labels | split: '~|~'
+-%}
+<mgx-bundle-picks class="mgx-bundle-picks">
+  <ul class="mgx-bundle-picks__list list-unstyled" role="list">
+    {%- for mgx_id in mgx_ids -%}
+      {%- assign mgx_vid = mgx_id | strip -%}
+      {%- assign mgx_label = mgx_labels[forloop.index0] -%}
+      <li
+        class="mgx-bundle-picks__item"
+        data-variant-id="{{ mgx_vid | escape }}"
+        {% if mgx_label == blank %}
+          hidden
+        {% endif %}
+      >
+        <span class="mgx-bundle-picks__media" aria-hidden="true"></span>
+        <span class="mgx-bundle-picks__title">{{ mgx_label | escape }}</span>
+      </li>
+    {%- endfor -%}
+  </ul>
+</mgx-bundle-picks>

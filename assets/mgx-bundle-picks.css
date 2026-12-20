@@ -1,0 +1,50 @@
+/* Bundle cart line: one sub-line per picked scent (snippets/mgx-bundle-picks.liquid) */
+.mgx-bundle-picks {
+  display: block;
+  margin-top: 0.8rem;
+}
+
+.mgx-bundle-picks__list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+}
+
+.mgx-bundle-picks__item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.2rem;
+  line-height: 1.35;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.mgx-bundle-picks__item[hidden] {
+  display: none;
+}
+
+.mgx-bundle-picks__media {
+  flex: 0 0 3.6rem;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 0.4rem;
+  overflow: hidden;
+  background: rgba(var(--color-foreground), 0.04);
+}
+
+.mgx-bundle-picks__media:empty {
+  display: none;
+}
+
+.mgx-bundle-picks__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mgx-bundle-picks__title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

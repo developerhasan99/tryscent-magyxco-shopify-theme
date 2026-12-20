@@ -11,6 +11,8 @@
 <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
 <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{{ 'mgx-bundle-picks.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'mgx-bundle-picks.js' | asset_url }}" defer="defer"></script>
 
 <cart-drawer class="[visibility:hidden] drawer mgx-cart{% if cart == empty %} is-empty{% endif %}">
   <div id="CartDrawer" class="cart-drawer">
@@ -150,7 +152,7 @@
 
                                 {%- for property in item.properties -%}
                                   {%- assign property_first_char = property.first | slice: 0 -%}
-                                  {%- if property.last != blank and property_first_char != '_' -%}
+                                  {%- if property.last != blank and property_first_char != '_' and item.properties['_bundle_items'] == blank -%}
                                     <li class="product-option">
                                       <dt>{{ property.first }}:</dt>
                                       <dd>
@@ -170,6 +172,9 @@
                                   {%- endif -%}
                                 {%- endfor -%}
                               </ul>
+                              {%- if item.properties['_bundle_items'] != blank -%}
+                                {%- render 'mgx-bundle-picks', item: item -%}
+                              {%- endif -%}
 
                               <p class="product-option">{{ item.selling_plan_allocation.selling_plan.name }}</p>
                             {%- endif -%}
