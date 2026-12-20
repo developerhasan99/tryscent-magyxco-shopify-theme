@@ -15,21 +15,9 @@
   "sections": {
     "homepage_hero_GDeBtq": {
       "settings": {
-        "title": "Love the scent? Skip the designer price tag.",
-        "subtitle": "Designer-inspired perfume dupes, up to 90% less than the designer price. Dispatched from our London warehouse, with you in 2–4 business days.",
-        "button_text": "Find my scent"
-      }
-    },
-    "fm_home_tabs": {
-      "settings": {
-        "heading": "Which one are you tonight?",
-        "subheading": "Pick a mood and we'll narrow the list."
-      }
-    },
-    "massive_review_section": {
-      "settings": {
-        "heading": "Over 10,000 satisfied customers",
-        "review_text": "Over 10,000 satisfied customers, and not one needed a second mortgage for a perfume."
+        "title": "Your favourite scents for less",
+        "subtitle": "Shop your favourite scents at even better prices! And save even more with bundle deals!",
+        "button_text": "Find your favourite perfume"
       }
     }
   }
