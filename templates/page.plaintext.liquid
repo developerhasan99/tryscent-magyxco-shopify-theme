@@ -22,14 +22,15 @@
 {%- capture mgx_head -%}
 ## This version: {{ localization.country.name }} ({{ cart.currency.iso_code }})
 - Store for {{ localization.country.name }}: {{ mgx_base }}/
-- Prices are charged in {{ cart.currency.iso_code }}. MAGYX 50 ml Eau de Parfum: {{ mgx_sym }}{{ ref.price_min | money_without_currency | strip_html }} (21% perfume oil){%- if ref.price_varies %}; Intense: {{ mgx_sym }}{{ ref.price_max | money_without_currency | strip_html }} (24% perfume oil){%- endif %}
+- Prices are charged in {{ cart.currency.iso_code }}. MAGYX 50 ml Eau de Parfum: {{ mgx_sym }}{{ ref.price_min | money_without_currency | strip_html }} (20% perfume oil){%- if ref.price_varies %}; 24% Eau de Parfum: {{ mgx_sym }}{{ ref.price_max | money_without_currency | strip_html }} (24% perfume oil){%- endif %}
 - Bottle size: {{ mgx_size }}
 - Shipping to {{ localization.country.name }}: {{ mgx_ship }}. Orders are processed in 1 business day and delivered in 2–4 business days, tracked.
 - Every link below points to the {{ localization.country.name }} store.{%- if cc == 'US' %} Some scents are sold outside the US only and are not listed here.{%- endif %}
 - Other countries: US https://www.magyx.co/pages/{{ page.handle }} · UK https://www.magyx.co/en-gb/pages/{{ page.handle }} · Canada https://www.magyx.co/en-ca/pages/{{ page.handle }} · Australia https://www.magyx.co/en-au/pages/{{ page.handle }} · New Zealand https://www.magyx.co/en-nz/pages/{{ page.handle }} · Singapore https://www.magyx.co/en-sg/pages/{{ page.handle }} · Ireland https://www.magyx.co/en-ie/pages/{{ page.handle }}
 {%- endcapture -%}
-{%- if cc != 'US' -%}{%- assign mgx_pl = '- Pricing (20% / Intense), charged in local currency: United States $34.99 / Intense 24% $44.99, Intense 30% EDP $36.99 (30 ml) to $49.99 (100 ml); United Kingdom £21.99 / £24.99; Canada C$39.99 / C$44.99; Australia A$44.99 / A$47.99; New Zealand NZ$54.99 / NZ$59.99; Singapore S$49.99 / S$54.99; Ireland €24.99 / €29.99.
-' -%}{%- assign mgx_body = mgx_body | remove: mgx_pl | remove: ' US shipping is $6.99.' -%}{%- endif -%}
+{%- if cc != 'US' -%}{%- assign mgx_pl = '- Pricing (20% / 24% Eau de Parfum / Intense), charged in local currency: United States $34.99 / 24% Eau de Parfum $44.99, Intense 30% EDP $36.99 (30 ml) to $49.99 (100 ml); United Kingdom £21.99 / £24.99; Canada C$39.99 / C$44.99; Australia A$44.99 / A$47.99; New Zealand NZ$54.99 / NZ$59.99; Singapore S$49.99 / S$54.99; Ireland €24.99 / €29.99.
+' -%}{%- assign mgx_pl_old = '- Pricing (20% / Intense), charged in local currency: United States $34.99 / Intense 24% $44.99, Intense 30% EDP $36.99 (30 ml) to $49.99 (100 ml); United Kingdom £21.99 / £24.99; Canada C$39.99 / C$44.99; Australia A$44.99 / A$47.99; New Zealand NZ$54.99 / NZ$59.99; Singapore S$49.99 / S$54.99; Ireland €24.99 / €29.99.
+' -%}{%- assign mgx_body = mgx_body | remove: mgx_pl | remove: mgx_pl_old | remove: ' US shipping is $6.99.' -%}{%- endif -%}
 {%- assign mgx_parts = mgx_body | split: '## Key facts' -%}
 {%- if page.handle == 'llms' -%}{%- assign mk = page.metafields.custom.llms_market.value[cc] -%}{%- if mk -%}{%- capture mgx_mk %}
 

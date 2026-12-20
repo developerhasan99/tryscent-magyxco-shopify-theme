@@ -1,6 +1,6 @@
 <ul class="list-none m-0 p-0 flex flex-col gap-2">
-  {%- assign claims = '21% perfume oil for 12+ hours of wear|95% scent similarity. Perfume oil from Grasse, France and Switzerland|No phthalates, no parabens' -%}
-  {%- if product.tags contains 'Intense' -%}{%- assign claims = claims | replace: '21% perfume oil', '30% Eau de Parfum' | replace: '21%', '30%' -%}{%- endif -%}
+  {%- assign claims = '20% perfume oil for 12+ hours of wear|95% scent similarity. Perfume oil from Grasse, France and Switzerland|No phthalates, no parabens' -%}
+  {%- if product.tags contains 'Intense' -%}{%- assign claims = claims | replace: '20% perfume oil', '30% Eau de Parfum' | replace: '20%', '30%' -%}{%- endif -%}
   {%- assign claims = claims | split: '|' -%}
   {%- if product.handle contains 'utique' or product.title contains 'UTIQUE' -%}{%- assign claims = '35% perfume oil for up to 16 hours of wear' | split: '|' -%}{%- endif -%}
   {%- for claim in claims -%}
