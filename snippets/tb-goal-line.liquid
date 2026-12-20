@@ -15,8 +15,7 @@
   Logic in assets/tb-goal-line.js. Tapping the line opens the cart drawer. Colours follow the bar: text and track
   from its Secondary colour, the marker fill from the background behind the line.
 
-  Texts come from the section settings. Weglot does not translate text written by JS: with "Language of the texts"
-  filled in, the line stays off pages Weglot translated into another language (blank = no check).
+  Texts come from the section settings.
 
   Accepts:
   - section: {Object} the hosting offer-timebar section (required)
@@ -25,7 +24,6 @@
 {%- liquid
   assign st = section.settings
   assign tg_markets = st.goal_line_markets | default: '' | downcase | remove: ' ' | split: ','
-  assign tg_lang = st.goal_line_lang | default: '' | strip | downcase
   assign tg_on = false
   if st.goal_line_enable
     if tg_markets.size == 0
@@ -79,18 +77,9 @@
     Rules that change the bar's own parts. The bar scopes its styles to #shopify-section-[id], so these do too.
   {%- endcomment -%}
   {%- capture tg_sel -%}
-    {%- if tg_lang != blank -%}html:is(:not([data-wg-translated]), [data-wg-translated^='{{ tg_lang }}' i]) {% endif -%}
     #shopify-section-{{ section.id }}
   {%- endcapture -%}
   <style>
-    {%- if tg_lang != blank %}
-    /* Weglot translated the page into another language: the texts of this line are not. */
-    html[data-wg-translated]:not([data-wg-translated^='{{ tg_lang }}' i]) .tb-goal,
-    html[data-wg-translated]:not([data-wg-translated^='{{ tg_lang }}' i]) .tb-goal-slot,
-    html[data-wg-translated]:not([data-wg-translated^='{{ tg_lang }}' i]) .tb-goal-strip {
-      display: none;
-    }
-    {%- endif %}
     /* Under 1940px the countdown half has no room for countdown, goal line and badges: the badges step aside. */
     @media screen and (max-width: 1939px) {
       {{ tg_sel }} .mgx-tb__timer:has(.tb-goal) .mgx-tb__badges {

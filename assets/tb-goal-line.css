@@ -8,8 +8,6 @@
    Secondary colour for text, track and marker rings, the background behind the line inside the markers; reached =
    the theme's sale red (#e0201b, as in the pm-/fmx- styles). */
 
-/* (The Weglot language gate comes from snippets/tb-goal-line.liquid, setting "Language of the texts".) */
-
 .tb-goal {
   display: flex;
   align-items: center;
