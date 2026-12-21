@@ -2,14 +2,13 @@
   Editorial product gallery for sections/fmx-main-product.liquid (ported from tryscent.co). From 990px one large image
   with a counter, arrows and a thumbnail row; below 990 a swipe slider with a thumbnail column on the right.
   Images: the files in custom.fm_images followed by the first product image; without fm_images every product image.
-  Then, only on the template product.tsr-fm-utique-shower-gel, the shower gel marketing images: metaobject
-  shower_gel_marketing_images, entry english, field images; without that entry the two assets/shower-gel-*.jpg files.
-  On product.tsr-fm-utique-body-balm: metaobject body_balm_marketing_images, entry english; nothing extra without it.
-  On product.tsr-fm-utique-candle: metaobject candle_marketing_images, entry english. A candle without any photo of its
-  own shows assets/utique-candle-<scent>.jpg, matched on the product handle.
-  On product.tsr-fm-utique-massage-oil: metaobject massage_oil_marketing_images, entry english. Without that
-  entry, a product with at most one photo of its own also shows the assets/utique-massage-oil-*.jpg files (Relaxing Ritual
-  only; the product shot only when it has no photo at all).
+  The four UTIQUE body care templates (shower gel, body balm, candle, massage oil) show, in every market and language:
+  product image, scent notes image, benefits, highlight, comparison. The first two are the product's own images; the
+  other three are the assets/utique-<type>-*.jpg files. Filling the metaobject <type>_marketing_images, entry english,
+  field images, replaces those files. A product with 4 or more images of its own is taken as complete and gets no files.
+  Missing own images: a candle without any uses assets/utique-candle-<scent>.jpg, matched on the product handle; the
+  Relaxing Ritual massage oil uses its bundled product and scent notes images. The massage oil files say Relaxing Ritual,
+  so other massage oils only show their own images.
   The shared marketing_images entries are about perfume and are not used here.
   Swiper is loaded by layout/theme.liquid. Styles: assets/fmx-pdp.css.
 
@@ -20,37 +19,48 @@
   assign fm_images = product.metafields.custom.fm_images.value
   assign marketing_images = nil
   assign marketing_files = ''
-  if template.suffix == 'tsr-fm-utique-shower-gel'
-    assign marketing_images = shop.metaobjects['shower_gel_marketing_images']['english'].images.value
-    if marketing_images == blank
-      assign marketing_files = 'shower-gel-why-choose.jpg,shower-gel-fragrance-notes.jpg'
-    endif
-  elsif template.suffix == 'tsr-fm-utique-body-balm'
-    assign marketing_images = shop.metaobjects['body_balm_marketing_images']['english'].images.value
-  elsif template.suffix == 'tsr-fm-utique-massage-oil'
-    assign marketing_images = shop.metaobjects['massage_oil_marketing_images']['english'].images.value
-    assign own_images = product.images.size
-    if fm_images != blank
-      assign own_images = fm_images.size | plus: 1
-    endif
-    unless marketing_images != blank or own_images > 1 or product.handle contains 'firming'
-      assign marketing_files = 'utique-massage-oil-scent-notes.jpg,utique-massage-oil-benefits.jpg,utique-massage-oil-scent-on-skin.jpg,utique-massage-oil-comparison.jpg'
+  assign own_images = product.images.size
+  if fm_images != blank
+    assign own_images = fm_images.size | plus: 1
+  endif
+  case template.suffix
+    when 'tsr-fm-utique-shower-gel'
+      assign marketing_images = shop.metaobjects['shower_gel_marketing_images']['english'].images.value
+      assign marketing_files = 'utique-shower-gel-benefits.jpg,utique-shower-gel-highlight.jpg,utique-shower-gel-comparison.jpg'
+    when 'tsr-fm-utique-body-balm'
+      assign marketing_images = shop.metaobjects['body_balm_marketing_images']['english'].images.value
+      assign marketing_files = 'utique-body-balm-benefits.jpg,utique-body-balm-highlight.jpg,utique-body-balm-comparison.jpg'
+    when 'tsr-fm-utique-candle'
+      assign marketing_images = shop.metaobjects['candle_marketing_images']['english'].images.value
+      assign marketing_files = 'utique-candle-benefits.jpg,utique-candle-highlight.jpg,utique-candle-comparison.jpg'
+    when 'tsr-fm-utique-massage-oil'
+      assign marketing_images = shop.metaobjects['massage_oil_marketing_images']['english'].images.value
+      unless product.handle contains 'firming'
+        assign marketing_files = 'utique-massage-oil-benefits.jpg,utique-massage-oil-scent-on-skin.jpg,utique-massage-oil-comparison.jpg'
+      endunless
+  endcase
+  if marketing_images != blank or own_images > 3
+    assign marketing_files = ''
+  endif
+
+  assign own_files = ''
+  if template.suffix == 'tsr-fm-utique-candle' and own_images == 0
+    assign candle_scents = 'flamingo,violet-oud,gold,ruby,muffin,ambre-royal,bubble,sexy-cashmere,ambergris,malachite,midnight-drama,black' | split: ','
+    for scent in candle_scents
+      if product.handle contains scent
+        assign own_files = 'utique-candle-' | append: scent | append: '.jpg'
+        break
+      endif
+    endfor
+  elsif template.suffix == 'tsr-fm-utique-massage-oil' and own_images < 2
+    unless product.handle contains 'firming'
+      assign own_files = 'utique-massage-oil-scent-notes.jpg'
       if own_images == 0
-        assign marketing_files = 'utique-massage-oil-product.jpg,' | append: marketing_files
+        assign own_files = 'utique-massage-oil-product.jpg,utique-massage-oil-scent-notes.jpg'
       endif
     endunless
-  elsif template.suffix == 'tsr-fm-utique-candle'
-    assign marketing_images = shop.metaobjects['candle_marketing_images']['english'].images.value
-    if fm_images == blank and product.images.size == 0
-      assign candle_scents = 'flamingo,violet-oud,gold,ruby,muffin,ambre-royal,bubble,sexy-cashmere,ambergris,malachite,midnight-drama,black' | split: ','
-      for scent in candle_scents
-        if product.handle contains scent
-          assign marketing_files = 'utique-candle-' | append: scent | append: '.jpg'
-          break
-        endif
-      endfor
-    endif
   endif
+  assign own_files = own_files | split: ','
   assign marketing_files = marketing_files | split: ','
   assign own_limit = 50
   if fm_images != blank
@@ -66,6 +76,17 @@
   {%- for image in product.images limit: own_limit -%}
     {%- assign index = index | plus: 1 -%}
     {%- render 'fmx-media-gallery-image', image: image, alt: image.alt, product: product, index: index -%}
+  {%- endfor -%}
+  {%- for file in own_files -%}
+    {%- assign index = index | plus: 1 -%}
+    {%- assign file_alt = file | remove: '.jpg' | replace: '-', ' ' | capitalize -%}
+    <img
+      src="{{ file | asset_url }}"
+      alt="{{ file_alt | escape }}"
+      width="1254"
+      height="1254"
+      loading="lazy"
+      class="productSwiperImage swiper-slide">
   {%- endfor -%}
   {%- for image in marketing_images -%}
     {%- assign index = index | plus: 1 -%}
@@ -111,6 +132,15 @@
           {%- endfor -%}
           {%- for image in product.images limit: own_limit -%}
             {%- render 'fmx-media-gallery-image', image: image, alt: image.alt, product: product, thumb: true -%}
+          {%- endfor -%}
+          {%- for file in own_files -%}
+            <img
+              src="{{ file | asset_img_url: '200x200' }}"
+              alt=""
+              width="150"
+              height="150"
+              loading="lazy"
+              class="productThumbnail swiper-slide">
           {%- endfor -%}
           {%- for image in marketing_images -%}
             {%- render 'fmx-media-gallery-image', image: image, alt: image.alt, product: product, thumb: true -%}
