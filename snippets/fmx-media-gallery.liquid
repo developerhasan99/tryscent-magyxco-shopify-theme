@@ -7,6 +7,9 @@
   On product.tsr-fm-utique-body-balm: metaobject body_balm_marketing_images, entry english; nothing extra without it.
   On product.tsr-fm-utique-candle: metaobject candle_marketing_images, entry english. A candle without any photo of its
   own shows assets/utique-candle-<scent>.jpg, matched on the product handle.
+  On product.tsr-fm-utique-massage-oil: metaobject massage_oil_marketing_images, entry english. Without that
+  entry, a product with at most one photo of its own also shows the assets/utique-massage-oil-*.jpg files (Relaxing Ritual
+  only; the product shot only when it has no photo at all).
   The shared marketing_images entries are about perfume and are not used here.
   Swiper is loaded by layout/theme.liquid. Styles: assets/fmx-pdp.css.
 
@@ -24,6 +27,18 @@
     endif
   elsif template.suffix == 'tsr-fm-utique-body-balm'
     assign marketing_images = shop.metaobjects['body_balm_marketing_images']['english'].images.value
+  elsif template.suffix == 'tsr-fm-utique-massage-oil'
+    assign marketing_images = shop.metaobjects['massage_oil_marketing_images']['english'].images.value
+    assign own_images = product.images.size
+    if fm_images != blank
+      assign own_images = fm_images.size | plus: 1
+    endif
+    unless marketing_images != blank or own_images > 1 or product.handle contains 'firming'
+      assign marketing_files = 'utique-massage-oil-scent-notes.jpg,utique-massage-oil-benefits.jpg,utique-massage-oil-scent-on-skin.jpg,utique-massage-oil-comparison.jpg'
+      if own_images == 0
+        assign marketing_files = 'utique-massage-oil-product.jpg,' | append: marketing_files
+      endif
+    endunless
   elsif template.suffix == 'tsr-fm-utique-candle'
     assign marketing_images = shop.metaobjects['candle_marketing_images']['english'].images.value
     if fm_images == blank and product.images.size == 0
@@ -75,8 +90,8 @@
       <div class="swiper-wrapper">{{ slides }}</div>
     </div>
   </div>
-  {%- comment -%} The body balm and candle pages show the counter, arrows and thumbnail with one image too, as on tryscent.co. {%- endcomment -%}
-  {%- if index > 1 or index == 1 and template.suffix == 'tsr-fm-utique-body-balm' or index == 1 and template.suffix == 'tsr-fm-utique-candle' -%}
+  {%- comment -%} The body balm, candle and massage oil pages show the counter, arrows and thumbnail with one image too, as on tryscent.co. {%- endcomment -%}
+  {%- if index > 1 or index == 1 and template.suffix == 'tsr-fm-utique-body-balm' or index == 1 and template.suffix == 'tsr-fm-utique-candle' or index == 1 and template.suffix == 'tsr-fm-utique-massage-oil' -%}
     <div class="pm-gallery__bar">
       <span class="pm-gallery__count" aria-live="polite"><span data-fmx-current>1</span> / {{ index }}</span>
       <div class="pm-gallery__arrows">
