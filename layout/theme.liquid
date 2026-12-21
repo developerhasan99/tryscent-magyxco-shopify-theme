@@ -466,6 +466,7 @@ body {
 
     {% comment %} Load Swiper Assets {% endcomment %}
     {{ 'mgx-swiper-11.2.10.min.css' | asset_url | stylesheet_tag }}
+    {%- if template.name == 'product' -%}<link rel="preload" href="{{ 'fuel06-plus-jakarta-sans.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>{%- endif -%}
     <script defer src="{{ 'mgx-swiper-11.2.10.min.js' | asset_url }}"></script>
 
     <script>
