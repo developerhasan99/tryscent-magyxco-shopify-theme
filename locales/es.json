@@ -641,11 +641,74 @@
   },
   "bundle": {
     "filter_men": "Hombre",
-    "filter_women": "Mujer"
+    "filter_women": "Mujer",
+    "filter_all": "Todo",
+    "filter_new_arrivals": "Novedades",
+    "upgrade_cta": "Pasa a {{ size }} ML por {{ price }} más.",
+    "free_bottle": "Frasco gratis",
+    "choose_your_perfume": "Elige tu aroma",
+    "select_more": "Elige {{ count }} más",
+    "shop_now": "Comprar ahora",
+    "your_bundle_is_ready": "¡TU PAQUETE ESTÁ LISTO! 👑",
+    "add_more_scent": "AÑADE {{ count }} AROMA MÁS",
+    "add_more_scents": "AÑADE {{ count }} AROMAS MÁS",
+    "add_more_prefix": "Elige ",
+    "add_more_suffix_singular": " aroma más",
+    "add_more_suffix_plural": " aromas más",
+    "top_sellers": "Los más vendidos",
+    "top_sellers_men": "Más vendidos para hombre",
+    "top_sellers_women": "Más vendidos para mujer",
+    "redirecting_to_checkout": "Redirigiendo al pago…",
+    "inspired_by": "Inspirado en:",
+    "price_per_bottle": "Sale a solo {{ price }} por frasco",
+    "tsr_offer_save": "Ahorra {{ percent }} %",
+    "tsr_offer_heading": "Nuestra mejor oferta: ¡arma tu propio paquete!",
+    "tsr_offer_price_prefix": "Solo",
+    "tsr_offer_price_suffix": "por frasco"
   },
   "premium": {
     "card": {
-      "new": "Nuevo"
+      "new": "Nuevo",
+      "inspired_by": "Inspirado en {{ name }}"
+    },
+    "designer": {
+      "label": "Precio de diseñador",
+      "sum_designer": "Valor de diseñador",
+      "sum_save_fm": "Ahorra con MAGYX",
+      "sum_fm_value": "Valor MAGYX",
+      "sum_save_bundle": "Ahorras con el paquete"
+    },
+    "general": {
+      "next": "Siguiente",
+      "previous": "Anterior",
+      "rating_aria": "Calificado con {{ rating }} de 5",
+      "shop_now": "Comprar ahora"
+    },
+    "pdp": {
+      "add_product": "Añadir {{ name }}",
+      "payment_methods": "Métodos de pago",
+      "remove_product": "Quitar {{ name }}"
+    },
+    "tabs": {
+      "empty": "Aún no hay productos en esta pestaña.",
+      "pick_collection": "Elige una colección para esta pestaña."
+    }
+  },
+  "aaroma": {
+    "timer": {
+      "ends_in": "Termina en",
+      "days": "Días",
+      "hours": "Hrs",
+      "minutes": "Min",
+      "seconds": "Seg"
+    }
+  },
+  "timebar": {
+    "countdown": {
+      "days": "Días",
+      "hours": "Horas",
+      "minutes": "Minutos",
+      "seconds": "Segundos"
     }
   }
 }
