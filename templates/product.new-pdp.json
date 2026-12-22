@@ -1,0 +1,83 @@
+{
+  "sections": {
+    "main": {
+      "type": "mgx-pdp",
+      "blocks": {
+        "survey": {
+          "type": "survey"
+        },
+        "trustpilot": {
+          "type": "trustpilot"
+        },
+        "faq": {
+          "type": "faq"
+        },
+        "jump_links": {
+          "type": "jump_links"
+        },
+        "videos": {
+          "type": "videos"
+        },
+        "back_to_offer": {
+          "type": "back_to_offer"
+        },
+        "compare": {
+          "type": "compare"
+        },
+        "notes": {
+          "type": "notes"
+        },
+        "unfolds": {
+          "type": "unfolds"
+        },
+        "formula": {
+          "type": "formula"
+        },
+        "wear": {
+          "type": "wear"
+        },
+        "back_to_offer_2": {
+          "type": "back_to_offer"
+        },
+        "trustpilot_row": {
+          "type": "trustpilot_row"
+        },
+        "promise": {
+          "type": "promise"
+        },
+        "reviews": {
+          "type": "reviews"
+        },
+        "more": {
+          "type": "more"
+        },
+        "featured": {
+          "type": "featured"
+        }
+      },
+      "block_order": [
+        "survey",
+        "trustpilot",
+        "faq",
+        "jump_links",
+        "videos",
+        "back_to_offer",
+        "compare",
+        "notes",
+        "unfolds",
+        "formula",
+        "wear",
+        "back_to_offer_2",
+        "trustpilot_row",
+        "promise",
+        "reviews",
+        "more",
+        "featured"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
