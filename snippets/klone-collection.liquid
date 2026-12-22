@@ -93,7 +93,7 @@
         </div>
       </div>
       <p class="my-0 text-base text-left">
-        You save {{ chosen_variant.price | money }}
+        {% if request.locale.iso_code == 'es' %}Ahorras{% elsif request.locale.iso_code == 'fr' %}Vous économisez{% else %}You save{% endif %} {{ chosen_variant.price | money }}
       </p>
       <div x-show="$store.bundle.package === 'buy_3_get_1_free'" class="space-y-1">
         <template x-for="(variant, index) in $store.bundle.variants.buy_3_get_1_free" :key="index">
@@ -138,7 +138,7 @@
           </div>
         </div>
         <p class="my-0 text-base text-left">
-          You save {{ chosen_variant.price | times: 2 | money }}
+          {% if request.locale.iso_code == 'es' %}Ahorras{% elsif request.locale.iso_code == 'fr' %}Vous économisez{% else %}You save{% endif %} {{ chosen_variant.price | times: 2 | money }}
         </p>
         <div x-show="$store.bundle.package === 'buy_4_get_2_free'" class="space-y-1">
           <template x-for="(variant, index) in $store.bundle.variants.buy_4_get_2_free" :key="index">

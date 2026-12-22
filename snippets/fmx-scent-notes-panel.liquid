@@ -27,7 +27,7 @@
                 <rect x="4" y="7" width="12" height="18" rx="2"></rect>
             </svg>
             <div class="min-w-0">
-                <p class="text-sm m-0"><strong class="font-bold">Top notes:</strong> {{ product.metafields.custom.top_notes.value.heading }}</p>
+                <p class="text-sm m-0"><strong class="font-bold">{% if request.locale.iso_code == 'es' %}Notas de salida:{% elsif request.locale.iso_code == 'fr' %}Notes de tête :{% else %}Top notes:{% endif %}</strong> {{ product.metafields.custom.top_notes.value.heading }}</p>
                 <p class="text-sm text-gray-700 m-0">{{ product.metafields.custom.top_notes.value.description | metafield_text }}</p>
             </div>
             </div>
@@ -53,7 +53,7 @@
                 <rect x="4" y="7" width="12" height="18" rx="2" fill="currentColor" fill-opacity="0.35"></rect>
             </svg>
             <div class="min-w-0">
-                <p class="text-sm m-0"><strong class="font-bold">Base notes:</strong> {{ product.metafields.custom.base_notes.value.heading }}</p>
+                <p class="text-sm m-0"><strong class="font-bold">{% if request.locale.iso_code == 'es' %}Notas de fondo:{% elsif request.locale.iso_code == 'fr' %}Notes de fond :{% else %}Base notes:{% endif %}</strong> {{ product.metafields.custom.base_notes.value.heading }}</p>
                 <p class="text-sm text-gray-700 m-0">{{ product.metafields.custom.base_notes.value.description | metafield_text }}</p>
             </div>
             </div>

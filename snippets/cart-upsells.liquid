@@ -16,7 +16,7 @@
 {%- if upsell_collection and upsell_collection.all_products.size > 0 -%}
   <div class="mgx-cart-upsells">
     <div class="mgx-cart-upsells__head">
-      <div class="h3 mgx-cart-upsells__heading">Pair it with</div>
+      <div class="h3 mgx-cart-upsells__heading">{% if request.locale.iso_code == 'es' %}Combínalo con{% elsif request.locale.iso_code == 'fr' %}Jumelez-le avec{% else %}Pair it with{% endif %}</div>
       <div class="mgx-cart-upsells__nav">
         <button type="button" class="mgx-cart-upsells__arrow" data-mgx-upsell-dir="-1" aria-label="Previous" disabled>
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
@@ -88,7 +88,7 @@
               {%- if product.has_only_default_variant -%}
                 <input type="hidden" name="id" value="{{ upsell_variant.id }}">
               {%- else -%}
-                <label class="visually-hidden" for="{{ product_form_id }}-id">Select variant</label>
+                <label class="visually-hidden" for="{{ product_form_id }}-id">{% if request.locale.iso_code == 'es' %}Seleccionar variante{% elsif request.locale.iso_code == 'fr' %}Sélectionner une variante{% else %}Select variant{% endif %}</label>
                 <select
                   id="{{ product_form_id }}-id"
                   name="id"

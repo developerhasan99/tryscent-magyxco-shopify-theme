@@ -10,7 +10,7 @@
       <div style="font-size:22px;font-weight:800;line-height:1.15;color:#184031">Buy 2 Get 1 Free</div>
       <div style="font-size:14px;color:#334155;margin-top:6px;line-height:1.35">Pick any 3 scents for <strong style="color:#111">{{ p3b.price | money }}</strong> <span style="text-decoration:line-through;color:#6b7280">{{ pk_single | times: 3 | money }}</span></div>
       <div style="font-size:14px;color:#334155;margin-top:2px">Only <strong style="color:#111">{{ p3b.price | divided_by: 3 | money }}</strong> per bottle</div>
-      <div style="font-size:15px;font-weight:700;color:#c8102e;margin-top:6px">You save {{ pk_save | money }}</div>
+      <div style="font-size:15px;font-weight:700;color:#c8102e;margin-top:6px">{% if request.locale.iso_code == 'es' %}Ahorras{% elsif request.locale.iso_code == 'fr' %}Vous économisez{% else %}You save{% endif %} {{ pk_save | money }}</div>
       <div class="mgx-b2g1-guar" style="display:flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:#184031;margin-top:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#184031" stroke-width="2.2" style="flex:0 0 16px" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>60-day money-back guarantee</span></div>
     </div>
   </a>
@@ -34,7 +34,7 @@
   {%- assign pk1_three = pk1_price | times: 3 -%}{%- assign pk1_save = pk1_three | minus: product.price -%}
   {%- if pk1_save > 0 -%}
   <div class="mgx-3pk-save" style="margin:10px 0 4px;padding:12px 14px;border-radius:10px;background:#F2F8F4;color:#184031;font-size:15px;line-height:1.4">
-    <strong>You save {{ pk1_save | money }}</strong> vs buying 3 singles (<s>{{ pk1_three | money }}</s>). <a href="{{ pk1.url }}" style="color:#184031;text-decoration:underline">Just want one bottle? {{ pk1_price | money }}</a>
+    <strong>{% if request.locale.iso_code == 'es' %}Ahorras{% elsif request.locale.iso_code == 'fr' %}Vous économisez{% else %}You save{% endif %} {{ pk1_save | money }}</strong> {% if request.locale.iso_code == 'es' %}frente a comprar 3 individuales{% elsif request.locale.iso_code == 'fr' %}par rapport à 3 flacons à l’unité{% else %}vs buying 3 singles{% endif %} (<s>{{ pk1_three | money }}</s>). <a href="{{ pk1.url }}" style="color:#184031;text-decoration:underline">Just want one bottle? {{ pk1_price | money }}</a>
   </div>
   {%- endif -%}
 {%- endif -%}{%- endif -%}

@@ -54,7 +54,7 @@
         <div class="bg-white p-4 rounded-lg grid grid-cols-3 gap-4 !mb-3">
           <div>
             <h3 class="m-0 tracking-normal font-semibold">
-              Top notes
+              {% if request.locale.iso_code == 'es' %}Notas de salida{% elsif request.locale.iso_code == 'fr' %}Notes de tête{% else %}Top notes{% endif %}
             </h3>
           </div>
           <div class="col-span-2">
@@ -76,7 +76,7 @@
         <div class="bg-white p-4 rounded-lg grid grid-cols-3 gap-4 !mb-0">
           <div>
             <h3 class="m-0 tracking-normal font-semibold">
-              Base notes
+              {% if request.locale.iso_code == 'es' %}Notas de fondo{% elsif request.locale.iso_code == 'fr' %}Notes de fond{% else %}Base notes{% endif %}
             </h3>
           </div>
           <div class="col-span-2">

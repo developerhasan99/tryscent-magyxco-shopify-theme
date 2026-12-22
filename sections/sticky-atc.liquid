@@ -466,7 +466,7 @@
           
           <!-- Variant Selector -->
           {% unless product.has_only_default_variant %}
-            <select class="satc-variant-select sticky_atc_variant_selector" name="id" aria-label="Select variant">
+            <select class="satc-variant-select sticky_atc_variant_selector" name="id" aria-label="{% if request.locale.iso_code == 'es' %}Seleccionar variante{% elsif request.locale.iso_code == 'fr' %}Sélectionner une variante{% else %}Select variant{% endif %}">
               {% for variant in product.variants %}
                 {% assign variant_image = variant.image | default: product.featured_image %}
                 <option

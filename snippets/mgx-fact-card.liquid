@@ -203,11 +203,11 @@
   <tbody>
     {%- if fc_insp != blank -%}<tr><th scope="row">Inspired by</th><td>{{ fc_insp }}</td></tr>{%- endif -%}
     <tr><th scope="row">Size and strength</th><td>{% if p.tags contains 'Intense' %}{{ fc_size }}, {{ fc_pcts }} Eau de Parfum{% else %}{{ fc_size }} Eau de Parfum, {{ fc_pcts }} perfume oil{% endif %}</td></tr>
-    {%- if fc_insp != blank -%}<tr><th scope="row">Scent similarity</th><td>95%</td></tr>{%- endif -%}
+    {%- if fc_insp != blank -%}<tr><th scope="row">{% if request.locale.iso_code == 'es' %}Similitud del aroma{% elsif request.locale.iso_code == 'fr' %}Similarité olfactive{% else %}Scent similarity{% endif %}</th><td>95%</td></tr>{%- endif -%}
     <tr><th scope="row">Price</th><td>{{ fc_price }}</td></tr>
-    {%- if fc_top != blank -%}<tr><th scope="row">Top notes</th><td>{{ fc_top }}</td></tr>{%- endif -%}
-    {%- if fc_heart != blank -%}<tr><th scope="row">Heart notes</th><td>{{ fc_heart }}</td></tr>{%- endif -%}
-    {%- if fc_base != blank -%}<tr><th scope="row">Base notes</th><td>{{ fc_base }}</td></tr>{%- endif -%}
+    {%- if fc_top != blank -%}<tr><th scope="row">{% if request.locale.iso_code == 'es' %}Notas de salida{% elsif request.locale.iso_code == 'fr' %}Notes de tête{% else %}Top notes{% endif %}</th><td>{{ fc_top }}</td></tr>{%- endif -%}
+    {%- if fc_heart != blank -%}<tr><th scope="row">{% if request.locale.iso_code == 'es' %}Notas de corazón{% elsif request.locale.iso_code == 'fr' %}Notes de cœur{% else %}Heart notes{% endif %}</th><td>{{ fc_heart }}</td></tr>{%- endif -%}
+    {%- if fc_base != blank -%}<tr><th scope="row">{% if request.locale.iso_code == 'es' %}Notas de fondo{% elsif request.locale.iso_code == 'fr' %}Notes de fond{% else %}Base notes{% endif %}</th><td>{{ fc_base }}</td></tr>{%- endif -%}
     <tr><th scope="row">Made</th><td>In the EU, vegan</td></tr>
     <tr><th scope="row">Guarantee and shipping</th><td>60-day money-back, processed in 1 day, delivered in 2–4 days</td></tr>
     {%- if fc_show_cmp -%}

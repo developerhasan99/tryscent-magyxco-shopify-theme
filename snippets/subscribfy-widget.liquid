@@ -249,7 +249,7 @@
               </div>
 
               <div class="exm-row rowEnd">
-                <div class="col col-title">You save:</div>
+                <div class="col col-title">{% if request.locale.iso_code == 'es' %}Ahorras:{% elsif request.locale.iso_code == 'fr' %}Vous économisez :{% else %}You save:{% endif %}</div>
                 <div class="col col-member {% if data-exison-type1-cart != blank %} exm_active {% endif %}">
                   <div class="rectangle-white one--">{{ exm_tier_value }}%</div>
                 </div>
