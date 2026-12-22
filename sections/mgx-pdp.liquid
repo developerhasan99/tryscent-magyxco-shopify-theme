@@ -83,9 +83,11 @@
       break
     endif
   endfor
-  assign keep = 100 | minus: pct
-  assign p3 = cur.price | times: 3 | times: keep | divided_by: 100.0 | round
-  assign p5 = cur.price | times: 5 | times: keep | divided_by: 100.0 | round
+  # Shopify rounds the discount down to a whole cent on every bottle
+  assign off1 = cur.price | times: pct | divided_by: 100
+  assign sale = cur.price | minus: off1
+  assign p3 = sale | times: 3
+  assign p5 = sale | times: 5
   assign back_txt = '3 for ' | append: '<span data-t="p3">' | append: '3P</span> · 5 for <span data-t="p5">5P</span>'
   assign p3m = p3 | money
   assign p5m = p5 | money
@@ -239,7 +241,7 @@
               assign full = cur.price | times: n
               assign now = full
               if n > 1
-                assign now = full | times: keep | divided_by: 100.0 | round
+                assign now = sale | times: n
               endif
               assign each = now | divided_by: n
               assign off = full | minus: now
@@ -301,8 +303,9 @@
           {%- if top != blank -%}
             <details><summary>What does {{ name | escape }} smell like?</summary><p>{% if m.scent_family.value != blank %}It sits in the {{ m.scent_family.value | escape }} family and is {{ made_for }}. {% endif %}It opens with {{ top | escape }}, moves into a heart of {{ heart | escape }}, and dries down to {{ base_n | escape }}. The notes section on this page shows each one, in the order you will meet them on skin.</p></details>
           {%- endif -%}
-          {%- assign s3 = std.price | times: 3 | times: keep | divided_by: 100.0 | round -%}
-          {%- assign s5 = std.price | times: 5 | times: keep | divided_by: 100.0 | round -%}
+          {%- assign s_off = std.price | times: pct | divided_by: 100 -%}
+          {%- assign s3 = std.price | minus: s_off | times: 3 -%}
+          {%- assign s5 = std.price | minus: s_off | times: 5 -%}
           <details><summary>How much does {{ h1 | escape }} cost, and what do sets cost?</summary><p>One Standard 50 mL bottle is {{ std.price | money }}.{% if pct > 0 %} Buy 2 bottles or more and {{ pct }}% comes off in your cart: any 3 Standard bottles are {{ s3 | money }} and any 5 are {{ s5 | money }}, in any mix of scents.{% endif %}{% if int != blank %} Intense is {{ int.price | money }} as a single bottle.{% endif %}{% if orig_cents > 0 %} For comparison, the designer price we have on file for the original is {{ orig_cents | money_without_trailing_zeros }}. Retailers’ prices vary.{% endif %}</p></details>
           <details><summary>What is the difference between Standard and Intense?</summary><p>Standard is our core strength at 20% perfume oil, as stated by MAGYX. Intense is the stronger version at 30%{% if int != blank and int.price > std.price %}, for +{{ int.price | minus: std.price | money }} on a single bottle{% endif %}.{% if int == blank %} {{ h1 | escape }} is available in Standard.{% endif %}</p></details>
           <details><summary>How long does it last?</summary><p>MAGYX states 12+ hours of longevity. That is a brand-reported figure and has not been independently tested. How long any perfume lasts depends on your skin, the weather and how many sprays you use, and the buyer comments on this page describe individual wear. If it does not last the way you hoped, the 60-day guarantee applies.</p></details>

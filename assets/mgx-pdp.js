@@ -28,12 +28,13 @@
       return f[1] + String(Math.floor(c / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, f[2]) + f[3] + String(c % 100).padStart(2, '0') + f[4];
     }
     var unit = function (s) { return (s[S.k] || s.std).price; };
-    var after = function (sum, count) { return count > 1 ? Math.round(sum * (100 - D.pct) / 100) : sum; };
+    /* Shopify rounds the discount down to a whole cent on every bottle */
+    var sale = function (c) { return c - Math.floor(c * D.pct / 100); };
     var picks = function () { return S.picks[S.k].slice(0, S.n); };
     /* unfilled places count at this scent's price */
-    function setFull(n) {
+    function setTotal(n, full) {
       var l = S.picks[S.k].slice(0, n), sum = 0;
-      for (var i = 0; i < n; i++) sum += unit(l[i] || D.scent);
+      for (var i = 0; i < n; i++) { var c = unit(l[i] || D.scent); sum += full ? c : sale(c); }
       return sum;
     }
     function text(key, v) { $$('[data-t="' + key + '"]').forEach(function (e) { if (e.textContent !== String(v)) e.textContent = v; }); }
@@ -53,7 +54,7 @@
         text('buys', buys + (buys > 1 ? ' bottles' : ' bottle'));
       }
       [3, 5].forEach(function (n) {
-        var full = setFull(n), now = after(full, n);
+        var full = setTotal(n, true), now = setTotal(n);
         text('p' + n, money(now));
         text('each' + n, money(Math.floor(now / n)));
         text('save' + n, money(full - now));
@@ -78,7 +79,7 @@
       }
       text('qty', S.qty);
       text('cta', S.n === 1 ? 'Add to cart' : left ? 'Choose ' + left + ' more scent' + (left > 1 ? 's' : '') : 'Add ' + S.n + ' to cart');
-      text('total', money(S.n === 1 ? after(one * S.qty, S.qty) : after(setFull(S.n), S.n)));
+      text('total', money(S.n === 1 ? (S.qty > 1 ? sale(one) : one) * S.qty : setTotal(S.n)));
       stick();
     }
 
@@ -126,7 +127,7 @@
       count();
     }
     function count() {
-      var l = picks(), rem = S.n - l.length, p = money(after(setFull(S.n), S.n));
+      var l = picks(), rem = S.n - l.length, p = money(setTotal(S.n));
       var put = function (k, v) { $$('#mp-pcd [data-l="' + k + '"]').forEach(function (e) { e.textContent = v; }); };
       put('p', p); put('c', l.length + ' of ' + S.n + ' chosen'); put('r', rem ? rem + ' remaining' : 'set complete');
       put('d', rem ? 'Done · ' + rem + ' more to choose' : 'Done · ' + S.n + ' chosen');
