@@ -35,6 +35,9 @@
     {%- if routes.root_url == '/' %}
     <link rel="alternate" hreflang="es-US" href="{{ es_root }}">
     {%- endif -%}
+    {%- elsif template.name == 'article' and routes.root_url != '/' -%}
+    {%- comment -%} DUPE-CONSOLIDATE-1 (22 Dec): market-folder copies of blog articles = canonical to the root article, no hreflang (cross-market duplicate content) {%- endcomment -%}
+    <link rel="canonical" href="{{ shop.url }}{{ article.url | remove_first: routes.root_url }}">
     {%- else %}
     <link rel="canonical" href="{{ canonical_url }}">
     {%- render 'mgx-hreflang' -%}
