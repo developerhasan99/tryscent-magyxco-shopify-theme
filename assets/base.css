@@ -2887,6 +2887,21 @@ details[open] > .header__menu-item .icon-caret {
   right: 0.8rem;
 }
 
+/* Desktop top row only: 5px sides instead of 12px, so eight links fit one row. Arrow keeps its 9px gap. */
+.header__inline-menu > .list-menu--inline > li > .header__menu-item {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+.header__inline-menu > .list-menu--inline > li > header-menu > details > summary.header__menu-item {
+  padding-left: 0.5rem;
+  padding-right: 2.4rem;
+}
+
+.header__inline-menu > .list-menu--inline > li > header-menu > details > summary.header__menu-item .icon-caret {
+  right: 0.5rem;
+}
+
 .header__submenu .icon-caret {
   flex-shrink: 0;
   margin-left: 1rem;
