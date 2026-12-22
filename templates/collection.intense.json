@@ -1,0 +1,151 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intense_hero": {
+      "type": "utique-line-hero",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "12+ hours on skin",
+            "text": "As a 30% Eau de Parfum, the scent lasts to the end of the day."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "Clean-label ingredients",
+            "text": "Vegan, cruelty-free and made in the EU to IFRA standards."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "No phthalates",
+            "text": "No parabens either, in any Intense scent."
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "title": "Made to bond with skin",
+            "text": "The MagyX formula helps the scent bond to your skin and stay put."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ],
+      "custom_css": [
+        ".utq-hero .utq-hero__note {margin-top: 22px;}"
+      ],
+      "settings": {
+        "eyebrow": "MagyX Intense",
+        "heading": "Longest lasting Eau de Parfum on the market.",
+        "subheading": "Without overwhelming aura.",
+        "text": "<p>Most designer perfumes or other brands hold 10 to 15% perfume oil (EDT). Intense is a 30% Eau de Parfum, with more depth and a stronger projection, without overwhelming aura.</p>",
+        "button_label": "",
+        "note": "60-day money-back guarantee",
+        "image": "",
+        "background_color": "",
+        "accent_color": "#121212",
+        "text_color": "#121212",
+        "button_text_color": "#ffffff",
+        "note_opacity": 70
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "blocks": {
+        "fuel05_ugc_video_inHnJ6": {
+          "type": "fuel05_ugc_video",
+          "settings": {
+            "position": 10,
+            "device": "both",
+            "video": "shopify://files/videos/magyx_co_english_only_BeaK_SmelLikeGood_b94edd9a.mov",
+            "video_url": ""
+          }
+        },
+        "fuel05_ugc_video_J7NQC9": {
+          "type": "fuel05_ugc_video",
+          "settings": {
+            "position": 8,
+            "device": "both",
+            "video": "shopify://files/videos/magyx_co_english_only_AllieK_SmelLikeRoug_8c343931.mov",
+            "video_url": ""
+          }
+        },
+        "fuel05_ugc_video_tcWegf": {
+          "type": "fuel05_ugc_video",
+          "settings": {
+            "position": 4,
+            "device": "both",
+            "video": "shopify://files/videos/magyx_co_english_only_MollyS_SmelLikePara_ab77c266.mov",
+            "video_url": ""
+          }
+        },
+        "fuel05_ugc_video_7fLa6X": {
+          "type": "fuel05_ugc_video",
+          "settings": {
+            "position": 2,
+            "device": "both",
+            "video": "shopify://files/videos/magyx_co_english_only_CecilieT_SmelLikeGood_e40e48e7.mov",
+            "video_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "fuel05_ugc_video_inHnJ6",
+        "fuel05_ugc_video_J7NQC9",
+        "fuel05_ugc_video_tcWegf",
+        "fuel05_ugc_video_7fLa6X"
+      ],
+      "settings": {
+        "products_per_page": 16,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-2",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": true,
+        "quick_add": "none",
+        "enable_filtering": true,
+        "filter_type": "horizontal",
+        "enable_sorting": true,
+        "enable_search": true,
+        "search_placeholder": "Search by brand, scent or number",
+        "search_results_text": "[count] results for “[query]”",
+        "search_result_text": "1 result for “[query]”",
+        "search_empty_text": "No match for “[query]”. Try the brand or the name of the original.",
+        "search_loading_text": "Searching all scents…",
+        "search_clear_label": "Clear search",
+        "padding_top": 36,
+        "padding_bottom": 40
+      }
+    },
+    "intense_description": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"page-width rte\">{{ collection.description }}</div>"
+      }
+    }
+  },
+  "order": [
+    "intense_hero",
+    "product-grid",
+    "intense_description"
+  ]
+}
