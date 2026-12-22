@@ -44,7 +44,11 @@
   assign no = ''
   assign h1 = base.title
   if base.title contains 'No. '
+    # "No. 5 Dupe: MAGYX No. 077 – Inspired by Chanel No. 5" is 077
     assign no = base.title | split: 'No. ' | last | split: ' ' | first
+    if base.title contains 'MAGYX No. '
+      assign no = base.title | split: 'MAGYX No. ' | last | split: ' ' | first
+    endif
     assign h1 = 'No. ' | append: no
   endif
   assign name = 'MAGYX ' | append: h1
@@ -415,6 +419,9 @@
                 {%- liquid
                   assign shown = shown | plus: 1
                   assign pn = p.title | split: 'No. ' | last | split: ' ' | first
+                  if p.title contains 'MAGYX No. '
+                    assign pn = p.title | split: 'MAGYX No. ' | last | split: ' ' | first
+                  endif
                   assign po = p.metafields.custom.inspired_by_scent.value | default: p.metafields.custom.inspiration.value.name.value
                   assign pv = p.selected_or_first_available_variant
                 -%}

@@ -22,5 +22,8 @@
     endfor
   endif
   assign no = product.title | split: 'No. ' | last | split: ' ' | first
+  if product.title contains 'MAGYX No. '
+    assign no = product.title | split: 'MAGYX No. ' | last | split: ' ' | first
+  endif
 -%}
 {"no":{{ no | json }},"orig":{{ product.metafields.custom.inspired_by_scent.value | default: product.metafields.custom.inspiration.value.name.value | json }},"g":{{ product.metafields.custom.target_gender.value | json }},"img":{{ product.featured_image | image_url: width: 160 | json }},"std":{"id":{{ std.id }},"price":{{ std.price }}},"int":{% if int != blank %}{"id":{{ int.id }},"price":{{ int.price }},"img":{{ pair.featured_image | image_url: width: 160 | json }}}{% else %}null{% endif %}}

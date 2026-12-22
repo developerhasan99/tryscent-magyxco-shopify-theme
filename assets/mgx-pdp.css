@@ -898,7 +898,10 @@
 #MgxPdp#MgxPdp#MgxPdp [hidden]{display:none}
 #MgxPdp .mp-scrim,#MgxPdp .mp-vmodal,#MgxPdp .mp-stick{position:fixed}
 #MgxPdp .mp-drawer{position:fixed;z-index:10001}
-#MgxPdp .mp-scrim{z-index:10000}
+/* display: the theme hides empty divs */
+#MgxPdp .mp-scrim{z-index:10000;display:block}
+#MgxPdp .mp-drawer.mp-pick .mp-db{padding-bottom:0}
+#MgxPdp .mp-bp-f{padding-bottom:14px}
 #MgxPdp .mp-vmodal{z-index:10001}
 #MgxPdp .mp-crumbs a{color:var(--mute);text-decoration:none}
 #MgxPdp .mp-crumbs a:hover{text-decoration:underline}
