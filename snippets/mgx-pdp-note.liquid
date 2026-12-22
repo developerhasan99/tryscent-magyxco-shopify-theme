@@ -14,6 +14,8 @@
 <li class="mp-nt">
   {%- if file contains '.svg' -%}
     <img src="{{ file | file_url }}" alt="" width="80" height="80" loading="lazy">
+  {%- elsif file contains '.webp' -%}
+    <img src="{{ file | file_url | append: '&width=160' }}" alt="" width="80" height="80" loading="lazy">
   {%- elsif file != blank -%}
     <img src="{{ file | file_img_url: '160x160' }}" alt="" width="80" height="80" loading="lazy">
   {%- else -%}

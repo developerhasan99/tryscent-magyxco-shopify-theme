@@ -42,13 +42,15 @@
       var int = S.k === 'int', one = unit(D.scent), left = S.n - picks().length;
       text('intense', int ? ' Intense' : '');
       text('oil', int ? 30 : 20);
-      text('strength', int ? 'Intense' : 'Standard');
+      text('strength', (int ? 'Intense' : 'Standard') + ', 50 mL');
+      text('oilrow', (int ? 30 : 20) + '% perfume oil, sourced from France');
       text('p1', money(one));
       text('sub1', int ? 'Intense' : 'Standard');
       if (D.orig > one) {
-        text('less', 100 - Math.ceil(one * 100 / D.orig));
-        text('buys', Math.floor(D.orig / one));
-        text('buyss', Math.floor(D.orig / one) > 1 ? 's' : '');
+        var less = 100 - Math.ceil(one * 100 / D.orig), buys = Math.floor(D.orig / one);
+        text('less', less);
+        text('lesspct', less + '% less');
+        text('buys', buys + (buys > 1 ? ' bottles' : ' bottle'));
       }
       [3, 5].forEach(function (n) {
         var full = setFull(n), now = after(full, n);
@@ -279,8 +281,8 @@
         el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true });
       }
     });
-    /* capture: the theme must not submit this form a second time */
-    root.addEventListener('submit', function (e) { if (e.target.id === 'mgx-pdp-form') { e.preventDefault(); e.stopPropagation(); cta(); } }, true);
+    /* capture: the theme must not submit this form a second time. getAttribute, because form.id is the hidden "id" field */
+    root.addEventListener('submit', function (e) { if (e.target.getAttribute('id') === 'mgx-pdp-form') { e.preventDefault(); e.stopPropagation(); cta(); } }, true);
     document.addEventListener('keydown', function (e) {
       if (!$('.mp-scrim.mp-on')) return;
       if (e.key === 'Escape') return close();

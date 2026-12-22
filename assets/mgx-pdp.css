@@ -80,7 +80,7 @@
 .mgxp .mp-grid{grid-template-columns: 1fr 1fr;gap: 24px 12px}
 .mgxp .mp-card h4{font-size: 21px}
 .mgxp .mp-crumbs{padding-left: 20px;padding-right: 20px}
-.mgxp .mp-pdp{grid-template-columns: 1fr;gap: 28px;padding: 12px 20px 0px}
+.mgxp .mp-pdp{grid-template-columns: minmax(0px, 1fr);gap: 28px;padding: 12px 20px 0px}
 .mgxp .mp-gal{position: static;margin: 0px -20px}
 .mgxp .mp-pdp-sec{padding: 48px 20px 0px}
 .mgxp .mp-stick{display: flex;position: absolute;left: 0px;right: 0px;bottom: 0px;z-index: 40;background: var(--paper);border-top: 1px solid var(--ink);padding: 10px 14px;gap: 12px;align-items: center}
@@ -157,8 +157,8 @@
 .mgxp li.mp-ugc{flex-basis: 150px}
 .mgxp .mp-crumbs{padding-left: 20px;padding-right: 20px}
 .mgxp .mp-chip{white-space: nowrap}
-.mgxp .mp-pdp{grid-template-columns: 1fr;gap: 22px;padding: 8px 0px 0px}
-.mgxp .mp-gal{position: static;grid-template-columns: 1fr;gap: 10px}
+.mgxp .mp-pdp{grid-template-columns: minmax(0px, 1fr);gap: 22px;padding: 8px 0px 0px}
+.mgxp .mp-gal{position: static;grid-template-columns: minmax(0px, 1fr);gap: 10px}
 .mgxp .mp-gstage{grid-column: 1}
 .mgxp .mp-gnav{display: none}
 .mgxp .mp-thumbs{grid-area: 2 / 1;flex-direction: row;padding: 0px 20px;overflow-x: auto;gap: 8px}
@@ -903,6 +903,7 @@
 #MgxPdp .mp-crumbs a{color:var(--mute);text-decoration:none}
 #MgxPdp .mp-crumbs a:hover{text-decoration:underline}
 #MgxPdp .mp-card a.mp-ph-img{display:block;text-decoration:none}
+#MgxPdp .mp-tri{grid-template-columns: none;grid-auto-flow: column;grid-auto-columns: minmax(0px, 1fr)}
 #MgxPdp .mp-err{color:var(--sale);font-size:14px;margin:8px 0 0}
 #MgxPdp .mp-buy form{margin:0}
 #MgxPdp [aria-busy]{opacity:.6}
