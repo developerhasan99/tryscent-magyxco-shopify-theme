@@ -3925,12 +3925,77 @@
     }
   },
   "bundle": {
-    "filter_men": "Homme",
-    "filter_women": "Femme"
+    "filter_men": "Hommes",
+    "filter_women": "Femmes",
+    "filter_all": "Tout",
+    "filter_new_arrivals": "Nouveautés",
+    "upgrade_cta": "Passez à {{ size }} ml pour {{ price }} de plus.",
+    "free_bottle": "Bouteille gratuite",
+    "choose_your_perfume": "Choisissez votre parfum",
+    "select_more": "Choisissez {{ count }} de plus",
+    "shop_now": "Acheter maintenant",
+    "your_bundle_is_ready": "VOTRE PACK EST PRÊT ! 👑",
+    "add_more_scent": "AJOUTER {{ count }} PARFUM(S) DE PLUS",
+    "add_more_scents": "AJOUTER {{ count }} AUTRES PARFUMS",
+    "add_more_prefix": "Choisir",
+    "add_more_suffix_singular": "plus de parfum",
+    "add_more_suffix_plural": "plus de parfums",
+    "top_sellers": "Meilleures ventes",
+    "top_sellers_men": "Meilleures ventes Homme",
+    "top_sellers_women": "Meilleures ventes Femme",
+    "redirecting_to_checkout": "Redirection vers le paiement...",
+    "inspired_by": "Inspiré par :",
+    "price_per_bottle": "Soit seulement {{ price }}/bouteille",
+    "tsr_offer_save": "Économisez {{ percent }} %",
+    "tsr_offer_heading": "Notre meilleure offre : créez votre propre pack !",
+    "tsr_offer_price_prefix": "Seulement",
+    "tsr_offer_price_suffix": "par bouteille",
+    "tsr_offer_badge": "Black Friday −40 %"
   },
   "premium": {
     "card": {
-      "new": "Nouveau"
+      "new": "Nouveau",
+      "inspired_by": "Inspiré par {{ name }}"
+    },
+    "designer": {
+      "label": "Prix du créateur",
+      "sum_designer": "Valeur du designer",
+      "sum_save_fm": "Économisez avec MAGYX",
+      "sum_fm_value": "Valeur MAGYX",
+      "sum_save_bundle": "Vous économisez avec le pack",
+      "total_label": "Total"
+    },
+    "general": {
+      "next": "Suivant",
+      "previous": "Précédent",
+      "rating_aria": "Classé {{ rating }} sur 5",
+      "shop_now": "Achetez maintenant"
+    },
+    "pdp": {
+      "add_product": "Ajouter {{ name }}",
+      "payment_methods": "Modes de paiement",
+      "remove_product": "Supprimer {{ name }}"
+    },
+    "tabs": {
+      "empty": "Aucun produit ne correspond encore à cet onglet.",
+      "pick_collection": "Choisissez une collection pour cet onglet."
+    }
+  },
+  "aaroma": {
+    "timer": {
+      "ends_in": "Se termine le",
+      "days": "Jours",
+      "hours": "Heures",
+      "minutes": "Min",
+      "seconds": "Sec"
+    }
+  },
+  "timebar": {
+    "countdown": {
+      "days": "Jours",
+      "hours": "Heures",
+      "minutes": "Procès-verbal",
+      "seconds": "Secondes"
     }
   }
 }
