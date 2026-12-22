@@ -1,0 +1,20 @@
+{%- comment -%}
+  Data only: the scents a shopper can mix into a set. Loaded by assets/mgx-pdp.js with ?section_id=mgx-pdp-scents
+  when the scent list is first needed. Best sellers, because the 30% cart discount applies to that collection.
+{%- endcomment -%}
+{%- assign first = true -%}
+{%- paginate collections['best-sellers'].products by 250 -%}
+<script type="application/json" data-scents>[
+{%- for p in collections['best-sellers'].products -%}
+  {%- if p.available and p.metafields.custom.top_notes_text != blank and p.title contains 'No. ' -%}
+    {%- unless p.tags contains 'Intense' or p.title contains 'Pack' or p.title contains 'Set' -%}
+      {%- unless first -%},{%- endunless -%}{%- assign first = false -%}
+      {%- render 'mgx-pdp-scent', product: p -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+]</script>
+{%- endpaginate -%}
+{% schema %}
+{ "name": "PDP scent list (data)", "settings": [] }
+{% endschema %}

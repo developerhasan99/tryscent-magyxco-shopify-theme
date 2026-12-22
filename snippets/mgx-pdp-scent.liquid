@@ -1,0 +1,26 @@
+{%- comment -%}
+  One scent as JSON for assets/mgx-pdp.js: number, inspiration, picture, and the 50 ml variant to sell as
+  Standard (20%) and as Intense (30%, the product in custom.concentration_pair).
+  Accepts: product {Object} the Standard product
+{%- endcomment -%}
+{%- liquid
+  assign pair = product.metafields.custom.concentration_pair.value
+  assign std = product.selected_or_first_available_variant
+  for v in product.variants
+    if v.available and v.title contains '50'
+      assign std = v
+      break
+    endif
+  endfor
+  assign int = blank
+  if pair != blank and pair.available
+    for v in pair.variants
+      if v.available and v.title contains '50'
+        assign int = v
+        break
+      endif
+    endfor
+  endif
+  assign no = product.title | split: 'No. ' | last | split: ' ' | first
+-%}
+{"no":{{ no | json }},"orig":{{ product.metafields.custom.inspired_by_scent.value | default: product.metafields.custom.inspiration.value.name.value | json }},"g":{{ product.metafields.custom.target_gender.value | json }},"img":{{ product.featured_image | image_url: width: 160 | json }},"std":{"id":{{ std.id }},"price":{{ std.price }}},"int":{% if int != blank %}{"id":{{ int.id }},"price":{{ int.price }},"img":{{ pair.featured_image | image_url: width: 160 | json }}}{% else %}null{% endif %}}

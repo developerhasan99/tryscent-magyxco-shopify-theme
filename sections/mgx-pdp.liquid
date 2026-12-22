@@ -1,0 +1,473 @@
+{%- comment -%}
+  MAGYX product page, template product.new-pdp. Every part under the buy box is a block, so it can be moved or hidden
+  in Customize. All prices, notes, designer price and bottle come from the product; nothing is typed in here.
+
+  The bottle offers only SHOW the store's automatic discount ("30% OFF", minimum 2 items), they do not grant it.
+  If that discount changes in Shopify admin, change "Discount" and "Discount collections" in this section too.
+{%- endcomment -%}
+{%- liquid
+  # Intense products open the same page with Intense preselected
+  assign base = product
+  assign start_int = false
+  assign pair = product.metafields.custom.concentration_pair.value
+  if product.tags contains 'Intense' and pair != blank
+    assign base = pair
+    assign start_int = true
+  endif
+  assign pair = base.metafields.custom.concentration_pair.value
+  assign m = base.metafields.custom
+
+  assign std = base.selected_or_first_available_variant
+  for v in base.variants
+    if v.available and v.title contains '50'
+      assign std = v
+      break
+    endif
+  endfor
+  assign int = blank
+  if pair != blank and pair.available
+    for v in pair.variants
+      if v.available and v.title contains '50'
+        assign int = v
+        break
+      endif
+    endfor
+  endif
+  if int == blank
+    assign start_int = false
+  endif
+  assign cur = std
+  if start_int
+    assign cur = int
+  endif
+
+  assign no = ''
+  assign h1 = base.title
+  if base.title contains 'No. '
+    assign no = base.title | split: 'No. ' | last | split: ' ' | first
+    assign h1 = 'No. ' | append: no
+  endif
+  assign name = 'MAGYX ' | append: h1
+  assign orig = m.inspired_by_scent.value | default: m.inspiration.value.name.value
+  assign house = m.nuta.value
+  assign orig_img = m.inspiration.value.image.value
+  assign orig_cents = m.original_retail_price.value | append: '' | plus: 0
+
+  assign gender = m.target_gender.value
+  case gender
+    when 'Men'
+      assign for_who = 'For him'
+      assign made_for = 'made for him'
+    when 'Women'
+      assign for_who = 'For her'
+      assign made_for = 'made for her'
+    else
+      assign for_who = 'Unisex'
+      assign made_for = 'made to be worn by anyone'
+  endcase
+
+  assign top = m.top_notes_text.value | default: ''
+  assign heart = m.heart_notes_text.value | default: ''
+  assign base_n = m.base_notes_text.value | default: ''
+  assign t1 = top | split: ',' | first | strip
+  assign h_1 = heart | split: ',' | first | strip | downcase
+  assign b1 = base_n | split: ',' | first | strip | downcase
+  assign note_head = t1 | append: ', ' | append: h_1 | append: ' and ' | append: b1
+
+  # is this product inside the automatic discount?
+  assign pct = 0
+  assign dc = section.settings.discount_collections | remove: ' ' | split: ','
+  for c in base.collections
+    if dc contains c.handle
+      assign pct = section.settings.discount
+      break
+    endif
+  endfor
+  assign keep = 100 | minus: pct
+  assign p3 = cur.price | times: 3 | times: keep | divided_by: 100.0 | round
+  assign p5 = cur.price | times: 5 | times: keep | divided_by: 100.0 | round
+  assign back_txt = '3 for ' | append: '<span data-t="p3">' | append: '3P</span> · 5 for <span data-t="p5">5P</span>'
+  assign p3m = p3 | money
+  assign p5m = p5 | money
+  assign back_txt = back_txt | replace: '3P', p3m | replace: '5P', p5m
+
+  # same thresholds as snippets/mgx-buybox-extras.liquid
+  assign cc = localization.country.iso_code
+  assign free = ''
+  case cc
+    when 'US'
+      assign free = '$75'
+    when 'CA'
+      assign free = 'CA$79'
+    when 'GB'
+      assign free = '£79'
+    when 'AU'
+      assign free = 'A$79'
+    when 'NZ'
+      assign free = 'NZ$89'
+  endcase
+
+  assign cmp_files = ',252,287,288,334,366,437,438,466,651,652,'
+  assign no_key = ',' | append: no | append: ','
+  assign pics = ',almond,amber,ambroxan,apple,bergamot,birch,cardamom,fir-resin,ginger,grapefruit,incense,lavender,neroli,nutmeg,orange-blossom,oud,pear,pineapple,plum,rose,saffron,sandalwood,tonka-bean,vanilla,'
+-%}
+{%- capture ic_ret -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5M4 4v4.5h4.5"/></svg>{%- endcapture -%}
+{%- capture ic_bottle -%}<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10.5" width="11" height="10.5" rx="1.5"/><path d="M7.5 10.5V8.5h4v2M8 8.5V4.5h3v4"/><path d="M7 15h5"/><path d="M17 6.5l2-1M17.5 9.5h2.5M17 12.5l2 1"/></svg>{%- endcapture -%}
+{%- capture ic_leaf -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c3-4 6-6 9-8"/></svg>{%- endcapture -%}
+{%- capture ic_truck -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2zM13 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg>{%- endcapture -%}
+{%- capture ic_box -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7.500 9-4.500 9 4.500v9L12 21l-9-4.500v-9ZM3 7.500l9 4.500 9-4.500M12 12v9"/></svg>{%- endcapture -%}
+{%- capture ic_x -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>{%- endcapture -%}
+{%- capture ic_fr -%}<svg viewBox="0 0 36 24" width="30" height="20" role="img" aria-label="French flag"><rect width="36" height="24" fill="#fff"/><rect width="12" height="24" fill="#0055a4"/><rect x="24" width="12" height="24" fill="#ef4135"/></svg>{%- endcapture -%}
+
+{{ 'mgx-pdp.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'mgx-pdp.js' | asset_url }}" defer></script>
+
+<div class="mgxp" id="MgxPdp">
+<script type="application/json" data-pdp>
+{"scent":{%- render 'mgx-pdp-scent', product: base -%},"start":{% if start_int %}"int"{% else %}"std"{% endif %},"pct":{{ pct }},"orig":{{ orig_cents }},"h1":{{ h1 | json }},"money":{{ 123456 | money | strip_html | json }},"list":{{ base.url | append: '?section_id=mgx-pdp-scents' | json }}}
+</script>
+<div class="mp-pdpm">
+  <nav class="mp-crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> / {% if house != blank %}<a href="{{ routes.search_url }}?type=product&q={{ house | url_encode }}">{{ house | escape }}</a> / {% endif %}<span>{{ h1 | escape }}</span></nav>
+  <div class="mp-pdp">
+    <div class="mp-gal">
+      {%- for kind in (1..2) -%}
+        {%- liquid
+          if kind == 1
+            assign gp = base
+            assign gk = 'std'
+          else
+            assign gp = pair
+            assign gk = 'int'
+          endif
+          if kind == 2 and int == blank
+            break
+          endif
+          assign gon = false
+          if kind == 1 and start_int == false
+            assign gon = true
+          elsif kind == 2 and start_int
+            assign gon = true
+          endif
+          assign cmp_src = ''
+          if m.compare_image.value != blank
+            assign cmp_src = m.compare_image.value | image_url: width: 1080
+          elsif cmp_files contains no_key
+            assign cmp_file = 'mgx-pdp-cmp-' | append: no | append: '.webp'
+            assign cmp_src = cmp_file | asset_url
+          endif
+          assign gn = gp.images.size | at_most: 7
+          assign total = gn
+          if cmp_src != blank
+            assign total = gn | plus: 1
+          endif
+        -%}
+        <div data-gal="{{ gk }}"{% unless gon %} hidden{% endunless %}>
+          <div class="mp-gstage">
+            <ul class="mp-gtrack" tabindex="0" aria-label="Product gallery, swipe or use arrow keys">
+              {%- for im in gp.images limit: 7 -%}
+                <li class="mp-slide">
+                  {%- if forloop.first and gon -%}
+                    {{ im | image_url: width: 1080 | image_tag: widths: '360, 540, 720, 900, 1080', sizes: '(min-width: 821px) 580px, 100vw', loading: 'eager', fetchpriority: 'high', draggable: 'false' }}
+                  {%- else -%}
+                    {{ im | image_url: width: 1080 | image_tag: widths: '360, 540, 720, 900, 1080', sizes: '(min-width: 821px) 580px, 100vw', loading: 'lazy', draggable: 'false' }}
+                  {%- endif -%}
+                </li>
+                {%- if forloop.first and cmp_src != blank -%}
+                  <li class="mp-slide"><img src="{{ cmp_src }}" alt="{{ name | escape }} next to {{ orig | escape }}" width="1000" height="1000" loading="lazy" draggable="false"></li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+            {%- if no != blank -%}<span class="mp-gno">{{ h1 | escape }}</span>{%- endif -%}
+            {%- if total > 1 -%}
+              <button type="button" class="mp-gnav mp-prev" data-act="gnav" data-v="-1" aria-label="Previous image">‹</button>
+              <button type="button" class="mp-gnav mp-next" data-act="gnav" data-v="1" aria-label="Next image">›</button>
+              <span class="mp-gcount">1 / {{ total }}</span>
+            {%- endif -%}
+          </div>
+          {%- if total > 1 -%}
+            <div class="mp-thumbs" role="group" aria-label="Gallery thumbnails">
+              {%- assign ti = 0 -%}
+              {%- for im in gp.images limit: 7 -%}
+                <button type="button" data-act="gal" data-v="{{ ti }}" aria-label="Show photo {{ ti | plus: 1 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><img src="{{ im | image_url: width: 160 }}" alt="" width="80" height="80"{% unless gon %} loading="lazy"{% endunless %}></button>
+                {%- assign ti = ti | plus: 1 -%}
+                {%- if forloop.first and cmp_src != blank -%}
+                  <button type="button" data-act="gal" data-v="1" aria-label="Show photo 2" aria-pressed="false"><img src="{{ cmp_src }}" alt="" width="80" height="80" loading="lazy"></button>
+                  {%- assign ti = ti | plus: 1 -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="mp-buycol">
+      <p class="mp-kicker">{{ for_who }} · MAGYX Eau de Parfum</p>
+      <h1>{{ h1 | escape }}<span data-t="intense">{% if start_int %} Intense{% endif %}</span></h1>
+      {%- if orig != blank -%}<p class="mp-insp">Inspired by <em>{{ orig | escape }}</em></p>{%- endif -%}
+      {%- if orig_cents > cur.price -%}
+        <p class="mp-drl"><b data-t="p1">{{ cur.price | money }}</b> vs <b>{{ orig_cents | money_without_trailing_zeros }}</b>: <b><span data-t="less">{{ cur.price | times: 100.0 | divided_by: orig_cents | ceil | times: -1 | plus: 100 }}</span>% less compared to the original</b>.</p>
+      {%- elsif top != blank -%}
+        <p class="mp-drl">{{ note_head | escape }}.</p>
+      {%- endif -%}
+      <ul class="mp-drb" aria-label="Why people choose MAGYX">
+        <li>{{ ic_bottle }}<span><b>12+ hours</b> longevity, backed by <span data-t="oil">{% if start_int %}30{% else %}20{% endif %}</span>% oil</span></li>
+        <li>{{ ic_bottle }}<span><b>95% like the original</b></span></li>
+        <li>{{ ic_fr }}<span><b>Oils sourced from France</b></span></li>
+      </ul>
+
+      {%- if product.available == false -%}
+        {% render 'sold-out-alternative', product: product, section: section %}
+      {%- else -%}
+        {%- if int != blank -%}
+          <div class="mp-opt"><h6>Choose concentration</h6>
+            <div class="mp-csw" role="group" aria-label="Choose concentration">
+              <button type="button" data-act="var" data-k="std" aria-pressed="{% if start_int %}false{% else %}true{% endif %}"><img src="{{ base.featured_image | image_url: width: 120 }}" alt="" width="44" height="44"><span>20%</span></button>
+              <button type="button" data-act="var" data-k="int" aria-pressed="{{ start_int }}"><img src="{{ pair.featured_image | image_url: width: 120 }}" alt="" width="44" height="44"><span>30% Intense</span></button>
+            </div>
+          </div>
+        {%- endif -%}
+        <div class="mp-stack" id="mp-pdp-offer" role="radiogroup" aria-label="Choose how many bottles">
+          <p class="mp-eyebrow">How many bottles</p>
+          {%- assign sizes = '1,3,5' | split: ',' -%}
+          {%- for sz in sizes -%}
+            {%- liquid
+              assign n = sz | plus: 0
+              if pct == 0 and n > 1
+                break
+              endif
+              assign full = cur.price | times: n
+              assign now = full
+              if n > 1
+                assign now = full | times: keep | divided_by: 100.0 | round
+              endif
+              assign each = now | divided_by: n
+              assign off = full | minus: now
+            -%}
+            <div class="mp-ogrp{% if n == 1 %} mp-on{% endif %}{% if n == 5 %} mp-pick{% endif %}" data-n="{{ n }}">
+              <button type="button" class="mp-orow{% if n == 1 %} mp-on{% endif %}" data-act="popt" data-v="{{ n }}" role="radio" aria-checked="{% if n == 1 %}true{% else %}false{% endif %}">
+                <span class="mp-o-dot" aria-hidden="true"></span>
+                <span class="mp-o-t">
+                  {%- if n > 1 -%}<span class="mp-o-deal">{{ pct }}% off</span>{%- endif -%}
+                  <b>{{ n }} bottle{% if n > 1 %}s{% endif %}</b>
+                  {%- if n == 5 -%}<span class="mp-o-flag">Recommended</span>{%- endif -%}
+                  {%- if n > 1 -%}<span class="mp-o-pb"><span data-t="each{{ n }}">{{ each | money }}</span>/bottle</span>{%- endif -%}
+                  <small data-t="sub{{ n }}">{% if n == 1 %}{% if start_int %}Intense{% else %}Standard{% endif %}{% elsif start_int %}Any Intense scents{% else %}Any scents{% endif %}</small>
+                </span>
+                <span class="mp-o-p"><b data-t="p{{ n }}">{{ now | money }}</b>{% if n > 1 %}<span class="mp-o-save">Save <span data-t="save{{ n }}">{{ off | money }}</span></span>{% endif %}</span>
+              </button>
+              <div data-slots></div>
+            </div>
+          {%- endfor -%}
+        </div>
+        <div class="mp-buy">
+          {%- form 'product', product, id: 'mgx-pdp-form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+            <input type="hidden" name="id" value="{{ cur.id }}">
+            <div class="mp-buyrow" id="mp-buyrow">
+              <div class="mp-qty" role="group" aria-label="Quantity"><button type="button" data-act="qty" data-v="-1" aria-label="Fewer">–</button><span data-t="qty" aria-live="polite">1</span><button type="button" data-act="qty" data-v="1" aria-label="More">+</button></div>
+              <button type="submit" name="add" class="mp-btn mp-lg" data-cta><span data-t="cta">Add to cart</span><span data-t="total">{{ cur.price | money }}</span></button>
+            </div>
+          {%- endform -%}
+          <p class="mp-err" role="alert" data-err hidden></p>
+          {%- if pct > 0 -%}<p class="mp-fine">The {{ pct }}% discount is applied in your cart when you buy 2 bottles or more.</p>{%- endif -%}
+        </div>
+      {%- endif -%}
+      <ul class="mp-tri" aria-label="Shipping and guarantee">
+        <li>{{ ic_ret }}<span>Don’t like it? Return within 60 days.</span></li>
+        {%- if free != blank -%}<li>{{ ic_truck }}<span>Free {% if cc == 'US' %}US {% endif %}shipping from {{ free }}</span></li>{%- endif -%}
+        {%- if cc == 'US' -%}<li>{{ ic_box }}<span>Delivered in 2–4 business days</span></li>{%- endif -%}
+      </ul>
+    </div>
+  </div>
+
+  {%- capture back_btn -%}<button type="button" class="mp-btn mp-ghost" data-act="jump" data-v="mp-pdp-offer"><span>↑ Back to the offer</span>{% if pct > 0 %}<span class="mp-bo-p">{{ back_txt }}</span>{% endif %}</button>{%- endcapture -%}
+
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}
+      {%- when 'survey' -%}
+        <section class="mp-svy" aria-labelledby="mp-h-svy" {{ block.shopify_attributes }}><h3 id="mp-h-svy">{{ block.settings.heading | escape }}</h3>
+          <ul class="mp-svy-g">
+            <li><strong>{{ block.settings.pct_1 }}%</strong><span>{{ block.settings.text_1 | escape }}</span></li>
+            <li><strong>{{ block.settings.pct_2 }}%</strong><span>{{ block.settings.text_2 | escape }}</span></li>
+            <li><strong>{{ block.settings.pct_3 }}%</strong><span>{{ block.settings.text_3 | escape }}</span></li>
+          </ul></section>
+      {%- when 'trustpilot' -%}
+        {%- render 'mgx-pdp-trustpilot', block: block -%}
+      {%- when 'faq' -%}
+        <section class="mp-pdp-sec mp-faq" aria-labelledby="mp-h-faq" {{ block.shopify_attributes }}><h3 id="mp-h-faq">FAQs</h3>
+          {%- if orig != blank -%}
+            <details><summary>Is {{ name | escape }} the same as {{ orig | escape }}?</summary><p>No. {{ name | escape }} is inspired by {{ orig | escape }}, which is made by the designer house. It is a different product, sold by MAGYX. {% if top != blank %}We list the full top, heart and base notes ({{ top | escape }}; {{ heart | escape }}; {{ base_n | escape }}) so you can compare them with the original and judge for yourself. {% endif %}Scent is personal, and how a fragrance smells varies from one person to the next. Don’t like it? Return within 60 days.</p></details>
+          {%- endif -%}
+          {%- if top != blank -%}
+            <details><summary>What does {{ name | escape }} smell like?</summary><p>{% if m.scent_family.value != blank %}It sits in the {{ m.scent_family.value | escape }} family and is {{ made_for }}. {% endif %}It opens with {{ top | escape }}, moves into a heart of {{ heart | escape }}, and dries down to {{ base_n | escape }}. The notes section on this page shows each one, in the order you will meet them on skin.</p></details>
+          {%- endif -%}
+          {%- assign s3 = std.price | times: 3 | times: keep | divided_by: 100.0 | round -%}
+          {%- assign s5 = std.price | times: 5 | times: keep | divided_by: 100.0 | round -%}
+          <details><summary>How much does {{ h1 | escape }} cost, and what do sets cost?</summary><p>One Standard 50 mL bottle is {{ std.price | money }}.{% if pct > 0 %} Buy 2 bottles or more and {{ pct }}% comes off in your cart: any 3 Standard bottles are {{ s3 | money }} and any 5 are {{ s5 | money }}, in any mix of scents.{% endif %}{% if int != blank %} Intense is {{ int.price | money }} as a single bottle.{% endif %}{% if orig_cents > 0 %} For comparison, the designer price we have on file for the original is {{ orig_cents | money_without_trailing_zeros }}. Retailers’ prices vary.{% endif %}</p></details>
+          <details><summary>What is the difference between Standard and Intense?</summary><p>Standard is our core strength at 20% perfume oil, as stated by MAGYX. Intense is the stronger version at 30%{% if int != blank and int.price > std.price %}, for +{{ int.price | minus: std.price | money }} on a single bottle{% endif %}.{% if int == blank %} {{ h1 | escape }} is available in Standard.{% endif %}</p></details>
+          <details><summary>How long does it last?</summary><p>MAGYX states 12+ hours of longevity. That is a brand-reported figure and has not been independently tested. How long any perfume lasts depends on your skin, the weather and how many sprays you use, and the buyer comments on this page describe individual wear. If it does not last the way you hoped, the 60-day guarantee applies.</p></details>
+          <details><summary>Where does the perfume oil come from, and where is it made?</summary><p>Our perfume oil is sourced from Grasse, France and Switzerland, and every bottle is made in the EU. Each bottle is 50 mL (1.7 fl oz), and we develop our formulas to comply with IFRA standards.</p></details>
+          <details><summary>What if I do not like it?</summary><p>Don’t like it? Return within 60 days. Full terms are in the <a href="{{ shop.refund_policy.url }}">refund policy</a>.</p></details>
+          <details><summary>How long does delivery take, and what does shipping cost?</summary><p>{% if cc == 'US' %}Orders are processed within 1 business day after payment and delivered in 2–4 business days. US shipping is $6.99, and it is free on orders of $75 or more. {% elsif free != blank %}Shipping is free on orders of {{ free }} or more. {% endif %}See the <a href="{{ shop.shipping_policy.url }}">shipping policy</a> for the details.</p></details>
+        </section>
+      {%- when 'jump_links' -%}
+        <nav class="mp-pnav" aria-label="On this page" {{ block.shopify_attributes }}><button type="button" data-act="jump" data-v="mp-pdp-vids">Videos</button><button type="button" data-act="jump" data-v="mp-h-cmp">Compare</button><button type="button" data-act="jump" data-v="mp-notes">Notes</button><button type="button" data-act="jump" data-v="mp-h-form">Formula</button><button type="button" data-act="jump" data-v="mp-brandrev">Reviews</button><button type="button" data-act="jump" data-v="mp-h-faq">FAQs</button></nav>
+      {%- when 'videos' -%}
+        {%- render 'mgx-pdp-videos', block: block -%}
+      {%- when 'back_to_offer' -%}
+        <div class="mp-backoffer" {{ block.shopify_attributes }}>{{ back_btn }}</div>
+      {%- when 'compare' -%}
+        {%- if orig != blank -%}
+        <section class="mp-cmp" aria-labelledby="mp-h-cmp" {{ block.shopify_attributes }}><h3 id="mp-h-cmp">{{ name | escape }} vs {{ orig | escape }}</h3>
+          <div class="mp-vst" role="table" aria-labelledby="mp-h-cmp">
+            <div class="mp-vst-r mp-vst-h" role="row"><span class="mp-vst-l" role="rowheader">vs</span><div class="mp-vst-u" role="cell">{{ base.featured_image | image_url: width: 500 | image_tag: loading: 'lazy', alt: name, widths: '250, 500', sizes: '260px' }}<strong>{{ name | escape }}</strong><span><span data-t="strength">{% if start_int %}Intense{% else %}Standard{% endif %}</span>, 50 mL</span></div><div class="mp-vst-t" role="cell">{% if orig_img != blank %}{{ orig_img | image_url: width: 500 | image_tag: loading: 'lazy', alt: orig, widths: '250, 500', sizes: '260px' }}{% endif %}<strong>{{ orig | escape }}</strong></div></div>
+            {%- if orig_cents > cur.price -%}
+            <div class="mp-vst-r mp-vst-p" role="row"><span class="mp-vst-l" role="rowheader">Price</span><div class="mp-vst-u" role="cell"><strong data-t="p1">{{ cur.price | money }}</strong><span><span data-t="less">{{ cur.price | times: 100.0 | divided_by: orig_cents | ceil | times: -1 | plus: 100 }}</span>% less</span></div><div class="mp-vst-t" role="cell"><strong>{{ orig_cents | money }}</strong></div></div>
+            <div class="mp-vst-r" role="row"><span class="mp-vst-l" role="rowheader">What {{ orig_cents | money_without_trailing_zeros }} buys</span><div class="mp-vst-u" role="cell"><span data-t="buys">{{ orig_cents | divided_by: cur.price }}</span> bottle<span data-t="buyss">{% assign buys = orig_cents | divided_by: cur.price %}{% if buys > 1 %}s{% endif %}</span></div><div class="mp-vst-t" role="cell">1 bottle</div></div>
+            {%- endif -%}
+            <div class="mp-vst-r" role="row"><span class="mp-vst-l" role="rowheader">Scent</span><div class="mp-vst-u" role="cell">95% like the original</div><div class="mp-vst-t" role="cell">The original</div></div>
+            <div class="mp-vst-r" role="row"><span class="mp-vst-l" role="rowheader">Strength</span><div class="mp-vst-u" role="cell"><span><span data-t="oil">{% if start_int %}30{% else %}20{% endif %}</span>% perfume oil, sourced from France</span></div><div class="mp-vst-t" role="cell">Designer strength</div></div>
+            {%- if free != blank -%}
+            <div class="mp-vst-r" role="row"><span class="mp-vst-l" role="rowheader">{% if cc == 'US' %}US shipping{% else %}Shipping{% endif %}</span><div class="mp-vst-u" role="cell">Free from {{ free }}</div><div class="mp-vst-t" role="cell">Set by the store</div></div>
+            {%- endif -%}
+            <div class="mp-vst-r" role="row"><span class="mp-vst-l" role="rowheader">Returns</span><div class="mp-vst-u" role="cell">Within 60 days</div><div class="mp-vst-t" role="cell">Set by the store</div></div>
+          </div></section>
+        {%- endif -%}
+      {%- when 'notes' -%}
+        {%- if top != blank -%}
+        <section class="mp-notesd" id="mp-notes" aria-labelledby="mp-h-notes" {{ block.shopify_attributes }}><p class="mp-nd-k">The notes</p><h3 id="mp-h-notes">{{ note_head | escape }}</h3>{% if orig != blank %}<p class="mp-nd-i">A scent profile inspired by {{ orig | escape }}</p>{% endif %}
+          <ul class="mp-fmn">
+            {%- for tier in (1..3) -%}
+              {%- liquid
+                case tier
+                  when 1
+                    assign label = 'Top'
+                    assign notes = top | split: ','
+                  when 2
+                    assign label = 'Heart'
+                    assign notes = heart | split: ','
+                  when 3
+                    assign label = 'Base'
+                    assign notes = base_n | split: ','
+                endcase
+                assign pick = notes | first | strip
+                assign pic = ''
+                for x in notes
+                  assign k = x | strip | downcase
+                  if k == 'bitter almond'
+                    assign k = 'almond'
+                  elsif k == 'amberwood'
+                    assign k = 'amber'
+                  endif
+                  assign k = k | handleize
+                  assign kk = ',' | append: k | append: ','
+                  if pics contains kk
+                    assign pick = x | strip
+                    assign pic = 'mgx-pdp-note-' | append: k | append: '.webp'
+                    break
+                  endif
+                endfor
+              -%}
+              <li>{% if pic != blank %}<img src="{{ pic | asset_url }}" alt="" width="800" height="452" loading="lazy">{% endif %}<small>{{ label }}</small><strong>{{ pick | escape }}</strong></li>
+            {%- endfor -%}
+          </ul>
+          <dl class="mp-fma">
+            {%- if m.scent_family.value != blank -%}<div><dt>Family</dt><dd>{{ m.scent_family.value | escape }}</dd></div>{%- endif -%}
+            {%- if m.occasion.value != blank -%}<div><dt>Occasion</dt><dd>{{ m.occasion.value | escape }}</dd></div>{%- endif -%}
+            {%- if m.wearing_season.value != blank -%}<div><dt>Season</dt><dd>{{ m.wearing_season.value | split: '→' | last | strip | escape }}</dd></div>{%- endif -%}
+          </dl></section>
+        {%- endif -%}
+      {%- when 'unfolds' -%}
+        {%- if top != blank -%}
+        <section class="mp-evo" id="mp-pdp-evo" aria-labelledby="mp-h-evo" {{ block.shopify_attributes }}><h3 id="mp-h-evo">How {{ h1 | escape }} unfolds</h3>
+          <ol class="mp-ev3">
+            <li><b>Opening</b><small>Top notes</small><ul class="mp-ntiles">{% assign ns = top | split: ',' %}{% for x in ns %}{% render 'mgx-pdp-note', note: x %}{% endfor %}</ul></li>
+            <li><b>Heart</b><small>Heart notes</small><ul class="mp-ntiles">{% assign ns = heart | split: ',' %}{% for x in ns %}{% render 'mgx-pdp-note', note: x %}{% endfor %}</ul></li>
+            <li><b>Dry-down</b><small>Base notes</small><ul class="mp-ntiles">{% assign ns = base_n | split: ',' %}{% for x in ns %}{% render 'mgx-pdp-note', note: x %}{% endfor %}</ul></li>
+          </ol></section>
+        {%- endif -%}
+      {%- when 'formula' -%}
+        <section class="mp-formula" aria-labelledby="mp-h-form" {{ block.shopify_attributes }}><h3 id="mp-h-form">What goes into the bottle</h3>
+          <ol class="mp-steps"><li><b>Perfume oil</b><span>Standard is our core strength. Intense is the stronger version.</span></li><li><b>Origin</b><span>Includes perfume oil sourced from Grasse, France. Made in the EU.</span></li><li><b>Standards</b><span>Developed to comply with IFRA standards.</span></li><li><b>Size</b><span>1.7 fl oz (50 ml) in every bottle.</span></li></ol></section>
+      {%- when 'wear' -%}
+        <section class="mp-wear" aria-labelledby="mp-h-wear" {{ block.shopify_attributes }}><p class="mp-eyebrow">⏳ How it wears</p><h3 id="mp-h-wear">12+ hours longevity on your skin.</h3>
+          <div class="mp-wstats"><div><span class="mp-wi">{{ ic_bottle }}</span><b>12+ hours</b></div><div><span class="mp-wi">{{ ic_leaf }}</span><b>20% · 30%</b><span>perfume oil, Standard · Intense</span></div><div><span class="mp-wi">{{ ic_fr }}</span><b>Oils sourced from France</b></div><div><span class="mp-wi">{{ ic_ret }}</span><b>Don’t like it?</b><span>Return within 60 days.</span></div></div>
+          <div class="mp-ls"><div><b>⏱️ Longevity</b><span>MAGYX bonds to skin for better longevity thanks to 30% EDP.</span></div><div><b>💨 Sillage</b><span>A noticeable, elegant trail. Customers describe {{ h1 | escape }} as moderate to strong projection.</span></div></div>
+          {%- render 'mgx-pdp-wear-comments' -%}</section>
+      {%- when 'trustpilot_row' -%}
+        {%- render 'mgx-pdp-trustpilot-row', block: block -%}
+      {%- when 'promise' -%}
+        <section class="mp-guar3" aria-labelledby="mp-h-g2" {{ block.shopify_attributes }}><h3 id="mp-h-g2" class="mp-g3t">The MAGYX promise</h3><p class="mp-g3s">Don’t like it? Return within 60 days.</p><div class="mp-backoffer">{{ back_btn }}</div></section>
+      {%- when 'reviews' -%}
+        {%- render 'mgx-pdp-reviews', block: block -%}
+      {%- when 'more' -%}
+        {%- assign rel = m.related_by_scent.value | default: m.related_scents.value -%}
+        {%- if rel == blank -%}{%- assign rel = collections['best-sellers'].products -%}{%- endif -%}
+        <section class="mp-sec" aria-labelledby="mp-h-more" {{ block.shopify_attributes }}><div class="mp-sec-h"><h3 id="mp-h-more">More from MAGYX</h3></div>
+          <div class="mp-grid">
+            {%- assign shown = 0 -%}
+            {%- for p in rel -%}
+              {%- if shown == 4 -%}{%- break -%}{%- endif -%}
+              {%- if p.available and p.id != base.id and p.title contains 'No. ' -%}
+                {%- liquid
+                  assign shown = shown | plus: 1
+                  assign pn = p.title | split: 'No. ' | last | split: ' ' | first
+                  assign po = p.metafields.custom.inspired_by_scent.value | default: p.metafields.custom.inspiration.value.name.value
+                  assign pv = p.selected_or_first_available_variant
+                -%}
+                <article class="mp-card mp-c3"><a class="mp-ph-img" href="{{ p.url }}" aria-label="View MAGYX No. {{ pn }}{% if po != blank %}, inspired by {{ po | escape }}{% endif %}"><img src="{{ p.featured_image | image_url: width: 600 }}" alt="" width="600" height="600" loading="lazy"><span class="mp-no">No. {{ pn }}</span></a>
+                  <div class="mp-c3b"><p class="mp-c3k">MAGYX No. {{ pn }}{% if po != blank %} · inspired by{% endif %}</p><h4>{{ po | default: p.title | escape }}</h4><p class="mp-c3g">{{ p.metafields.custom.target_gender.value | replace: 'Women', 'Female' | replace: 'Men', 'Male' }}</p><div class="mp-c3f"><span class="mp-pr">{{ pv.price | money }}</span><button type="button" class="mp-btn mp-sm" data-act="add" data-id="{{ pv.id }}" aria-label="Add No. {{ pn }} to cart, {{ pv.price | money | strip_html }}"><span>Add to cart</span></button></div></div></article>
+              {%- endif -%}
+            {%- endfor -%}
+          </div></section>
+      {%- when 'featured' -%}
+        {%- render 'mgx-pdp-featured', block: block -%}
+    {%- endcase -%}
+  {%- endfor -%}
+</div>
+
+{%- if product.available -%}
+<div class="mp-stick mp-show" id="mp-stick"><button type="button" class="mp-btn mp-lg" data-act="cta"><span data-t="cta">Add to cart</span><span data-t="total">{{ cur.price | money }}</span></button></div>
+{%- endif -%}
+<div class="mp-scrim" data-act="close"></div>
+<aside class="mp-drawer mp-pick" id="mp-pcd" role="dialog" aria-modal="true" aria-labelledby="mp-pcd-h"><div class="mp-dh"><h2 id="mp-pcd-h">Choose your scents</h2><button type="button" class="mp-iconbtn" data-act="close" aria-label="Close scent list">{{ ic_x }}</button></div><div class="mp-db" id="mp-pcd-b"></div></aside>
+<div class="mp-vmodal" id="mp-vm" role="dialog" aria-modal="true" aria-label="Video"><div class="mp-vbox"><button type="button" class="mp-iconbtn mp-vx" data-act="close" aria-label="Close video">{{ ic_x }}</button><div id="mp-vm-body"></div></div></div>
+</div>
+{% render 'schema-product' %}
+
+{% schema %}
+{
+  "name": "MAGYX product page",
+  "tag": "section",
+  "settings": [
+    { "type": "header", "content": "Bottle offers", "info": "Shows the automatic cart discount from Shopify admin. It does not create a discount." },
+    { "type": "range", "id": "discount", "label": "Discount from 2 bottles", "min": 0, "max": 60, "step": 1, "unit": "%", "default": 30 },
+    { "type": "textarea", "id": "discount_collections", "label": "Discount collections", "info": "Collection handles the discount applies to, separated by commas. Products outside them show one bottle only.", "default": "best-sellers,autumn-scents-for-men,autumn-scents-for-women,best-sellers-for-men,best-sellers-for-women,singles-discount-scope,black-utique,armani-perfume-dupes,amber-perfume-dupes,arabian-perfume-alternatives,anniversary-gifts-for-her,intense" }
+  ],
+  "blocks": [
+    { "type": "survey", "name": "Survey", "limit": 1, "settings": [
+      { "type": "text", "id": "heading", "label": "Heading", "default": "We asked our customers" },
+      { "type": "number", "id": "pct_1", "label": "Result 1 (%)", "default": 97 },
+      { "type": "text", "id": "text_1", "label": "Text 1", "default": "say it is a close or exact match to the designer scent" },
+      { "type": "number", "id": "pct_2", "label": "Result 2 (%)", "default": 93 },
+      { "type": "text", "id": "text_2", "label": "Text 2", "default": "get compliments when they wear it" },
+      { "type": "number", "id": "pct_3", "label": "Result 3 (%)", "default": 90 },
+      { "type": "text", "id": "text_3", "label": "Text 3", "default": "would recommend it to a friend" } ] },
+    { "type": "trustpilot", "name": "Trustpilot reviews", "limit": 1 },
+    { "type": "faq", "name": "FAQs", "limit": 1 },
+    { "type": "jump_links", "name": "Jump links", "limit": 1 },
+    { "type": "videos", "name": "Videos", "limit": 1 },
+    { "type": "back_to_offer", "name": "Back to the offer" },
+    { "type": "compare", "name": "Us vs designer", "limit": 1 },
+    { "type": "notes", "name": "The notes", "limit": 1 },
+    { "type": "unfolds", "name": "How it unfolds", "limit": 1 },
+    { "type": "formula", "name": "What is in the bottle", "limit": 1 },
+    { "type": "wear", "name": "How it wears", "limit": 1 },
+    { "type": "trustpilot_row", "name": "Trustpilot moving row", "limit": 1 },
+    { "type": "promise", "name": "Promise", "limit": 1 },
+    { "type": "reviews", "name": "Customer reviews", "limit": 1 },
+    { "type": "more", "name": "More from MAGYX", "limit": 1 },
+    { "type": "featured", "name": "Featured on", "limit": 1 }
+  ]
+}
+{% endschema %}
