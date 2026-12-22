@@ -638,5 +638,14 @@
         "done_button": "Seguir comprando"
       }
     }
+  },
+  "bundle": {
+    "filter_men": "Hombre",
+    "filter_women": "Mujer"
+  },
+  "premium": {
+    "card": {
+      "new": "Nuevo"
+    }
   }
 }

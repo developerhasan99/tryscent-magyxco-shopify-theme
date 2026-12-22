@@ -3923,5 +3923,14 @@
         }
       }
     }
+  },
+  "bundle": {
+    "filter_men": "Homme",
+    "filter_women": "Femme"
+  },
+  "premium": {
+    "card": {
+      "new": "Nouveau"
+    }
   }
 }
