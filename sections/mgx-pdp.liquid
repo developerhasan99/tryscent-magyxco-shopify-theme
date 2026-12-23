@@ -92,16 +92,7 @@
   assign sale = cur.price | minus: off1
   assign p3 = sale | times: 3
   assign p5 = sale | times: 5
-  assign l3 = '3 for '
-  assign l5 = '5 for '
-  if request.locale.iso_code == 'es'
-    assign l3 = '3 por '
-    assign l5 = '5 por '
-  elsif request.locale.iso_code == 'fr'
-    assign l3 = '3 pour '
-    assign l5 = '5 pour '
-  endif
-  assign back_txt = l3 | append: '<span data-t="p3">' | append: '3P</span> · ' | append: l5 | append: '<span data-t="p5">5P</span>'
+  assign back_txt = '3 for ' | append: '<span data-t="p3">' | append: '3P</span> · 5 for <span data-t="p5">5P</span>'
   assign p3m = p3 | money
   assign p5m = p5 | money
   assign back_txt = back_txt | replace: '3P', p3m | replace: '5P', p5m
@@ -122,22 +113,6 @@
       assign free = 'NZ$89'
   endcase
 
-
-  assign eu_c = 'IE,FI,NL,AT,DE,BE,CH,DK,HU,LU,PL,SE,LI,ES,FR' | split: ','
-  assign ship_alt = ''
-  if free == blank
-    if eu_c contains cc
-      if request.locale.iso_code == 'es'
-        assign ship_alt = 'Envío desde 5,49 €'
-      elsif request.locale.iso_code == 'fr'
-        assign ship_alt = 'Livraison dès 5,49 €'
-      else
-        assign ship_alt = 'Shipping from €5.49'
-      endif
-    elsif cc == 'SG'
-      assign ship_alt = 'Shipping from S$6'
-    endif
-  endif
   assign cmp_files = ',252,287,288,334,366,437,438,466,651,652,'
   assign no_key = ',' | append: no | append: ','
   assign pics = ',almond,amber,ambroxan,apple,bergamot,birch,cardamom,fir-resin,ginger,grapefruit,incense,lavender,neroli,nutmeg,orange-blossom,oud,pear,pineapple,plum,rose,saffron,sandalwood,tonka-bean,vanilla,'
@@ -155,10 +130,10 @@
 
 <div class="mgxp" id="MgxPdp">
 <script type="application/json" data-pdp>
-{"scent":{%- render 'mgx-pdp-scent', product: base -%},"start":{% if start_int %}"int"{% else %}"std"{% endif %},"pct":{{ pct }},"orig":{{ orig_cents }},"h1":{{ h1 | json }},"money":{{ 123456 | money | strip_html | json }},"list":{{ base.url | append: '?section_id=mgx-pdp-scents' | json }},"t":{% if request.locale.iso_code == 'es' %}{"atc":"Añadir al carrito","b1":" frasco","bn":" frascos","any":"Cualquier aroma","anyi":"Cualquier aroma Intense","less":"% menos"}{% elsif request.locale.iso_code == 'fr' %}{"atc":"Ajouter au panier","b1":" flacon","bn":" flacons","any":"Tous les parfums","anyi":"Tous les parfums Intense","less":"% de moins"}{% else %}null{% endif %}}
+{"scent":{%- render 'mgx-pdp-scent', product: base -%},"start":{% if start_int %}"int"{% else %}"std"{% endif %},"pct":{{ pct }},"orig":{{ orig_cents }},"h1":{{ h1 | json }},"money":{{ 123456 | money | strip_html | json }},"list":{{ base.url | append: '?section_id=mgx-pdp-scents' | json }}}
 </script>
 <div class="mp-pdpm">
-  <nav class="mp-crumbs" aria-label="{% if request.locale.iso_code == 'es' %}Ruta de navegación{% elsif request.locale.iso_code == 'fr' %}Fil d’Ariane{% else %}Breadcrumb{% endif %}"><a href="{{ routes.root_url }}">{% if request.locale.iso_code == 'es' %}Inicio{% elsif request.locale.iso_code == 'fr' %}Accueil{% else %}Home{% endif %}</a> / {% if house != blank %}<a href="{{ routes.search_url }}?type=product&q={{ house | url_encode }}">{{ house | escape }}</a> / {% endif %}<span>{{ h1 | escape }}</span></nav>
+  <nav class="mp-crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> / {% if house != blank %}<a href="{{ routes.search_url }}?type=product&q={{ house | url_encode }}">{{ house | escape }}</a> / {% endif %}<span>{{ h1 | escape }}</span></nav>
   <div class="mp-pdp">
     <div class="mp-gal">
       {%- for kind in (1..2) -%}
@@ -210,8 +185,8 @@
             </ul>
             {%- if no != blank -%}<span class="mp-gno">{{ h1 | escape }}</span>{%- endif -%}
             {%- if total > 1 -%}
-              <button type="button" class="mp-gnav mp-prev" data-act="gnav" data-v="-1" aria-label="{% if request.locale.iso_code == 'es' %}Imagen anterior{% elsif request.locale.iso_code == 'fr' %}Image précédente{% else %}Previous image{% endif %}">‹</button>
-              <button type="button" class="mp-gnav mp-next" data-act="gnav" data-v="1" aria-label="{% if request.locale.iso_code == 'es' %}Imagen siguiente{% elsif request.locale.iso_code == 'fr' %}Image suivante{% else %}Next image{% endif %}">›</button>
+              <button type="button" class="mp-gnav mp-prev" data-act="gnav" data-v="-1" aria-label="Previous image">‹</button>
+              <button type="button" class="mp-gnav mp-next" data-act="gnav" data-v="1" aria-label="Next image">›</button>
               <span class="mp-gcount">1 / {{ total }}</span>
             {%- endif -%}
           </div>
@@ -233,33 +208,33 @@
     </div>
 
     <div class="mp-buycol">
-      <p class="mp-kicker">{% if request.locale.iso_code == 'es' %}{% case for_who %}{% when 'For him' %}Para él{% when 'For her' %}Para ella{% else %}Unisex{% endcase %}{% elsif request.locale.iso_code == 'fr' %}{% case for_who %}{% when 'For him' %}Pour lui{% when 'For her' %}Pour elle{% else %}Mixte{% endcase %}{% else %}{{ for_who }}{% endif %} · MAGYX Eau de Parfum</p>
+      <p class="mp-kicker">{{ for_who }} · MAGYX Eau de Parfum</p>
       <h1>{{ h1 | escape }}<span data-t="intense">{% if start_int %} Intense{% endif %}</span></h1>
-      {%- if orig != blank -%}<p class="mp-insp">{% if request.locale.iso_code == 'es' %}Inspirado en{% elsif request.locale.iso_code == 'fr' %}Inspiré de{% else %}Inspired by{% endif %} <em>{{ orig | escape }}</em></p>{%- endif -%}
+      {%- if orig != blank -%}<p class="mp-insp">Inspired by <em>{{ orig | escape }}</em></p>{%- endif -%}
       {%- if orig_cents > cur.price -%}
-        <p class="mp-drl"><b data-t="p1">{{ cur.price | money }}</b> vs <b>{{ orig_cents | money_without_trailing_zeros }}</b>: <b><span data-t="less">{{ cur.price | times: 100.0 | divided_by: orig_cents | ceil | times: -1 | plus: 100 }}</span>{% if request.locale.iso_code == 'es' %}% menos que el original{% elsif request.locale.iso_code == 'fr' %}% de moins que l’original{% else %}% less compared to the original{% endif %}</b>.</p>
+        <p class="mp-drl"><b data-t="p1">{{ cur.price | money }}</b> vs <b>{{ orig_cents | money_without_trailing_zeros }}</b>: <b><span data-t="less">{{ cur.price | times: 100.0 | divided_by: orig_cents | ceil | times: -1 | plus: 100 }}</span>% less compared to the original</b>.</p>
       {%- elsif top != blank -%}
         <p class="mp-drl">{{ note_head | escape }}.</p>
       {%- endif -%}
-      <ul class="mp-drb" aria-label="{% if request.locale.iso_code == 'es' %}Por qué eligen MAGYX{% elsif request.locale.iso_code == 'fr' %}Pourquoi choisir MAGYX{% else %}Why people choose MAGYX{% endif %}">
-        <li>{{ ic_bottle }}<span><b>{% if request.locale.iso_code == 'es' %}12+ horas{% elsif request.locale.iso_code == 'fr' %}12+ heures{% else %}12+ hours{% endif %}</b> {% if request.locale.iso_code == 'es' %}de duración, respaldada por{% elsif request.locale.iso_code == 'fr' %}de tenue, grâce à{% else %}longevity, backed by{% endif %} <span data-t="oil">{% if start_int %}30{% else %}20{% endif %}</span>% oil</span></li>
-        <li>{{ ic_bottle }}<span><b>{% if request.locale.iso_code == 'es' %}95 % como el original{% elsif request.locale.iso_code == 'fr' %}95 % comme l’original{% else %}95% like the original{% endif %}</b></span></li>
-        <li>{{ ic_leaf }}<span><b>{% if request.locale.iso_code == 'es' %}Aceites de origen UE{% elsif request.locale.iso_code == 'fr' %}Huiles d’origine UE{% else %}Oils sourced from the EU{% endif %}</b></span></li>
+      <ul class="mp-drb" aria-label="Why people choose MAGYX">
+        <li>{{ ic_bottle }}<span><b>12+ hours</b> longevity, backed by <span data-t="oil">{% if start_int %}30{% else %}20{% endif %}</span>% oil</span></li>
+        <li>{{ ic_bottle }}<span><b>95% like the original</b></span></li>
+        <li>{{ ic_fr }}<span><b>Oils sourced from France</b></span></li>
       </ul>
 
       {%- if product.available == false -%}
         {% render 'sold-out-alternative', product: product, section: section %}
       {%- else -%}
         {%- if int != blank -%}
-          <div class="mp-opt"><h6>{% if request.locale.iso_code == 'es' %}Elige la concentración{% elsif request.locale.iso_code == 'fr' %}Choisissez la concentration{% else %}Choose concentration{% endif %}</h6>
-            <div class="mp-csw" role="group" aria-label="{% if request.locale.iso_code == 'es' %}Elige la concentración{% elsif request.locale.iso_code == 'fr' %}Choisissez la concentration{% else %}Choose concentration{% endif %}">
+          <div class="mp-opt"><h6>Choose concentration</h6>
+            <div class="mp-csw" role="group" aria-label="Choose concentration">
               <button type="button" data-act="var" data-k="std" aria-pressed="{% if start_int %}false{% else %}true{% endif %}"><img src="{{ base.featured_image | image_url: width: 120 }}" alt="" width="44" height="44"><span>20%</span></button>
-              <button type="button" data-act="var" data-k="int" aria-pressed="{{ start_int }}"><img src="{{ pair.featured_image | image_url: width: 120 }}" alt="" width="44" height="44"><span>{% if request.locale.iso_code == 'es' %}30 % Intense{% elsif request.locale.iso_code == 'fr' %}30 % Intense{% else %}30% Intense{% endif %}</span></button>
+              <button type="button" data-act="var" data-k="int" aria-pressed="{{ start_int }}"><img src="{{ pair.featured_image | image_url: width: 120 }}" alt="" width="44" height="44"><span>30% Intense</span></button>
             </div>
           </div>
         {%- endif -%}
-        <div class="mp-stack" id="mp-pdp-offer" role="radiogroup" aria-label="{% if request.locale.iso_code == 'es' %}Elige cuántos frascos{% elsif request.locale.iso_code == 'fr' %}Choisissez le nombre de flacons{% else %}Choose how many bottles{% endif %}">
-          <p class="mp-eyebrow">{% if request.locale.iso_code == 'es' %}Cuántos frascos{% elsif request.locale.iso_code == 'fr' %}Combien de flacons{% else %}How many bottles{% endif %}</p>
+        <div class="mp-stack" id="mp-pdp-offer" role="radiogroup" aria-label="Choose how many bottles">
+          <p class="mp-eyebrow">How many bottles</p>
           {%- assign sizes = '1,3,5' | split: ',' -%}
           {%- for sz in sizes -%}
             {%- liquid
@@ -281,11 +256,11 @@
                 <span class="mp-o-t">
                   {%- if n > 1 -%}<span class="mp-o-deal">{{ pct }}% off</span>{%- endif -%}
                   <b>{{ n }} bottle{% if n > 1 %}s{% endif %}</b>
-                  {%- if n == 5 -%}<span class="mp-o-flag">{% if request.locale.iso_code == 'es' %}Recomendado{% elsif request.locale.iso_code == 'fr' %}Recommandé{% else %}Recommended{% endif %}</span>{%- endif -%}
-                  {%- if n > 1 -%}<span class="mp-o-pb"><span data-t="each{{ n }}">{{ each | money }}</span>{% if request.locale.iso_code == 'es' %}/frasco{% elsif request.locale.iso_code == 'fr' %}/flacon{% else %}/bottle{% endif %}</span>{%- endif -%}
-                  <small data-t="sub{{ n }}">{% if n == 1 %}{% if start_int %}Intense{% else %}Standard{% endif %}{% elsif start_int %}{% if request.locale.iso_code == 'es' %}Cualquier aroma Intense{% elsif request.locale.iso_code == 'fr' %}Tous les parfums Intense{% else %}Any Intense scents{% endif %}{% else %}{% if request.locale.iso_code == 'es' %}Cualquier aroma{% elsif request.locale.iso_code == 'fr' %}Tous les parfums{% else %}Any scents{% endif %}{% endif %}</small>
+                  {%- if n == 5 -%}<span class="mp-o-flag">Recommended</span>{%- endif -%}
+                  {%- if n > 1 -%}<span class="mp-o-pb"><span data-t="each{{ n }}">{{ each | money }}</span>/bottle</span>{%- endif -%}
+                  <small data-t="sub{{ n }}">{% if n == 1 %}{% if start_int %}Intense{% else %}Standard{% endif %}{% elsif start_int %}Any Intense scents{% else %}Any scents{% endif %}</small>
                 </span>
-                <span class="mp-o-p"><b data-t="p{{ n }}">{{ now | money }}</b>{% if n > 1 %}<span class="mp-o-save">{% if request.locale.iso_code == 'es' %}Ahorras{% elsif request.locale.iso_code == 'fr' %}Économisez{% else %}Save{% endif %} <span data-t="save{{ n }}">{{ off | money }}</span></span>{% endif %}</span>
+                <span class="mp-o-p"><b data-t="p{{ n }}">{{ now | money }}</b>{% if n > 1 %}<span class="mp-o-save">Save <span data-t="save{{ n }}">{{ off | money }}</span></span>{% endif %}</span>
               </button>
               <div data-slots></div>
             </div>
@@ -295,55 +270,55 @@
           {%- form 'product', product, id: 'mgx-pdp-form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
             <input type="hidden" name="id" value="{{ cur.id }}">
             <div class="mp-buyrow" id="mp-buyrow">
-              <div class="mp-qty" role="group" aria-label="{% if request.locale.iso_code == 'es' %}Cantidad{% elsif request.locale.iso_code == 'fr' %}Quantité{% else %}Quantity{% endif %}"><button type="button" data-act="qty" data-v="-1" aria-label="Fewer">–</button><span data-t="qty" aria-live="polite">1</span><button type="button" data-act="qty" data-v="1" aria-label="More">+</button></div>
-              <button type="submit" name="add" class="mp-btn mp-lg" data-cta><span data-t="cta">{% if request.locale.iso_code == 'es' %}Añadir al carrito{% elsif request.locale.iso_code == 'fr' %}Ajouter au panier{% else %}Add to cart{% endif %}</span><span data-t="total">{{ cur.price | money }}</span></button>
+              <div class="mp-qty" role="group" aria-label="Quantity"><button type="button" data-act="qty" data-v="-1" aria-label="Fewer">–</button><span data-t="qty" aria-live="polite">1</span><button type="button" data-act="qty" data-v="1" aria-label="More">+</button></div>
+              <button type="submit" name="add" class="mp-btn mp-lg" data-cta><span data-t="cta">Add to cart</span><span data-t="total">{{ cur.price | money }}</span></button>
             </div>
           {%- endform -%}
           <p class="mp-err" role="alert" data-err hidden></p>
-          
+          {%- if pct > 0 -%}<p class="mp-fine">The {{ pct }}% discount is applied in your cart when you buy 2 bottles or more.</p>{%- endif -%}
         </div>
       {%- endif -%}
       <ul class="mp-tri" aria-label="Shipping and guarantee">
-        <li>{{ ic_ret }}<span>{% if request.locale.iso_code == 'es' %}¿No te gusta? Devolución en 60 días.{% elsif request.locale.iso_code == 'fr' %}Vous n’aimez pas ? Retour sous 60 jours.{% else %}Don’t like it? Return within 60 days.{% endif %}</span></li>
-        {%- if free != blank or ship_alt != blank -%}<li>{{ ic_truck }}<span>{% if free == blank %}{{ ship_alt }}{% else %}{% if request.locale.iso_code == 'es' %}Envío gratis {% if cc == 'US' %}en EE. UU. {% endif %}desde {{ free }}{% elsif request.locale.iso_code == 'fr' %}Livraison gratuite dès {{ free }}{% else %}Free {% if cc == 'US' %}US {% endif %}shipping from {{ free }}{% endif %}{% endif %}</span></li>{%- endif -%}
-        {%- if true -%}<li>{{ ic_box }}<span>{% if request.locale.iso_code == 'es' %}Entrega en 2–4 días hábiles{% elsif request.locale.iso_code == 'fr' %}Livré en 2 à 4 jours ouvrés{% else %}Delivered in 2–4 business days{% endif %}</span></li>{%- endif -%}
+        <li>{{ ic_ret }}<span>Don’t like it? Return within 60 days.</span></li>
+        {%- if free != blank -%}<li>{{ ic_truck }}<span>Free {% if cc == 'US' %}US {% endif %}shipping from {{ free }}</span></li>{%- endif -%}
+        {%- if cc == 'US' -%}<li>{{ ic_box }}<span>Delivered in 2–4 business days</span></li>{%- endif -%}
       </ul>
     </div>
   </div>
 
-  {%- capture back_btn -%}<button type="button" class="mp-btn mp-ghost" data-act="jump" data-v="mp-pdp-offer"><span>{% if request.locale.iso_code == 'es' %}↑ Volver a la oferta{% elsif request.locale.iso_code == 'fr' %}↑ Retour à l’offre{% else %}↑ Back to the offer{% endif %}</span>{% if pct > 0 %}<span class="mp-bo-p">{{ back_txt }}</span>{% endif %}</button>{%- endcapture -%}
+  {%- capture back_btn -%}<button type="button" class="mp-btn mp-ghost" data-act="jump" data-v="mp-pdp-offer"><span>↑ Back to the offer</span>{% if pct > 0 %}<span class="mp-bo-p">{{ back_txt }}</span>{% endif %}</button>{%- endcapture -%}
 
   {%- for block in section.blocks -%}
     {%- case block.type -%}
       {%- when 'survey' -%}
-        <section class="mp-svy" aria-labelledby="mp-h-svy" {{ block.shopify_attributes }}><h3 id="mp-h-svy">{% if request.locale.iso_code == 'es' and block.settings.heading == 'We asked our customers' %}Preguntamos a nuestros clientes{% elsif request.locale.iso_code == 'fr' and block.settings.heading == 'We asked our customers' %}Nous avons interrogé nos clients{% else %}{{ block.settings.heading | escape }}{% endif %}</h3>
+        <section class="mp-svy" aria-labelledby="mp-h-svy" {{ block.shopify_attributes }}><h3 id="mp-h-svy">{{ block.settings.heading | escape }}</h3>
           <ul class="mp-svy-g">
-            <li><strong>{{ block.settings.pct_1 }}%</strong><span>{% if request.locale.iso_code == 'es' and block.settings.text_1 == "say it is a close or exact match to the designer scent" %}dicen que es una coincidencia cercana o exacta con el aroma de diseñador{% elsif request.locale.iso_code == 'fr' and block.settings.text_1 == "say it is a close or exact match to the designer scent" %}disent que c’est une correspondance proche ou exacte du parfum de créateur{% else %}{{ block.settings.text_1 | escape }}{% endif %}</span></li>
-            <li><strong>{{ block.settings.pct_2 }}%</strong><span>{% if request.locale.iso_code == 'es' and block.settings.text_2 == "get compliments when they wear it" %}reciben cumplidos al usarlo{% elsif request.locale.iso_code == 'fr' and block.settings.text_2 == "get compliments when they wear it" %}reçoivent des compliments en le portant{% else %}{{ block.settings.text_2 | escape }}{% endif %}</span></li>
-            <li><strong>{{ block.settings.pct_3 }}%</strong><span>{% if request.locale.iso_code == 'es' and block.settings.text_3 == "would recommend it to a friend" %}lo recomendarían a un amigo{% elsif request.locale.iso_code == 'fr' and block.settings.text_3 == "would recommend it to a friend" %}le recommanderaient à un ami{% else %}{{ block.settings.text_3 | escape }}{% endif %}</span></li>
+            <li><strong>{{ block.settings.pct_1 }}%</strong><span>{{ block.settings.text_1 | escape }}</span></li>
+            <li><strong>{{ block.settings.pct_2 }}%</strong><span>{{ block.settings.text_2 | escape }}</span></li>
+            <li><strong>{{ block.settings.pct_3 }}%</strong><span>{{ block.settings.text_3 | escape }}</span></li>
           </ul></section>
       {%- when 'trustpilot' -%}
         {%- render 'mgx-pdp-trustpilot', block: block -%}
       {%- when 'faq' -%}
-        <section class="mp-pdp-sec mp-faq" aria-labelledby="mp-h-faq" {{ block.shopify_attributes }}><h3 id="mp-h-faq">{% if request.locale.iso_code == 'es' %}Preguntas frecuentes{% elsif request.locale.iso_code == 'fr' %}Questions fréquentes{% else %}FAQs{% endif %}</h3>
+        <section class="mp-pdp-sec mp-faq" aria-labelledby="mp-h-faq" {{ block.shopify_attributes }}><h3 id="mp-h-faq">FAQs</h3>
           {%- if orig != blank -%}
-            <details><summary>{% if request.locale.iso_code == 'es' %}¿{{ name | escape }} es lo mismo que {{ orig | escape }}?{% elsif request.locale.iso_code == 'fr' %}{{ name | escape }} est-il identique à {{ orig | escape }} ?{% else %}Is {{ name | escape }} the same as {{ orig | escape }}?{% endif %}</summary><p>{% if request.locale.iso_code == 'es' %}No. {{ name | escape }} está inspirado en {{ orig | escape }}, que fabrica la casa de diseño. Es un producto distinto, vendido por MAGYX. {% if top != blank %}Indicamos las notas de salida, corazón y fondo ({{ top | escape }}; {{ heart | escape }}; {{ base_n | escape }}) para que las compares con el original y juzgues tú mismo. {% endif %}El aroma es personal y cómo huele un perfume varía de una persona a otra. ¿No te gusta? Devolución en 60 días.{% elsif request.locale.iso_code == 'fr' %}Non. {{ name | escape }} est inspiré de {{ orig | escape }}, créé par la maison de couture. C’est un produit différent, vendu par MAGYX. {% if top != blank %}Nous indiquons les notes de tête, de cœur et de fond ({{ top | escape }} ; {{ heart | escape }} ; {{ base_n | escape }}) pour que vous puissiez les comparer à l’original et juger par vous-même. {% endif %}Le parfum est personnel et l’odeur varie d’une personne à l’autre. Vous n’aimez pas ? Retour sous 60 jours.{% else %}No. {{ name | escape }} is inspired by {{ orig | escape }}, which is made by the designer house. It is a different product, sold by MAGYX. {% if top != blank %}We list the full top, heart and base notes ({{ top | escape }}; {{ heart | escape }}; {{ base_n | escape }}) so you can compare them with the original and judge for yourself. {% endif %}Scent is personal, and how a fragrance smells varies from one person to the next. Don’t like it? Return within 60 days.{% endif %}</p></details>
+            <details><summary>Is {{ name | escape }} the same as {{ orig | escape }}?</summary><p>No. {{ name | escape }} is inspired by {{ orig | escape }}, which is made by the designer house. It is a different product, sold by MAGYX. {% if top != blank %}We list the full top, heart and base notes ({{ top | escape }}; {{ heart | escape }}; {{ base_n | escape }}) so you can compare them with the original and judge for yourself. {% endif %}Scent is personal, and how a fragrance smells varies from one person to the next. Don’t like it? Return within 60 days.</p></details>
           {%- endif -%}
           {%- if top != blank -%}
-            <details><summary>{% if request.locale.iso_code == 'es' %}¿A qué huele {{ name | escape }}?{% elsif request.locale.iso_code == 'fr' %}Quelle est l’odeur de {{ name | escape }} ?{% else %}What does {{ name | escape }} smell like?{% endif %}</summary><p>{% if request.locale.iso_code == 'es' %}{% if m.scent_family.value != blank %}Pertenece a la familia {{ m.scent_family.value | escape }}. {% endif %}Se abre con {{ top | escape }}, pasa a un corazón de {{ heart | escape }} y se asienta en {{ base_n | escape }}. La sección de notas de esta página muestra cada una, en el orden en que las notarás en la piel.{% elsif request.locale.iso_code == 'fr' %}{% if m.scent_family.value != blank %}Il appartient à la famille {{ m.scent_family.value | escape }}. {% endif %}Il s’ouvre sur {{ top | escape }}, évolue vers un cœur de {{ heart | escape }} et se pose sur {{ base_n | escape }}. La section des notes de cette page les détaille, dans l’ordre où vous les sentirez sur la peau.{% else %}{% if m.scent_family.value != blank %}It sits in the {{ m.scent_family.value | escape }} family and is {{ made_for }}. {% endif %}It opens with {{ top | escape }}, moves into a heart of {{ heart | escape }}, and dries down to {{ base_n | escape }}. The notes section on this page shows each one, in the order you will meet them on skin.{% endif %}</p></details>
+            <details><summary>What does {{ name | escape }} smell like?</summary><p>{% if m.scent_family.value != blank %}It sits in the {{ m.scent_family.value | escape }} family and is {{ made_for }}. {% endif %}It opens with {{ top | escape }}, moves into a heart of {{ heart | escape }}, and dries down to {{ base_n | escape }}. The notes section on this page shows each one, in the order you will meet them on skin.</p></details>
           {%- endif -%}
           {%- assign s_off = std.price | times: pct | divided_by: 100 -%}
           {%- assign s3 = std.price | minus: s_off | times: 3 -%}
           {%- assign s5 = std.price | minus: s_off | times: 5 -%}
-          <details><summary>{% if request.locale.iso_code == 'es' %}¿Cuánto cuesta {{ h1 | escape }} y cuánto cuestan los sets?{% elsif request.locale.iso_code == 'fr' %}Combien coûte {{ h1 | escape }} et combien coûtent les lots ?{% else %}How much does {{ h1 | escape }} cost, and what do sets cost?{% endif %}</summary><p>{% if request.locale.iso_code == 'es' %}Un frasco Standard de 50 ml cuesta {{ std.price | money }}.{% if pct > 0 %} Compra 2 frascos o más y el {{ pct }} % se descuenta en tu carrito: 3 frascos Standard cuestan {{ s3 | money }} y 5 cuestan {{ s5 | money }}, con cualquier mezcla de aromas.{% endif %}{% if int != blank %} Intense cuesta {{ int.price | money }} el frasco.{% endif %}{% if orig_cents > 0 %} Como referencia, el precio del original que tenemos registrado es {{ orig_cents | money_without_trailing_zeros }}. Los precios de las tiendas varían.{% endif %}{% elsif request.locale.iso_code == 'fr' %}Un flacon Standard de 50 ml coûte {{ std.price | money }}.{% if pct > 0 %} Achetez 2 flacons ou plus et {{ pct }} % sont déduits dans votre panier : 3 flacons Standard coûtent {{ s3 | money }} et 5 coûtent {{ s5 | money }}, en mélangeant les parfums comme vous voulez.{% endif %}{% if int != blank %} Intense coûte {{ int.price | money }} le flacon.{% endif %}{% if orig_cents > 0 %} À titre de comparaison, le prix du parfum original que nous avons en dossier est de {{ orig_cents | money_without_trailing_zeros }}. Les prix des revendeurs varient.{% endif %}{% else %}One Standard 50 mL bottle is {{ std.price | money }}.{% if pct > 0 %} Buy 2 bottles or more and {{ pct }}% comes off in your cart: any 3 Standard bottles are {{ s3 | money }} and any 5 are {{ s5 | money }}, in any mix of scents.{% endif %}{% if int != blank %} Intense is {{ int.price | money }} as a single bottle.{% endif %}{% if orig_cents > 0 %} For comparison, the designer price we have on file for the original is {{ orig_cents | money_without_trailing_zeros }}. Retailers’ prices vary.{% endif %}{% endif %}</p></details>
-          <details><summary>{% if request.locale.iso_code == 'es' %}¿Qué diferencia hay entre Standard e Intense?{% elsif request.locale.iso_code == 'fr' %}Quelle est la différence entre Standard et Intense ?{% else %}What is the difference between Standard and Intense?{% endif %}</summary><p>{% if request.locale.iso_code == 'es' %}Standard es nuestra intensidad base, con un 20 % de aceite de perfume según MAGYX. Intense es la versión más potente, con un 30 %{% if int != blank and int.price > std.price %}, por +{{ int.price | minus: std.price | money }} en un frasco{% endif %}.{% if int == blank %} {{ h1 | escape }} está disponible en Standard.{% endif %}{% elsif request.locale.iso_code == 'fr' %}Standard est notre intensité de base, à 20 % d’huile de parfum selon MAGYX. Intense est la version plus puissante, à 30 %{% if int != blank and int.price > std.price %}, pour +{{ int.price | minus: std.price | money }} sur un flacon{% endif %}.{% if int == blank %} {{ h1 | escape }} est disponible en Standard.{% endif %}{% else %}Standard is our core strength at 20% perfume oil, as stated by MAGYX. Intense is the stronger version at 30%{% if int != blank and int.price > std.price %}, for +{{ int.price | minus: std.price | money }} on a single bottle{% endif %}.{% if int == blank %} {{ h1 | escape }} is available in Standard.{% endif %}{% endif %}</p></details>
-          <details><summary>{% if request.locale.iso_code == 'es' %}¿Cuánto dura?{% elsif request.locale.iso_code == 'fr' %}Combien de temps tient-il ?{% else %}How long does it last?{% endif %}</summary><p>{% if request.locale.iso_code == 'es' %}MAGYX indica más de 12 horas de duración. Es una cifra comunicada por la marca y no se ha probado de forma independiente. Cuánto dura un perfume depende de tu piel, del clima y de cuántas pulverizaciones uses, y los comentarios de compradores de esta página describen usos individuales. Si no dura como esperabas, se aplica la garantía de 60 días.{% elsif request.locale.iso_code == 'fr' %}MAGYX annonce plus de 12 heures de tenue. C’est un chiffre communiqué par la marque, non testé de façon indépendante. La tenue d’un parfum dépend de votre peau, de la météo et du nombre de vaporisations, et les commentaires d’acheteurs de cette page décrivent des usages individuels. Si la tenue ne vous convient pas, la garantie de 60 jours s’applique.{% else %}MAGYX states 12+ hours of longevity. That is a brand-reported figure and has not been independently tested. How long any perfume lasts depends on your skin, the weather and how many sprays you use, and the buyer comments on this page describe individual wear. If it does not last the way you hoped, the 60-day guarantee applies.{% endif %}</p></details>
-          <details><summary>{% if request.locale.iso_code == 'es' %}¿De dónde viene el aceite de perfume y dónde se fabrica?{% elsif request.locale.iso_code == 'fr' %}D’où vient l’huile de parfum et où est-il fabriqué ?{% else %}Where does the perfume oil come from, and where is it made?{% endif %}</summary><p>{% if request.locale.iso_code == 'es' %}Nuestro aceite de perfume procede de Grasse (Francia) y Suiza, y cada frasco se fabrica en la UE. Cada frasco es de 50 ml{% if cc == 'US' %} (1,7 fl oz){% endif %}, y desarrollamos nuestras fórmulas para cumplir las normas IFRA.{% elsif request.locale.iso_code == 'fr' %}Notre huile de parfum provient de Grasse (France) et de Suisse, et chaque flacon est fabriqué dans l’UE. Chaque flacon fait 50 ml{% if cc == 'US' %} (1,7 fl oz){% endif %}, et nous développons nos formules pour respecter les normes IFRA.{% else %}Our perfume oil is sourced from Grasse, France and Switzerland, and every bottle is made in the EU. Each bottle is 50 mL{% if cc == 'US' %} (1.7 fl oz){% endif %}, and we develop our formulas to comply with IFRA standards.{% endif %}</p></details>
-          <details><summary>{% if request.locale.iso_code == 'es' %}¿Y si no me gusta?{% elsif request.locale.iso_code == 'fr' %}Et si je n’aime pas ?{% else %}What if I do not like it?{% endif %}</summary><p>{% if request.locale.iso_code == 'es' %}¿No te gusta? Devolución en 60 días. Las condiciones completas están en la{% elsif request.locale.iso_code == 'fr' %}Vous n’aimez pas ? Retour sous 60 jours. Les conditions complètes figurent dans la{% else %}Don’t like it? Return within 60 days. Full terms are in the{% endif %} <a href="{{ shop.refund_policy.url }}">{% if request.locale.iso_code == 'es' %}política de reembolso{% elsif request.locale.iso_code == 'fr' %}politique de remboursement{% else %}refund policy{% endif %}</a>.</p></details>
-          <details><summary>{% if request.locale.iso_code == 'es' %}¿Cuánto tarda la entrega y cuánto cuesta el envío?{% elsif request.locale.iso_code == 'fr' %}Quel est le délai de livraison et combien coûte l’expédition ?{% else %}How long does delivery take, and what does shipping cost?{% endif %}</summary><p>{% if cc == 'US' %}{% if request.locale.iso_code == 'es' %}Los pedidos se procesan en 1 día hábil tras el pago y se entregan en 2–4 días hábiles. El envío en EE. UU. cuesta $6.99 y es gratis en pedidos de $75 o más. {% elsif request.locale.iso_code == 'fr' %}Les commandes sont traitées sous 1 jour ouvré après paiement et livrées en 2 à 4 jours ouvrés. L’expédition aux États-Unis coûte 6,99 $ et est gratuite dès 75 $. {% else %}Orders are processed within 1 business day after payment and delivered in 2–4 business days. US shipping is $6.99, and it is free on orders of $75 or more. {% endif %}{% elsif free != blank %}{% if request.locale.iso_code == 'es' %}El envío es gratis en pedidos de {{ free }} o más. {% elsif request.locale.iso_code == 'fr' %}L’expédition est gratuite dès {{ free }}. {% else %}Shipping is free on orders of {{ free }} or more. {% endif %}{% endif %}{% if request.locale.iso_code == 'es' %}Consulta la{% elsif request.locale.iso_code == 'fr' %}Consultez la{% else %}See the{% endif %} <a href="{{ shop.shipping_policy.url }}">{% if request.locale.iso_code == 'es' %}política de envíos{% elsif request.locale.iso_code == 'fr' %}politique d’expédition{% else %}shipping policy{% endif %}</a> {% if request.locale.iso_code == 'es' %}para más detalles.{% elsif request.locale.iso_code == 'fr' %}pour les détails.{% else %}for the details.{% endif %}</p></details>
+          <details><summary>How much does {{ h1 | escape }} cost, and what do sets cost?</summary><p>One Standard 50 mL bottle is {{ std.price | money }}.{% if pct > 0 %} Buy 2 bottles or more and {{ pct }}% comes off in your cart: any 3 Standard bottles are {{ s3 | money }} and any 5 are {{ s5 | money }}, in any mix of scents.{% endif %}{% if int != blank %} Intense is {{ int.price | money }} as a single bottle.{% endif %}{% if orig_cents > 0 %} For comparison, the designer price we have on file for the original is {{ orig_cents | money_without_trailing_zeros }}. Retailers’ prices vary.{% endif %}</p></details>
+          <details><summary>What is the difference between Standard and Intense?</summary><p>Standard is our core strength at 20% perfume oil, as stated by MAGYX. Intense is the stronger version at 30%{% if int != blank and int.price > std.price %}, for +{{ int.price | minus: std.price | money }} on a single bottle{% endif %}.{% if int == blank %} {{ h1 | escape }} is available in Standard.{% endif %}</p></details>
+          <details><summary>How long does it last?</summary><p>MAGYX states 12+ hours of longevity. That is a brand-reported figure and has not been independently tested. How long any perfume lasts depends on your skin, the weather and how many sprays you use, and the buyer comments on this page describe individual wear. If it does not last the way you hoped, the 60-day guarantee applies.</p></details>
+          <details><summary>Where does the perfume oil come from, and where is it made?</summary><p>Our perfume oil is sourced from Grasse, France and Switzerland, and every bottle is made in the EU. Each bottle is 50 mL (1.7 fl oz), and we develop our formulas to comply with IFRA standards.</p></details>
+          <details><summary>What if I do not like it?</summary><p>Don’t like it? Return within 60 days. Full terms are in the <a href="{{ shop.refund_policy.url }}">refund policy</a>.</p></details>
+          <details><summary>How long does delivery take, and what does shipping cost?</summary><p>{% if cc == 'US' %}Orders are processed within 1 business day after payment and delivered in 2–4 business days. US shipping is $6.99, and it is free on orders of $75 or more. {% elsif free != blank %}Shipping is free on orders of {{ free }} or more. {% endif %}See the <a href="{{ shop.shipping_policy.url }}">shipping policy</a> for the details.</p></details>
         </section>
       {%- when 'jump_links' -%}
-        <nav class="mp-pnav" aria-label="{% if request.locale.iso_code == 'es' %}En esta página{% elsif request.locale.iso_code == 'fr' %}Sur cette page{% else %}On this page{% endif %}" {{ block.shopify_attributes }}><button type="button" data-act="jump" data-v="mp-pdp-vids">{% if request.locale.iso_code == 'es' %}Vídeos{% elsif request.locale.iso_code == 'fr' %}Vidéos{% else %}Videos{% endif %}</button><button type="button" data-act="jump" data-v="mp-h-cmp">{% if request.locale.iso_code == 'es' %}Comparar{% elsif request.locale.iso_code == 'fr' %}Comparer{% else %}Compare{% endif %}</button><button type="button" data-act="jump" data-v="mp-notes">{% if request.locale.iso_code == 'es' %}Notas{% elsif request.locale.iso_code == 'fr' %}Notes{% else %}Notes{% endif %}</button><button type="button" data-act="jump" data-v="mp-h-form">{% if request.locale.iso_code == 'es' %}Fórmula{% elsif request.locale.iso_code == 'fr' %}Formule{% else %}Formula{% endif %}</button><button type="button" data-act="jump" data-v="mp-brandrev">{% if request.locale.iso_code == 'es' %}Opiniones{% elsif request.locale.iso_code == 'fr' %}Avis{% else %}Reviews{% endif %}</button><button type="button" data-act="jump" data-v="mp-h-faq">{% if request.locale.iso_code == 'es' %}Preguntas frecuentes{% elsif request.locale.iso_code == 'fr' %}Questions fréquentes{% else %}FAQs{% endif %}</button></nav>
+        <nav class="mp-pnav" aria-label="On this page" {{ block.shopify_attributes }}><button type="button" data-act="jump" data-v="mp-pdp-vids">Videos</button><button type="button" data-act="jump" data-v="mp-h-cmp">Compare</button><button type="button" data-act="jump" data-v="mp-notes">Notes</button><button type="button" data-act="jump" data-v="mp-h-form">Formula</button><button type="button" data-act="jump" data-v="mp-brandrev">Reviews</button><button type="button" data-act="jump" data-v="mp-h-faq">FAQs</button></nav>
       {%- when 'videos' -%}
         {%- render 'mgx-pdp-videos', block: block -%}
       {%- when 'back_to_offer' -%}
@@ -354,20 +329,20 @@
           <div class="mp-vst" role="table" aria-labelledby="mp-h-cmp">
             <div class="mp-vst-r mp-vst-h" role="row"><span class="mp-vst-l" role="rowheader">vs</span><div class="mp-vst-u" role="cell">{{ base.featured_image | image_url: width: 500 | image_tag: loading: 'lazy', alt: name, widths: '250, 500', sizes: '260px' }}<strong>{{ name | escape }}</strong><span data-t="strength">{% if start_int %}Intense{% else %}Standard{% endif %}, 50 mL</span></div><div class="mp-vst-t" role="cell">{% if orig_img != blank %}{{ orig_img | image_url: width: 500 | image_tag: loading: 'lazy', alt: orig, widths: '250, 500', sizes: '260px' }}{% endif %}<strong>{{ orig | escape }}</strong></div></div>
             {%- if orig_cents > cur.price -%}
-            <div class="mp-vst-r mp-vst-p" role="row"><span class="mp-vst-l" role="rowheader">{% if request.locale.iso_code == 'es' %}Precio{% elsif request.locale.iso_code == 'fr' %}Prix{% else %}Price{% endif %}</span><div class="mp-vst-u" role="cell"><strong data-t="p1">{{ cur.price | money }}</strong><span data-t="lesspct">{{ cur.price | times: 100.0 | divided_by: orig_cents | ceil | times: -1 | plus: 100 }}{% if request.locale.iso_code == 'es' %}% menos{% elsif request.locale.iso_code == 'fr' %}% de moins{% else %}% less{% endif %}</span></div><div class="mp-vst-t" role="cell"><strong>{{ orig_cents | money }}</strong></div></div>
-            <div class="mp-vst-r" role="row"><span class="mp-vst-l" role="rowheader">{% if request.locale.iso_code == 'es' %}Qué compras con {{ orig_cents | money_without_trailing_zeros }}{% elsif request.locale.iso_code == 'fr' %}Ce que vous obtenez pour {{ orig_cents | money_without_trailing_zeros }}{% else %}What {{ orig_cents | money_without_trailing_zeros }} buys{% endif %}</span><div class="mp-vst-u" role="cell">{% assign buys = orig_cents | divided_by: cur.price %}<span data-t="buys">{{ buys }} {% if request.locale.iso_code == 'es' %}frasco{% if buys > 1 %}s{% endif %}{% elsif request.locale.iso_code == 'fr' %}flacon{% if buys > 1 %}s{% endif %}{% else %}bottle{% if buys > 1 %}s{% endif %}{% endif %}</span></div><div class="mp-vst-t" role="cell">{% if request.locale.iso_code == 'es' %}1 frasco{% elsif request.locale.iso_code == 'fr' %}1 flacon{% else %}1 bottle{% endif %}</div></div>
+            <div class="mp-vst-r mp-vst-p" role="row"><span class="mp-vst-l" role="rowheader">Price</span><div class="mp-vst-u" role="cell"><strong data-t="p1">{{ cur.price | money }}</strong><span data-t="lesspct">{{ cur.price | times: 100.0 | divided_by: orig_cents | ceil | times: -1 | plus: 100 }}% less</span></div><div class="mp-vst-t" role="cell"><strong>{{ orig_cents | money }}</strong></div></div>
+            <div class="mp-vst-r" role="row"><span class="mp-vst-l" role="rowheader">What {{ orig_cents | money_without_trailing_zeros }} buys</span><div class="mp-vst-u" role="cell">{% assign buys = orig_cents | divided_by: cur.price %}<span data-t="buys">{{ buys }} bottle{% if buys > 1 %}s{% endif %}</span></div><div class="mp-vst-t" role="cell">1 bottle</div></div>
             {%- endif -%}
-            <div class="mp-vst-r" role="row"><span class="mp-vst-l" role="rowheader">{% if request.locale.iso_code == 'es' %}Aroma{% elsif request.locale.iso_code == 'fr' %}Parfum{% else %}Scent{% endif %}</span><div class="mp-vst-u" role="cell">{% if request.locale.iso_code == 'es' %}95 % como el original{% elsif request.locale.iso_code == 'fr' %}95 % comme l’original{% else %}95% like the original{% endif %}</div><div class="mp-vst-t" role="cell">{% if request.locale.iso_code == 'es' %}El original{% elsif request.locale.iso_code == 'fr' %}L’original{% else %}The original{% endif %}</div></div>
-            <div class="mp-vst-r" role="row"><span class="mp-vst-l" role="rowheader">{% if request.locale.iso_code == 'es' %}Intensidad{% elsif request.locale.iso_code == 'fr' %}Intensité{% else %}Strength{% endif %}</span><div class="mp-vst-u" role="cell"><span data-t="oilrow">{% if start_int %}30{% else %}20{% endif %}{% if request.locale.iso_code == 'es' %}% de aceite de perfume, de origen UE{% elsif request.locale.iso_code == 'fr' %}% d’huile de parfum, d’origine UE{% else %}% perfume oil, sourced from the EU{% endif %}</span></div><div class="mp-vst-t" role="cell">{% if request.locale.iso_code == 'es' %}Intensidad del diseñador{% elsif request.locale.iso_code == 'fr' %}Intensité du parfum de créateur{% else %}Designer strength{% endif %}</div></div>
+            <div class="mp-vst-r" role="row"><span class="mp-vst-l" role="rowheader">Scent</span><div class="mp-vst-u" role="cell">95% like the original</div><div class="mp-vst-t" role="cell">The original</div></div>
+            <div class="mp-vst-r" role="row"><span class="mp-vst-l" role="rowheader">Strength</span><div class="mp-vst-u" role="cell"><span data-t="oilrow">{% if start_int %}30{% else %}20{% endif %}% perfume oil, sourced from France</span></div><div class="mp-vst-t" role="cell">Designer strength</div></div>
             {%- if free != blank -%}
-            <div class="mp-vst-r" role="row"><span class="mp-vst-l" role="rowheader">{% if cc == 'US' %}US shipping{% else %}Shipping{% endif %}</span><div class="mp-vst-u" role="cell">{% if request.locale.iso_code == 'es' %}Gratis desde{% elsif request.locale.iso_code == 'fr' %}Gratuite dès{% else %}Free from{% endif %} {{ free }}</div><div class="mp-vst-t" role="cell">{% if request.locale.iso_code == 'es' %}Según la tienda{% elsif request.locale.iso_code == 'fr' %}Selon la boutique{% else %}Set by the store{% endif %}</div></div>
+            <div class="mp-vst-r" role="row"><span class="mp-vst-l" role="rowheader">{% if cc == 'US' %}US shipping{% else %}Shipping{% endif %}</span><div class="mp-vst-u" role="cell">Free from {{ free }}</div><div class="mp-vst-t" role="cell">Set by the store</div></div>
             {%- endif -%}
-            <div class="mp-vst-r" role="row"><span class="mp-vst-l" role="rowheader">{% if request.locale.iso_code == 'es' %}Devoluciones{% elsif request.locale.iso_code == 'fr' %}Retours{% else %}Returns{% endif %}</span><div class="mp-vst-u" role="cell">{% if request.locale.iso_code == 'es' %}En 60 días{% elsif request.locale.iso_code == 'fr' %}Sous 60 jours{% else %}Within 60 days{% endif %}</div><div class="mp-vst-t" role="cell">{% if request.locale.iso_code == 'es' %}Según la tienda{% elsif request.locale.iso_code == 'fr' %}Selon la boutique{% else %}Set by the store{% endif %}</div></div>
+            <div class="mp-vst-r" role="row"><span class="mp-vst-l" role="rowheader">Returns</span><div class="mp-vst-u" role="cell">Within 60 days</div><div class="mp-vst-t" role="cell">Set by the store</div></div>
           </div></section>
         {%- endif -%}
       {%- when 'notes' -%}
         {%- if top != blank -%}
-        <section class="mp-notesd" id="mp-notes" aria-labelledby="mp-h-notes" {{ block.shopify_attributes }}><p class="mp-nd-k">{% if request.locale.iso_code == 'es' %}Las notas{% elsif request.locale.iso_code == 'fr' %}Les notes{% else %}The notes{% endif %}</p><h3 id="mp-h-notes">{{ note_head | escape }}</h3>{% if orig != blank %}<p class="mp-nd-i">A scent profile inspired by {{ orig | escape }}</p>{% endif %}
+        <section class="mp-notesd" id="mp-notes" aria-labelledby="mp-h-notes" {{ block.shopify_attributes }}><p class="mp-nd-k">The notes</p><h3 id="mp-h-notes">{{ note_head | escape }}</h3>{% if orig != blank %}<p class="mp-nd-i">A scent profile inspired by {{ orig | escape }}</p>{% endif %}
           <ul class="mp-fmn">
             {%- for tier in (1..3) -%}
               {%- liquid
@@ -404,38 +379,38 @@
             {%- endfor -%}
           </ul>
           <dl class="mp-fma">
-            {%- if m.scent_family.value != blank -%}<div><dt>{% if request.locale.iso_code == 'es' %}Familia{% elsif request.locale.iso_code == 'fr' %}Famille{% else %}Family{% endif %}</dt><dd>{{ m.scent_family.value | escape }}</dd></div>{%- endif -%}
-            {%- if m.occasion.value != blank -%}<div><dt>{% if request.locale.iso_code == 'es' %}Ocasión{% elsif request.locale.iso_code == 'fr' %}Occasion{% else %}Occasion{% endif %}</dt><dd>{{ m.occasion.value | escape }}</dd></div>{%- endif -%}
-            {%- if m.wearing_season.value != blank -%}<div><dt>{% if request.locale.iso_code == 'es' %}Temporada{% elsif request.locale.iso_code == 'fr' %}Saison{% else %}Season{% endif %}</dt><dd>{{ m.wearing_season.value | split: '→' | last | strip | escape }}</dd></div>{%- endif -%}
+            {%- if m.scent_family.value != blank -%}<div><dt>Family</dt><dd>{{ m.scent_family.value | escape }}</dd></div>{%- endif -%}
+            {%- if m.occasion.value != blank -%}<div><dt>Occasion</dt><dd>{{ m.occasion.value | escape }}</dd></div>{%- endif -%}
+            {%- if m.wearing_season.value != blank -%}<div><dt>Season</dt><dd>{{ m.wearing_season.value | split: '→' | last | strip | escape }}</dd></div>{%- endif -%}
           </dl></section>
         {%- endif -%}
       {%- when 'unfolds' -%}
         {%- if top != blank -%}
         <section class="mp-evo" id="mp-pdp-evo" aria-labelledby="mp-h-evo" {{ block.shopify_attributes }}><h3 id="mp-h-evo">How {{ h1 | escape }} unfolds</h3>
           <ol class="mp-ev3">
-            <li><b>{% if request.locale.iso_code == 'es' %}Salida{% elsif request.locale.iso_code == 'fr' %}Tête{% else %}Opening{% endif %}</b><small>{% if request.locale.iso_code == 'es' %}Notas de salida{% elsif request.locale.iso_code == 'fr' %}Notes de tête{% else %}Top notes{% endif %}</small><ul class="mp-ntiles">{% assign ns = top | split: ',' %}{% for x in ns %}{% render 'mgx-pdp-note', note: x %}{% endfor %}</ul></li>
-            <li><b>{% if request.locale.iso_code == 'es' %}Corazón{% elsif request.locale.iso_code == 'fr' %}Cœur{% else %}Heart{% endif %}</b><small>{% if request.locale.iso_code == 'es' %}Notas de corazón{% elsif request.locale.iso_code == 'fr' %}Notes de cœur{% else %}Heart notes{% endif %}</small><ul class="mp-ntiles">{% assign ns = heart | split: ',' %}{% for x in ns %}{% render 'mgx-pdp-note', note: x %}{% endfor %}</ul></li>
-            <li><b>{% if request.locale.iso_code == 'es' %}Fondo{% elsif request.locale.iso_code == 'fr' %}Fond{% else %}Dry-down{% endif %}</b><small>{% if request.locale.iso_code == 'es' %}Notas de fondo{% elsif request.locale.iso_code == 'fr' %}Notes de fond{% else %}Base notes{% endif %}</small><ul class="mp-ntiles">{% assign ns = base_n | split: ',' %}{% for x in ns %}{% render 'mgx-pdp-note', note: x %}{% endfor %}</ul></li>
+            <li><b>Opening</b><small>Top notes</small><ul class="mp-ntiles">{% assign ns = top | split: ',' %}{% for x in ns %}{% render 'mgx-pdp-note', note: x %}{% endfor %}</ul></li>
+            <li><b>Heart</b><small>Heart notes</small><ul class="mp-ntiles">{% assign ns = heart | split: ',' %}{% for x in ns %}{% render 'mgx-pdp-note', note: x %}{% endfor %}</ul></li>
+            <li><b>Dry-down</b><small>Base notes</small><ul class="mp-ntiles">{% assign ns = base_n | split: ',' %}{% for x in ns %}{% render 'mgx-pdp-note', note: x %}{% endfor %}</ul></li>
           </ol></section>
         {%- endif -%}
       {%- when 'formula' -%}
-        <section class="mp-formula" aria-labelledby="mp-h-form" {{ block.shopify_attributes }}><h3 id="mp-h-form">{% if request.locale.iso_code == 'es' %}Qué lleva el frasco{% elsif request.locale.iso_code == 'fr' %}Ce que contient le flacon{% else %}What goes into the bottle{% endif %}</h3>
-          <ol class="mp-steps"><li><b>{% if request.locale.iso_code == 'es' %}Aceite de perfume{% elsif request.locale.iso_code == 'fr' %}Huile de parfum{% else %}Perfume oil{% endif %}</b><span>{% if request.locale.iso_code == 'es' %}Standard es nuestra intensidad base. Intense es la versión más potente.{% elsif request.locale.iso_code == 'fr' %}Standard est notre intensité de base. Intense est la version plus puissante.{% else %}Standard is our core strength. Intense is the stronger version.{% endif %}</span></li><li><b>{% if request.locale.iso_code == 'es' %}Origen{% elsif request.locale.iso_code == 'fr' %}Origine{% else %}Origin{% endif %}</b><span>{% if request.locale.iso_code == 'es' %}Incluye aceite de perfume de Grasse, Francia. Fabricado en la UE.{% elsif request.locale.iso_code == 'fr' %}Contient de l’huile de parfum de Grasse, en France. Fabriqué dans l’UE.{% else %}Includes perfume oil sourced from Grasse, France. Made in the EU.{% endif %}</span></li><li><b>{% if request.locale.iso_code == 'es' %}Normas{% elsif request.locale.iso_code == 'fr' %}Normes{% else %}Standards{% endif %}</b><span>{% if request.locale.iso_code == 'es' %}Desarrollado para cumplir las normas IFRA.{% elsif request.locale.iso_code == 'fr' %}Développé pour respecter les normes IFRA.{% else %}Developed to comply with IFRA standards.{% endif %}</span></li><li><b>{% if request.locale.iso_code == 'es' %}Tamaño{% elsif request.locale.iso_code == 'fr' %}Contenance{% else %}Size{% endif %}</b><span>{% if cc == 'US' %}1.7 fl oz (50 ml){% else %}50 ml{% endif %} {% if request.locale.iso_code == 'es' %}en cada frasco.{% elsif request.locale.iso_code == 'fr' %}dans chaque flacon.{% else %}in every bottle.{% endif %}</span></li></ol></section>
+        <section class="mp-formula" aria-labelledby="mp-h-form" {{ block.shopify_attributes }}><h3 id="mp-h-form">What goes into the bottle</h3>
+          <ol class="mp-steps"><li><b>Perfume oil</b><span>Standard is our core strength. Intense is the stronger version.</span></li><li><b>Origin</b><span>Includes perfume oil sourced from Grasse, France. Made in the EU.</span></li><li><b>Standards</b><span>Developed to comply with IFRA standards.</span></li><li><b>Size</b><span>1.7 fl oz (50 ml) in every bottle.</span></li></ol></section>
       {%- when 'wear' -%}
-        <section class="mp-wear" aria-labelledby="mp-h-wear" {{ block.shopify_attributes }}><p class="mp-eyebrow">{% if request.locale.iso_code == 'es' %}⏳ Cómo se comporta{% elsif request.locale.iso_code == 'fr' %}⏳ Sur la peau{% else %}⏳ How it wears{% endif %}</p><h3 id="mp-h-wear">{% if request.locale.iso_code == 'es' %}Más de 12 horas de duración en tu piel.{% elsif request.locale.iso_code == 'fr' %}Plus de 12 heures de tenue sur votre peau.{% else %}12+ hours longevity on your skin.{% endif %}</h3>
-          <div class="mp-wstats"><div><span class="mp-wi">{{ ic_bottle }}</span><b>{% if request.locale.iso_code == 'es' %}12+ horas{% elsif request.locale.iso_code == 'fr' %}12+ heures{% else %}12+ hours{% endif %}</b></div><div><span class="mp-wi">{{ ic_leaf }}</span><b>20% · 30%</b><span>perfume oil, Standard · Intense</span></div><div><span class="mp-wi">{{ ic_leaf }}</span><b>{% if request.locale.iso_code == 'es' %}Aceites de origen UE{% elsif request.locale.iso_code == 'fr' %}Huiles d’origine UE{% else %}Oils sourced from the EU{% endif %}</b></div><div><span class="mp-wi">{{ ic_ret }}</span><b>{% if request.locale.iso_code == 'es' %}¿No te gusta?{% elsif request.locale.iso_code == 'fr' %}Vous n’aimez pas ?{% else %}Don’t like it?{% endif %}</b><span>{% if request.locale.iso_code == 'es' %}Devolución en 60 días.{% elsif request.locale.iso_code == 'fr' %}Retour sous 60 jours.{% else %}Return within 60 days.{% endif %}</span></div></div>
-          <div class="mp-ls"><div><b>{% if request.locale.iso_code == 'es' %}⏱️ Duración{% elsif request.locale.iso_code == 'fr' %}⏱️ Tenue{% else %}⏱️ Longevity{% endif %}</b><span>{% if request.locale.iso_code == 'es' %}MAGYX se fija a la piel para una mayor duración gracias al 30 % EDP.{% elsif request.locale.iso_code == 'fr' %}MAGYX s’accroche à la peau pour une meilleure tenue grâce au 30 % EDP.{% else %}MAGYX bonds to skin for better longevity thanks to 30% EDP.{% endif %}</span></div><div><b>{% if request.locale.iso_code == 'es' %}💨 Estela{% elsif request.locale.iso_code == 'fr' %}💨 Sillage{% else %}💨 Sillage{% endif %}</b><span>A noticeable, elegant trail. Customers describe {{ h1 | escape }} as moderate to strong projection.</span></div></div>
+        <section class="mp-wear" aria-labelledby="mp-h-wear" {{ block.shopify_attributes }}><p class="mp-eyebrow">⏳ How it wears</p><h3 id="mp-h-wear">12+ hours longevity on your skin.</h3>
+          <div class="mp-wstats"><div><span class="mp-wi">{{ ic_bottle }}</span><b>12+ hours</b></div><div><span class="mp-wi">{{ ic_leaf }}</span><b>20% · 30%</b><span>perfume oil, Standard · Intense</span></div><div><span class="mp-wi">{{ ic_fr }}</span><b>Oils sourced from France</b></div><div><span class="mp-wi">{{ ic_ret }}</span><b>Don’t like it?</b><span>Return within 60 days.</span></div></div>
+          <div class="mp-ls"><div><b>⏱️ Longevity</b><span>MAGYX bonds to skin for better longevity thanks to 30% EDP.</span></div><div><b>💨 Sillage</b><span>A noticeable, elegant trail. Customers describe {{ h1 | escape }} as moderate to strong projection.</span></div></div>
           {%- render 'mgx-pdp-wear-comments' -%}</section>
       {%- when 'trustpilot_row' -%}
         {%- render 'mgx-pdp-trustpilot-row', block: block -%}
       {%- when 'promise' -%}
-        <section class="mp-guar3" aria-labelledby="mp-h-g2" {{ block.shopify_attributes }}><h3 id="mp-h-g2" class="mp-g3t">{% if request.locale.iso_code == 'es' %}La promesa MAGYX{% elsif request.locale.iso_code == 'fr' %}La promesse MAGYX{% else %}The MAGYX promise{% endif %}</h3><p class="mp-g3s">Don’t like it? Return within 60 days.</p><div class="mp-backoffer">{{ back_btn }}</div></section>
+        <section class="mp-guar3" aria-labelledby="mp-h-g2" {{ block.shopify_attributes }}><h3 id="mp-h-g2" class="mp-g3t">The MAGYX promise</h3><p class="mp-g3s">Don’t like it? Return within 60 days.</p><div class="mp-backoffer">{{ back_btn }}</div></section>
       {%- when 'reviews' -%}
         {%- render 'mgx-pdp-reviews', block: block -%}
       {%- when 'more' -%}
         {%- assign rel = m.related_by_scent.value | default: m.related_scents.value -%}
         {%- if rel == blank -%}{%- assign rel = collections['best-sellers'].products -%}{%- endif -%}
-        <section class="mp-sec" aria-labelledby="mp-h-more" {{ block.shopify_attributes }}><div class="mp-sec-h"><h3 id="mp-h-more">{% if request.locale.iso_code == 'es' %}Más de MAGYX{% elsif request.locale.iso_code == 'fr' %}Plus de MAGYX{% else %}More from MAGYX{% endif %}</h3></div>
+        <section class="mp-sec" aria-labelledby="mp-h-more" {{ block.shopify_attributes }}><div class="mp-sec-h"><h3 id="mp-h-more">More from MAGYX</h3></div>
           <div class="mp-grid">
             {%- assign shown = 0 -%}
             {%- for p in rel -%}
@@ -451,7 +426,7 @@
                   assign pv = p.selected_or_first_available_variant
                 -%}
                 <article class="mp-card mp-c3"><a class="mp-ph-img" href="{{ p.url }}" aria-label="View MAGYX No. {{ pn }}{% if po != blank %}, inspired by {{ po | escape }}{% endif %}"><img src="{{ p.featured_image | image_url: width: 600 }}" alt="" width="600" height="600" loading="lazy"><span class="mp-no">No. {{ pn }}</span></a>
-                  <div class="mp-c3b"><p class="mp-c3k">MAGYX No. {{ pn }}{% if po != blank %} · inspired by{% endif %}</p><h4>{{ po | default: p.title | escape }}</h4><p class="mp-c3g">{{ p.metafields.custom.target_gender.value | replace: 'Women', 'Female' | replace: 'Men', 'Male' }}</p><div class="mp-c3f"><span class="mp-pr">{{ pv.price | money }}</span><button type="button" class="mp-btn mp-sm" data-act="add" data-id="{{ pv.id }}" aria-label="Add No. {{ pn }} to cart, {{ pv.price | money | strip_html }}"><span>{% if request.locale.iso_code == 'es' %}Añadir al carrito{% elsif request.locale.iso_code == 'fr' %}Ajouter au panier{% else %}Add to cart{% endif %}</span></button></div></div></article>
+                  <div class="mp-c3b"><p class="mp-c3k">MAGYX No. {{ pn }}{% if po != blank %} · inspired by{% endif %}</p><h4>{{ po | default: p.title | escape }}</h4><p class="mp-c3g">{{ p.metafields.custom.target_gender.value | replace: 'Women', 'Female' | replace: 'Men', 'Male' }}</p><div class="mp-c3f"><span class="mp-pr">{{ pv.price | money }}</span><button type="button" class="mp-btn mp-sm" data-act="add" data-id="{{ pv.id }}" aria-label="Add No. {{ pn }} to cart, {{ pv.price | money | strip_html }}"><span>Add to cart</span></button></div></div></article>
               {%- endif -%}
             {%- endfor -%}
           </div></section>
@@ -462,11 +437,11 @@
 </div>
 
 {%- if product.available -%}
-<div class="mp-stick mp-show" id="mp-stick"><button type="button" class="mp-btn mp-lg" data-act="cta"><span data-t="cta">{% if request.locale.iso_code == 'es' %}Añadir al carrito{% elsif request.locale.iso_code == 'fr' %}Ajouter au panier{% else %}Add to cart{% endif %}</span><span data-t="total">{{ cur.price | money }}</span></button></div>
+<div class="mp-stick mp-show" id="mp-stick"><button type="button" class="mp-btn mp-lg" data-act="cta"><span data-t="cta">Add to cart</span><span data-t="total">{{ cur.price | money }}</span></button></div>
 {%- endif -%}
 <div class="mp-scrim" data-act="close"></div>
-<aside class="mp-drawer mp-pick" id="mp-pcd" role="dialog" aria-modal="true" aria-labelledby="mp-pcd-h"><div class="mp-dh"><h2 id="mp-pcd-h">{% if request.locale.iso_code == 'es' %}Elige tus aromas{% elsif request.locale.iso_code == 'fr' %}Choisissez vos parfums{% else %}Choose your scents{% endif %}</h2><button type="button" class="mp-iconbtn" data-act="close" aria-label="{% if request.locale.iso_code == 'es' %}Cerrar lista de aromas{% elsif request.locale.iso_code == 'fr' %}Fermer la liste des parfums{% else %}Close scent list{% endif %}">{{ ic_x }}</button></div><div class="mp-db" id="mp-pcd-b"></div></aside>
-<div class="mp-vmodal" id="mp-vm" role="dialog" aria-modal="true" aria-label="{% if request.locale.iso_code == 'es' %}Vídeo{% elsif request.locale.iso_code == 'fr' %}Vidéo{% else %}Video{% endif %}"><div class="mp-vbox"><button type="button" class="mp-iconbtn mp-vx" data-act="close" aria-label="{% if request.locale.iso_code == 'es' %}Cerrar vídeo{% elsif request.locale.iso_code == 'fr' %}Fermer la vidéo{% else %}Close video{% endif %}">{{ ic_x }}</button><div id="mp-vm-body"></div></div></div>
+<aside class="mp-drawer mp-pick" id="mp-pcd" role="dialog" aria-modal="true" aria-labelledby="mp-pcd-h"><div class="mp-dh"><h2 id="mp-pcd-h">Choose your scents</h2><button type="button" class="mp-iconbtn" data-act="close" aria-label="Close scent list">{{ ic_x }}</button></div><div class="mp-db" id="mp-pcd-b"></div></aside>
+<div class="mp-vmodal" id="mp-vm" role="dialog" aria-modal="true" aria-label="Video"><div class="mp-vbox"><button type="button" class="mp-iconbtn mp-vx" data-act="close" aria-label="Close video">{{ ic_x }}</button><div id="mp-vm-body"></div></div></div>
 </div>
 {% render 'schema-product' %}
 

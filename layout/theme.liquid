@@ -10,7 +10,7 @@
     assign es_root = shop.url | append: '/blogs/' | append: article.handle
   endif
 -%}
-<html class="js" lang="{% if request.locale.iso_code == 'es' or request.locale.iso_code == 'fr' %}{{ request.locale.iso_code }}{% elsif es_page %}es-US{% else %}{{ request.locale.iso_code }}-{{ localization.country.iso_code }}{% endif %}">
+<html class="js" lang="{% if es_page %}es-US{% else %}{{ request.locale.iso_code }}-{{ localization.country.iso_code }}{% endif %}">
   <head>
     {%- render 'mgx-app-delay' -%}
     {%- render 'mgx-jdgm-zero' -%}
