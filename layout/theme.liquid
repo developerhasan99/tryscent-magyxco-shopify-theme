@@ -115,6 +115,14 @@
     {%- endcapture -%}
     {%- assign mgx_desc = mgx_desc | strip -%}
     {%- if mgx_desc == shop.description -%}{%- if template.name == 'policy' or request.path contains '/policies/' -%}{%- capture mgx_desc -%}{{ page_title | split: ' – ' | first | strip }}: Designer-inspired Eau de Parfum by MAGYX: 20% perfume oil, 12+ hours of wear, EU-made and cruelty-free, with a 60-day money-back guarantee.{%- endcapture -%}{%- else -%}{%- assign mgx_desc = 'Designer-inspired Eau de Parfum by MAGYX: 20% perfume oil, 12+ hours of wear, EU-made and cruelty-free, with a 60-day money-back guarantee.' -%}{%- endif -%}{%- endif -%}
+    {%- if request.path contains '/policies/' -%}
+      {%- if request.path contains 'refund-policy' -%}{%- assign mgx_desc = 'Read the MAGYX refund policy: our 60-day money-back guarantee and how returns and refunds work for your perfume order.' -%}
+      {%- elsif request.path contains 'shipping-policy' -%}{%- assign mgx_desc = 'Read the MAGYX shipping policy: delivery in 2-4 days, shipping rates and what to expect after you place your perfume order.' -%}
+      {%- elsif request.path contains 'terms-of-service' -%}{%- assign mgx_desc = 'Read the MAGYX terms of service: the terms that apply when you browse and buy perfume from our store.' -%}
+      {%- elsif request.path contains 'privacy-policy' -%}{%- assign mgx_desc = 'Read the MAGYX privacy policy: what personal information we collect, how we use it and the choices you have.' -%}
+      {%- elsif request.path contains 'subscription-policy' -%}{%- assign mgx_desc = 'Read the MAGYX subscription and cancellation policy: how perfume subscriptions work and how to cancel or change one.' -%}
+      {%- endif -%}
+    {%- endif -%}
     {%- if mgx_desc != blank -%}
       {%- if template.name == 'search' -%}{%- assign mgx_desc = 'Search the MAGYX catalog of Eau de Parfum alternatives to designer scents.' -%}{%- endif -%}
       {%- if current_tags -%}{%- assign mgx_tagstr = current_tags | join: ', ' -%}{%- assign mgx_desc = mgx_desc | append: ' Tagged: ' | append: mgx_tagstr -%}{%- endif -%}
