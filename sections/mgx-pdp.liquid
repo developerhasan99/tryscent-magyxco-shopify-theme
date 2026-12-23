@@ -300,7 +300,6 @@
             </div>
           {%- endform -%}
           <p class="mp-err" role="alert" data-err hidden></p>
-          {%- if pct > 0 -%}<p class="mp-fine">{% if request.locale.iso_code == 'es' %}El descuento del {{ pct }}% se aplica en tu carrito al comprar 2 frascos o más.{% elsif request.locale.iso_code == 'fr' %}La remise de {{ pct }} % est appliquée dans votre panier dès 2 flacons.{% else %}The {{ pct }}% discount is applied in your cart when you buy 2 bottles or more.{% endif %}</p>{%- endif -%}
           
         </div>
       {%- endif -%}
