@@ -15,6 +15,22 @@
     when 'NZ'
       assign free = 'NZ$89'
   endcase
+
+  assign eu_c = 'IE,FI,NL,AT,DE,BE,CH,DK,HU,LU,PL,SE,LI,ES,FR' | split: ','
+  assign ship_alt = ''
+  if free == blank
+    if eu_c contains cc
+      if request.locale.iso_code == 'es'
+        assign ship_alt = 'Envío desde 5,49 €'
+      elsif request.locale.iso_code == 'fr'
+        assign ship_alt = 'Livraison dès 5,49 €'
+      else
+        assign ship_alt = 'Shipping from €5.49'
+      endif
+    elsif cc == 'SG'
+      assign ship_alt = 'Shipping from S$6'
+    endif
+  endif
   assign pct = 0
   assign dc = 'best-sellers,autumn-scents-for-men,autumn-scents-for-women,best-sellers-for-men,best-sellers-for-women,singles-discount-scope,black-utique,armani-perfume-dupes,amber-perfume-dupes,arabian-perfume-alternatives,anniversary-gifts-for-her,intense' | split: ','
   for c in product.collections
@@ -49,8 +65,8 @@
 <div class="mgx-ts" data-mgx-ts>
   <ul class="mgx-ts-tri" aria-label="Shipping and guarantee">
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5M4 4v4.5h4.5"/></svg><span>{{ t_ret }}</span></li>
-    {%- if free != blank -%}<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2zM13 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg><span>{{ t_ship }}</span></li>{%- endif -%}
-    {%- if free != blank -%}<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7.500 9-4.500 9 4.500v9L12 21l-9-4.500v-9ZM3 7.500l9 4.500 9-4.500M12 12v9"/></svg><span>{{ t_del }}</span></li>{%- endif -%}
+    {%- if free != blank or ship_alt != blank -%}<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2zM13 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg><span>{% if free != blank %}{{ t_ship }}{% else %}{{ ship_alt }}{% endif %}</span></li>{%- endif -%}
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7.500 9-4.500 9 4.500v9L12 21l-9-4.500v-9ZM3 7.500l9 4.500 9-4.500M12 12v9"/></svg><span>{{ t_del }}</span></li>
   </ul>
 </div>
 <style>

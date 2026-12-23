@@ -122,6 +122,22 @@
       assign free = 'NZ$89'
   endcase
 
+
+  assign eu_c = 'IE,FI,NL,AT,DE,BE,CH,DK,HU,LU,PL,SE,LI,ES,FR' | split: ','
+  assign ship_alt = ''
+  if free == blank
+    if eu_c contains cc
+      if request.locale.iso_code == 'es'
+        assign ship_alt = 'Envío desde 5,49 €'
+      elsif request.locale.iso_code == 'fr'
+        assign ship_alt = 'Livraison dès 5,49 €'
+      else
+        assign ship_alt = 'Shipping from €5.49'
+      endif
+    elsif cc == 'SG'
+      assign ship_alt = 'Shipping from S$6'
+    endif
+  endif
   assign cmp_files = ',252,287,288,334,366,437,438,466,651,652,'
   assign no_key = ',' | append: no | append: ','
   assign pics = ',almond,amber,ambroxan,apple,bergamot,birch,cardamom,fir-resin,ginger,grapefruit,incense,lavender,neroli,nutmeg,orange-blossom,oud,pear,pineapple,plum,rose,saffron,sandalwood,tonka-bean,vanilla,'
@@ -289,8 +305,8 @@
       {%- endif -%}
       <ul class="mp-tri" aria-label="Shipping and guarantee">
         <li>{{ ic_ret }}<span>{% if request.locale.iso_code == 'es' %}¿No te gusta? Devolución en 60 días.{% elsif request.locale.iso_code == 'fr' %}Vous n’aimez pas ? Retour sous 60 jours.{% else %}Don’t like it? Return within 60 days.{% endif %}</span></li>
-        {%- if free != blank -%}<li>{{ ic_truck }}<span>{% if request.locale.iso_code == 'es' %}Envío gratis {% if cc == 'US' %}en EE. UU. {% endif %}desde {{ free }}{% elsif request.locale.iso_code == 'fr' %}Livraison gratuite dès {{ free }}{% else %}Free {% if cc == 'US' %}US {% endif %}shipping from {{ free }}{% endif %}</span></li>{%- endif -%}
-        {%- if free != blank -%}<li>{{ ic_box }}<span>{% if request.locale.iso_code == 'es' %}Entrega en 2–4 días hábiles{% elsif request.locale.iso_code == 'fr' %}Livré en 2 à 4 jours ouvrés{% else %}Delivered in 2–4 business days{% endif %}</span></li>{%- endif -%}
+        {%- if free != blank or ship_alt != blank -%}<li>{{ ic_truck }}<span>{% if free == blank %}{{ ship_alt }}{% else %}{% if request.locale.iso_code == 'es' %}Envío gratis {% if cc == 'US' %}en EE. UU. {% endif %}desde {{ free }}{% elsif request.locale.iso_code == 'fr' %}Livraison gratuite dès {{ free }}{% else %}Free {% if cc == 'US' %}US {% endif %}shipping from {{ free }}{% endif %}{% endif %}</span></li>{%- endif -%}
+        {%- if true -%}<li>{{ ic_box }}<span>{% if request.locale.iso_code == 'es' %}Entrega en 2–4 días hábiles{% elsif request.locale.iso_code == 'fr' %}Livré en 2 à 4 jours ouvrés{% else %}Delivered in 2–4 business days{% endif %}</span></li>{%- endif -%}
       </ul>
     </div>
   </div>
