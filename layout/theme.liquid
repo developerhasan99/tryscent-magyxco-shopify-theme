@@ -85,11 +85,18 @@
     {%- if current_page != 1 -%}{%- capture mgx_full -%}{{ mgx_full }} – Page {{ current_page }}{%- endcapture -%}{%- endif -%}
     {%- if mgx_full.size > 60 and current_page == 1 and current_tags == blank -%}
       {%- assign mgx_out = '' -%}
+      {%- assign mgx_segs = mgx_full | replace: ' – ', ' | ' | split: ' | ' -%}
+      {%- assign mgx_seg_out = '' -%}
+      {%- for mgx_s in mgx_segs -%}
+        {%- if mgx_seg_out == '' -%}{%- assign mgx_try = mgx_s -%}{%- else -%}{%- assign mgx_try = mgx_seg_out | append: ' | ' | append: mgx_s -%}{%- endif -%}
+        {%- if mgx_try.size <= 60 -%}{%- assign mgx_seg_out = mgx_try -%}{%- else -%}{%- break -%}{%- endif -%}
+      {%- endfor -%}
+      {%- if mgx_seg_out.size >= 25 -%}{%- assign mgx_out = mgx_seg_out -%}{%- assign mgx_done = true -%}{%- else -%}{%- assign mgx_done = false -%}{%- endif -%}
       {%- assign mgx_words = mgx_full | split: ' ' -%}
-      {%- for mgx_w in mgx_words -%}
+      {%- unless mgx_done -%}{%- for mgx_w in mgx_words -%}
         {%- assign mgx_try = mgx_out | append: ' ' | append: mgx_w | strip -%}
         {%- if mgx_try.size <= 60 -%}{%- assign mgx_out = mgx_try -%}{%- else -%}{%- break -%}{%- endif -%}
-      {%- endfor -%}
+      {%- endfor -%}{%- endunless -%}
       {%- assign mgx_full = mgx_out -%}
       {%- assign mgx_last = mgx_full | split: ' ' | last -%}
       {%- if mgx_last == '–' or mgx_last == '|' or mgx_last == '-' -%}{%- assign mgx_full = mgx_full | split: ' ' | pop | join: ' ' -%}{%- endif -%}
