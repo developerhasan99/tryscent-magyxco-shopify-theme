@@ -187,7 +187,15 @@
             assign cmp_file = 'mgx-pdp-cmp-' | append: no | append: '.webp'
             assign cmp_src = cmp_file | asset_url
           endif
-          assign gn = gp.images.size | at_most: 7
+          # 20% EDP gallery: main bottle photo only, no designer comparison (tag own_gallery keeps every photo)
+          assign glim = 7
+          if kind == 1
+            unless base.tags contains 'own_gallery'
+              assign glim = 1
+              assign cmp_src = ''
+            endunless
+          endif
+          assign gn = gp.images.size | at_most: glim
           assign total = gn
           if cmp_src != blank
             assign total = gn | plus: 1
@@ -204,7 +212,7 @@
         <div data-gal="{{ gk }}"{% unless gon %} hidden{% endunless %}>
           <div class="mp-gstage">
             <ul class="mp-gtrack" tabindex="0" aria-label="Product gallery, swipe or use arrow keys">
-              {%- for im in gp.images limit: 7 -%}
+              {%- for im in gp.images limit: glim -%}
                 <li class="mp-slide">
                   {%- if forloop.first and gon -%}
                     {{ im | image_url: width: 1080 | image_tag: widths: '360, 540, 720, 900, 1080', sizes: '(min-width: 821px) 580px, 100vw', loading: 'eager', fetchpriority: 'high', draggable: 'false' }}
@@ -230,7 +238,7 @@
           {%- if total > 1 -%}
             <div class="mp-thumbs" role="group" aria-label="Gallery thumbnails">
               {%- assign ti = 0 -%}
-              {%- for im in gp.images limit: 7 -%}
+              {%- for im in gp.images limit: glim -%}
                 <button type="button" data-act="gal" data-v="{{ ti }}" aria-label="Show photo {{ ti | plus: 1 }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><img src="{{ im | image_url: width: 160 }}" alt="" width="80" height="80"{% unless gon %} loading="lazy"{% endunless %}></button>
                 {%- assign ti = ti | plus: 1 -%}
                 {%- if forloop.first and cmp_src != blank -%}
