@@ -1,0 +1,65 @@
+{%- comment -%} mgx-trust-strip (23 Dec 2026, Ronnie): same trust block as the new product page (sections/mgx-pdp.liquid): optional "The N% discount is applied in your cart when you buy 2 bottles or more." line + 3-column strip (60-day return | free shipping from threshold | delivered 2-4 business days, US only). Thresholds and discount collections are copied from mgx-pdp / mgx-buybox-extras; no new facts. Rendered by mgx-buybox-extras, moved under the add-to-cart form by JS. Rollback: delete the render line in mgx-buybox-extras (backup agentic/2026-12-23/themebak-strip). {%- endcomment -%}
+{%- liquid
+  assign cc = localization.country.iso_code
+  assign lc = request.locale.iso_code
+  assign free = ''
+  case cc
+    when 'US'
+      assign free = '$75'
+    when 'CA'
+      assign free = 'CA$79'
+    when 'GB'
+      assign free = '£79'
+    when 'AU'
+      assign free = 'A$79'
+    when 'NZ'
+      assign free = 'NZ$89'
+  endcase
+  assign pct = 0
+  assign dc = 'best-sellers,autumn-scents-for-men,autumn-scents-for-women,best-sellers-for-men,best-sellers-for-women,singles-discount-scope,black-utique,armani-perfume-dupes,amber-perfume-dupes,arabian-perfume-alternatives,anniversary-gifts-for-her,intense' | split: ','
+  for c in product.collections
+    if dc contains c.handle
+      assign pct = 30
+      break
+    endif
+  endfor
+  if lc == 'es'
+    assign t_ret = '¿No te gusta? Devolución en 60 días.'
+    assign t_disc = 'El 30 % de descuento se aplica en tu carrito al comprar 2 frascos o más.'
+    assign t_ship = 'Envío gratis desde ' | append: free
+    if cc == 'US'
+      assign t_ship = 'Envío gratis en EE. UU. desde ' | append: free
+    endif
+    assign t_del = 'Entrega en 2–4 días hábiles'
+  elsif lc == 'fr'
+    assign t_ret = 'Vous n’aimez pas ? Retour sous 60 jours.'
+    assign t_disc = 'La remise de 30 % s’applique dans votre panier dès 2 flacons.'
+    assign t_ship = 'Livraison gratuite dès ' | append: free
+    assign t_del = 'Livré en 2 à 4 jours ouvrés'
+  else
+    assign t_ret = 'Don’t like it? Return within 60 days.'
+    assign t_disc = 'The 30% discount is applied in your cart when you buy 2 bottles or more.'
+    assign t_ship = 'Free shipping from ' | append: free
+    if cc == 'US'
+      assign t_ship = 'Free US shipping from $75'
+    endif
+    assign t_del = 'Delivered in 2–4 business days'
+  endif
+-%}
+<div class="mgx-ts" data-mgx-ts>
+  {%- if pct > 0 -%}<p class="mgx-ts-fine">{{ t_disc }}</p>{%- endif -%}
+  <ul class="mgx-ts-tri" aria-label="Shipping and guarantee">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5M4 4v4.5h4.5"/></svg><span>{{ t_ret }}</span></li>
+    {%- if free != blank -%}<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2zM13 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg><span>{{ t_ship }}</span></li>{%- endif -%}
+    {%- if cc == 'US' -%}<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7.500 9-4.500 9 4.500v9L12 21l-9-4.500v-9ZM3 7.500l9 4.500 9-4.500M12 12v9"/></svg><span>{{ t_del }}</span></li>{%- endif -%}
+  </ul>
+</div>
+<style>
+.mgx-ts{margin:14px 0 6px;font-family:inherit;color:#100f0d}
+.mgx-ts-fine{font-size:12.5px;line-height:1.45;color:#626467;margin:10px 0 0;max-width:78ch}
+.mgx-ts-tri{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;list-style:none;margin:20px 0 6px;padding:14px 0;border-top:1px solid #dcdedf;border-bottom:1px solid #dcdedf}
+.mgx-ts-tri li{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:13px;line-height:1.3;font-weight:500;padding:0 6px;margin:0}
+.mgx-ts-tri li+li{border-left:1px solid #dcdedf}
+.mgx-ts-tri svg{width:26px;height:26px;fill:none;stroke:#184031;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<script>(function(){function run(){var all=document.querySelectorAll('.mgx-ts');for(var i=1;i<all.length;i++){all[i].remove();}var w=all[0];if(!w||w.getAttribute('data-moved'))return;var a=document.querySelector('section.product__info-container .mgx-bx')||document.querySelector('section.product__info-container product-form:not(.mgx-cart-upsell)');if(a&&a.parentNode){a.insertAdjacentElement('afterend',w);}w.setAttribute('data-moved','1');}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}else{run();}})();</script>
