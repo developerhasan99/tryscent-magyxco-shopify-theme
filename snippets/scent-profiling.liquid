@@ -1,8 +1,10 @@
 <ul class="list-none m-0 p-0 flex flex-col gap-2">
   {%- assign claims = '20% perfume oil for 12+ hours of wear|95% scent similarity. Perfume oil from Grasse, France and Switzerland|No phthalates, no parabens' -%}
   {%- if product.tags contains 'Intense' -%}{%- assign claims = claims | replace: '20% perfume oil', '30% Eau de Parfum' | replace: '20%', '30%' -%}{%- endif -%}
+  {%- if request.locale.iso_code == 'es' -%}{%- assign claims = '20 % de aceite de perfume para más de 12 horas de duración|95 % de similitud olfativa. Aceite de perfume de Grasse, Francia y Suiza|Sin ftalatos, sin parabenos' -%}{%- if product.tags contains 'Intense' -%}{%- assign claims = '30 % de Eau de Parfum para más de 12 horas de duración|95 % de similitud olfativa. Aceite de perfume de Grasse, Francia y Suiza|Sin ftalatos, sin parabenos' -%}{%- endif -%}{%- elsif request.locale.iso_code == 'fr' -%}{%- assign claims = '20 % d’huile de parfum pour plus de 12 heures de tenue|95 % de similarité olfactive. Huile de parfum de Grasse, France et Suisse|Sans phtalates, sans parabènes' -%}{%- if product.tags contains 'Intense' -%}{%- assign claims = '30 % d’Eau de Parfum pour plus de 12 heures de tenue|95 % de similarité olfactive. Huile de parfum de Grasse, France et Suisse|Sans phtalates, sans parabènes' -%}{%- endif -%}{%- endif -%}
   {%- assign claims = claims | split: '|' -%}
   {%- if product.handle contains 'utique' or product.title contains 'UTIQUE' -%}{%- assign claims = '35% perfume oil for up to 16 hours of wear' | split: '|' -%}{%- endif -%}
+  {%- if product.handle contains 'utique' or product.title contains 'UTIQUE' -%}{%- if request.locale.iso_code == 'es' -%}{%- assign claims = '35 % de aceite de perfume hasta 16 horas de duración' | split: '|' -%}{%- elsif request.locale.iso_code == 'fr' -%}{%- assign claims = '35 % d’huile de parfum, jusqu’à 16 heures de tenue' | split: '|' -%}{%- endif -%}{%- endif -%}
   {%- for claim in claims -%}
     <li class="flex gap-2 items-center">
       <img class="shrink-0" src="{{ 'check.svg' | asset_url }}" alt="" height="22" width="22">

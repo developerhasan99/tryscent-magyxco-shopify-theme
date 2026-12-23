@@ -367,10 +367,11 @@
 {%- capture ships_text -%}Ships Next Day from {% render 'ships-from-location' %}{%- endcapture -%}
 <div class="fmx-qb-trust">
   {% render 'mgx-payment-icons' %}
-  {% render 'mgx-shipping-badges',
+  {% capture mgx_carrier_t %}{% if request.locale.iso_code == 'es' %}Envío seguro con FedEx y UPS{% elsif request.locale.iso_code == 'fr' %}Livraison sécurisée avec FedEx et UPS{% else %}Secure shipping with FedEx & UPS{% endif %}{% endcapture %}{% capture mgx_guar_t %}{% if request.locale.iso_code == 'es' %}Garantía de devolución de 60 días{% elsif request.locale.iso_code == 'fr' %}Garantie de remboursement de 60 jours{% else %}60-day money-back guarantee{% endif %}{% endcapture %}
+{% render 'mgx-shipping-badges',
     product: product,
     delivery_text: ships_text,
-    carrier_text: 'Secure shipping with FedEx & UPS',
-    guarantee_text: '60-day money-back guarantee'
+    carrier_text: mgx_carrier_t,
+    guarantee_text: mgx_guar_t
   %}
 </div>

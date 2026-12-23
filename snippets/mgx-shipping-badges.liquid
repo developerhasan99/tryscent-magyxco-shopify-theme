@@ -82,27 +82,27 @@
           <span class="mgx-shipping-badges__media">
             <img class="mgx-shipping-badges__logo mgx-shipping-badges__logo--postnord" src="{{ 'mgx-postnord-logo.svg' | asset_url }}" alt="PostNord" width="95" height="18" loading="lazy">
           </span>
-          <span class="mgx-shipping-badges__text">Secure shipping with PostNord</span>
+          <span class="mgx-shipping-badges__text">{% if request.locale.iso_code == 'es' %}Envío seguro con PostNord{% elsif request.locale.iso_code == 'fr' %}Livraison sécurisée avec PostNord{% else %}Secure shipping with PostNord{% endif %}</span>
         </div>
         <div class="mgx-shipping-badges__carrier" data-carrier="pl"{% unless badge_carrier == 'pl' %} hidden{% endunless %}>
           <span class="mgx-shipping-badges__media">
             <img class="mgx-shipping-badges__logo mgx-shipping-badges__logo--inpost" src="{{ 'mgx-inpost-logo.svg' | asset_url }}" alt="InPost" width="47" height="28" loading="lazy">
             <img class="mgx-shipping-badges__logo mgx-shipping-badges__logo--dpd" src="{{ 'mgx-dpd-logo.svg' | asset_url }}" alt="DPD" width="52" height="22" loading="lazy">
           </span>
-          <span class="mgx-shipping-badges__text">Secure shipping with InPost &amp; DPD</span>
+          <span class="mgx-shipping-badges__text">{% if request.locale.iso_code == 'es' %}Envío seguro con InPost y DPD{% elsif request.locale.iso_code == 'fr' %}Livraison sécurisée avec InPost et DPD{% else %}Secure shipping with InPost &amp; DPD{% endif %}</span>
         </div>
         <div class="mgx-shipping-badges__carrier" data-carrier="postnl"{% unless badge_carrier == 'postnl' %} hidden{% endunless %}>
           <span class="mgx-shipping-badges__media">
             <img class="mgx-shipping-badges__logo mgx-shipping-badges__logo--postnl" src="{{ 'mgx-postnl-logo.svg' | asset_url }}" alt="PostNL" width="28" height="28" loading="lazy">
           </span>
-          <span class="mgx-shipping-badges__text">Secure shipping with PostNL</span>
+          <span class="mgx-shipping-badges__text">{% if request.locale.iso_code == 'es' %}Envío seguro con PostNL{% elsif request.locale.iso_code == 'fr' %}Livraison sécurisée avec PostNL{% else %}Secure shipping with PostNL{% endif %}</span>
         </div>
         <div class="mgx-shipping-badges__carrier" data-carrier="eu"{% unless badge_carrier == 'eu' %} hidden{% endunless %}>
           <span class="mgx-shipping-badges__media">
             <img class="mgx-shipping-badges__logo mgx-shipping-badges__logo--dpd" src="{{ 'mgx-dpd-logo.svg' | asset_url }}" alt="DPD" width="52" height="22" loading="lazy">
             <span class="mgx-shipping-badges__dhl"><img src="{{ 'mgx-dhl-logo.svg' | asset_url }}" alt="DHL" width="54" height="12" loading="lazy"></span>
           </span>
-          <span class="mgx-shipping-badges__text">Secure shipping with DPD &amp; DHL</span>
+          <span class="mgx-shipping-badges__text">{% if request.locale.iso_code == 'es' %}Envío seguro con DPD y DHL{% elsif request.locale.iso_code == 'fr' %}Livraison sécurisée avec DPD et DHL{% else %}Secure shipping with DPD &amp; DHL{% endif %}</span>
         </div>
         <div class="mgx-shipping-badges__carrier" data-carrier="default"{% unless badge_carrier == 'default' %} hidden{% endunless %}>
         <span class="mgx-shipping-badges__media">
