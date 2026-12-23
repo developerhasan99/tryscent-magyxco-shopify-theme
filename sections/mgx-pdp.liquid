@@ -275,13 +275,13 @@
             </div>
           {%- endform -%}
           <p class="mp-err" role="alert" data-err hidden></p>
-          {%- if pct > 0 -%}<p class="mp-fine">The {{ pct }}% discount is applied in your cart when you buy 2 bottles or more.</p>{%- endif -%}
+          {%- if pct > 0 -%}<p class="mp-fine">{% if request.locale.iso_code == 'es' %}El {{ pct }} % de descuento se aplica en tu carrito al comprar 2 frascos o más.{% elsif request.locale.iso_code == 'fr' %}La remise de {{ pct }} % s’applique dans votre panier dès 2 flacons.{% else %}The {{ pct }}% discount is applied in your cart when you buy 2 bottles or more.{% endif %}</p>{%- endif -%}
         </div>
       {%- endif -%}
       <ul class="mp-tri" aria-label="Shipping and guarantee">
-        <li>{{ ic_ret }}<span>Don’t like it? Return within 60 days.</span></li>
-        {%- if free != blank -%}<li>{{ ic_truck }}<span>Free {% if cc == 'US' %}US {% endif %}shipping from {{ free }}</span></li>{%- endif -%}
-        {%- if cc == 'US' -%}<li>{{ ic_box }}<span>Delivered in 2–4 business days</span></li>{%- endif -%}
+        <li>{{ ic_ret }}<span>{% if request.locale.iso_code == 'es' %}¿No te gusta? Devolución en 60 días.{% elsif request.locale.iso_code == 'fr' %}Vous n’aimez pas ? Retour sous 60 jours.{% else %}Don’t like it? Return within 60 days.{% endif %}</span></li>
+        {%- if free != blank -%}<li>{{ ic_truck }}<span>{% if request.locale.iso_code == 'es' %}Envío gratis {% if cc == 'US' %}en EE. UU. {% endif %}desde {{ free }}{% elsif request.locale.iso_code == 'fr' %}Livraison gratuite dès {{ free }}{% else %}Free {% if cc == 'US' %}US {% endif %}shipping from {{ free }}{% endif %}</span></li>{%- endif -%}
+        {%- if cc == 'US' -%}<li>{{ ic_box }}<span>{% if request.locale.iso_code == 'es' %}Entrega en 2–4 días hábiles{% elsif request.locale.iso_code == 'fr' %}Livré en 2 à 4 jours ouvrés{% else %}Delivered in 2–4 business days{% endif %}</span></li>{%- endif -%}
       </ul>
     </div>
   </div>
@@ -313,7 +313,7 @@
           <details><summary>How much does {{ h1 | escape }} cost, and what do sets cost?</summary><p>One Standard 50 mL bottle is {{ std.price | money }}.{% if pct > 0 %} Buy 2 bottles or more and {{ pct }}% comes off in your cart: any 3 Standard bottles are {{ s3 | money }} and any 5 are {{ s5 | money }}, in any mix of scents.{% endif %}{% if int != blank %} Intense is {{ int.price | money }} as a single bottle.{% endif %}{% if orig_cents > 0 %} For comparison, the designer price we have on file for the original is {{ orig_cents | money_without_trailing_zeros }}. Retailers’ prices vary.{% endif %}</p></details>
           <details><summary>What is the difference between Standard and Intense?</summary><p>Standard is our core strength at 20% perfume oil, as stated by MAGYX. Intense is the stronger version at 30%{% if int != blank and int.price > std.price %}, for +{{ int.price | minus: std.price | money }} on a single bottle{% endif %}.{% if int == blank %} {{ h1 | escape }} is available in Standard.{% endif %}</p></details>
           <details><summary>How long does it last?</summary><p>MAGYX states 12+ hours of longevity. That is a brand-reported figure and has not been independently tested. How long any perfume lasts depends on your skin, the weather and how many sprays you use, and the buyer comments on this page describe individual wear. If it does not last the way you hoped, the 60-day guarantee applies.</p></details>
-          <details><summary>Where does the perfume oil come from, and where is it made?</summary><p>Our perfume oil is sourced from Grasse, France and Switzerland, and every bottle is made in the EU. Each bottle is 50 mL (1.7 fl oz), and we develop our formulas to comply with IFRA standards.</p></details>
+          <details><summary>Where does the perfume oil come from, and where is it made?</summary><p>Our perfume oil is sourced from Grasse, France and Switzerland, and every bottle is made in the EU. Each bottle is 50 mL{% if cc == 'US' %} (1.7 fl oz){% endif %}, and we develop our formulas to comply with IFRA standards.</p></details>
           <details><summary>What if I do not like it?</summary><p>Don’t like it? Return within 60 days. Full terms are in the <a href="{{ shop.refund_policy.url }}">refund policy</a>.</p></details>
           <details><summary>How long does delivery take, and what does shipping cost?</summary><p>{% if cc == 'US' %}Orders are processed within 1 business day after payment and delivered in 2–4 business days. US shipping is $6.99, and it is free on orders of $75 or more. {% elsif free != blank %}Shipping is free on orders of {{ free }} or more. {% endif %}See the <a href="{{ shop.shipping_policy.url }}">shipping policy</a> for the details.</p></details>
         </section>
@@ -395,7 +395,7 @@
         {%- endif -%}
       {%- when 'formula' -%}
         <section class="mp-formula" aria-labelledby="mp-h-form" {{ block.shopify_attributes }}><h3 id="mp-h-form">What goes into the bottle</h3>
-          <ol class="mp-steps"><li><b>Perfume oil</b><span>Standard is our core strength. Intense is the stronger version.</span></li><li><b>Origin</b><span>Includes perfume oil sourced from Grasse, France. Made in the EU.</span></li><li><b>Standards</b><span>Developed to comply with IFRA standards.</span></li><li><b>Size</b><span>1.7 fl oz (50 ml) in every bottle.</span></li></ol></section>
+          <ol class="mp-steps"><li><b>Perfume oil</b><span>Standard is our core strength. Intense is the stronger version.</span></li><li><b>Origin</b><span>Includes perfume oil sourced from Grasse, France. Made in the EU.</span></li><li><b>Standards</b><span>Developed to comply with IFRA standards.</span></li><li><b>Size</b><span>{% if cc == 'US' %}1.7 fl oz (50 ml){% else %}50 ml{% endif %} in every bottle.</span></li></ol></section>
       {%- when 'wear' -%}
         <section class="mp-wear" aria-labelledby="mp-h-wear" {{ block.shopify_attributes }}><p class="mp-eyebrow">⏳ How it wears</p><h3 id="mp-h-wear">12+ hours longevity on your skin.</h3>
           <div class="mp-wstats"><div><span class="mp-wi">{{ ic_bottle }}</span><b>12+ hours</b></div><div><span class="mp-wi">{{ ic_leaf }}</span><b>20% · 30%</b><span>perfume oil, Standard · Intense</span></div><div><span class="mp-wi">{{ ic_fr }}</span><b>Oils sourced from France</b></div><div><span class="mp-wi">{{ ic_ret }}</span><b>Don’t like it?</b><span>Return within 60 days.</span></div></div>
