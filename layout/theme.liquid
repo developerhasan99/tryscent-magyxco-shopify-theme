@@ -79,15 +79,22 @@
 {%- when 'mystery-perfume-50ml' -%}{%- assign mgx_title = 'Mystery Perfume 50 ml – ' | append: mgx_tp | append: ' | MAGYX' -%}
 {%- when 'bundle-and-save' -%}{%- assign mgx_title = 'Bundle & Save | MAGYX' -%}
 {%- endcase -%}{%- endif -%}
-    <title>
-      {{ mgx_title }}
-      {%- if current_tags %}
-        &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
-      {%- if current_page != 1 %}
-        &ndash; Page {{ current_page }}{% endif -%}
-      {%- unless mgx_title contains 'MAGYX' %}
-        &ndash; MAGYX{% endunless -%}
-    </title>
+    {%- assign mgx_full = mgx_title | strip_newlines | strip -%}
+    {%- unless mgx_full contains 'MAGYX' -%}{%- assign mgx_full = mgx_full | append: ' – MAGYX' -%}{%- endunless -%}
+    {%- if current_tags -%}{%- capture mgx_full -%}{{ mgx_full }} – tagged "{{ current_tags | join: ', ' }}"{%- endcapture -%}{%- endif -%}
+    {%- if current_page != 1 -%}{%- capture mgx_full -%}{{ mgx_full }} – Page {{ current_page }}{%- endcapture -%}{%- endif -%}
+    {%- if mgx_full.size > 60 and current_page == 1 and current_tags == blank -%}
+      {%- assign mgx_out = '' -%}
+      {%- assign mgx_words = mgx_full | split: ' ' -%}
+      {%- for mgx_w in mgx_words -%}
+        {%- assign mgx_try = mgx_out | append: ' ' | append: mgx_w | strip -%}
+        {%- if mgx_try.size <= 60 -%}{%- assign mgx_out = mgx_try -%}{%- else -%}{%- break -%}{%- endif -%}
+      {%- endfor -%}
+      {%- assign mgx_full = mgx_out -%}
+      {%- assign mgx_last = mgx_full | split: ' ' | last -%}
+      {%- if mgx_last == '–' or mgx_last == '|' or mgx_last == '-' -%}{%- assign mgx_full = mgx_full | split: ' ' | pop | join: ' ' -%}{%- endif -%}
+    {%- endif -%}
+    <title>{{ mgx_full }}</title>
 
     {%- comment -%} MAGYX batch 8: unique meta per page (pagination, tag, empty fallbacks) + noindex on search/tag/filter/vendor/type pages {%- endcomment -%}
     {%- capture mgx_desc -%}
