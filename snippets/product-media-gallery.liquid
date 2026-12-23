@@ -1,4 +1,4 @@
-{%- assign mgx_lim = 1 -%}{%- if product.tags contains 'own_gallery' -%}{%- assign mgx_lim = 12 -%}{%- endif -%}
+{%- assign mgx_lim = 1 -%}{%- if product.tags contains 'own_gallery' or template.suffix == 'intense-pdp' -%}{%- assign mgx_lim = 12 -%}{%- endif -%}
 {% if product == blank %}
   {% assign product = product_param %}
 {% endif %}
