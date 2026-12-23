@@ -50,15 +50,15 @@
       if (D.orig > one) {
         var less = 100 - Math.ceil(one * 100 / D.orig), buys = Math.floor(D.orig / one);
         text('less', less);
-        text('lesspct', less + '% less');
-        text('buys', buys + (buys > 1 ? ' bottles' : ' bottle'));
+        text('lesspct', D.t ? (less + D.t.less) : (less + '% less'));
+        text('buys', buys + (D.t ? (buys > 1 ? D.t.bn : D.t.b1) : (buys > 1 ? ' bottles' : ' bottle')));
       }
       [3, 5].forEach(function (n) {
         var full = setTotal(n, true), now = setTotal(n);
         text('p' + n, money(now));
         text('each' + n, money(Math.floor(now / n)));
         text('save' + n, money(full - now));
-        text('sub' + n, int ? 'Any Intense scents' : 'Any scents');
+        text('sub' + n, int ? (D.t ? D.t.anyi : 'Any Intense scents') : (D.t ? D.t.any : 'Any scents'));
       });
       $$('.mp-csw button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === S.k); });
       $$('[data-gal]').forEach(function (g) { g.hidden = g.dataset.gal !== S.k && !!$('[data-gal="' + S.k + '"]'); });
@@ -78,7 +78,7 @@
         root.querySelector('#mgx-pdp-form [name=id]').value = D.scent[S.k].id;
       }
       text('qty', S.qty);
-      text('cta', S.n === 1 ? 'Add to cart' : left ? 'Choose ' + left + ' more scent' + (left > 1 ? 's' : '') : 'Add ' + S.n + ' to cart');
+      text('cta', S.n === 1 ? (D.t ? D.t.atc : 'Add to cart') : left ? 'Choose ' + left + ' more scent' + (left > 1 ? 's' : '') : 'Add ' + S.n + ' to cart');
       text('total', money(S.n === 1 ? (S.qty > 1 ? sale(one) : one) * S.qty : setTotal(S.n)));
       stick();
     }
