@@ -217,7 +217,7 @@
                 {%- endif -%}
               {%- endfor -%}
               {%- for im in shared -%}
-                <li class="mp-slide">{%- assign im_alt = im.alt | default: name -%}{{ im | image_url: width: 1080 | image_tag: widths: '360, 540, 720, 900, 1080', sizes: '(min-width: 821px) 580px, 100vw', loading: 'lazy', draggable: 'false', alt: im_alt }}</li>
+                <li class="mp-slide">{%- assign im_alt = im.alt | default: name -%}{{ im | image_url: width: 1080 | image_tag: widths: '360, 540, 720, 900, 1080', sizes: '(min-width: 821px) 580px, 100vw', loading: 'lazy', draggable: 'false', alt: im_alt, style: 'object-fit:contain;object-position:center;background:#fff' }}</li>
               {%- endfor -%}
             </ul>
             {%- if no != blank -%}<span class="mp-gno">{{ h1 | escape }}</span>{%- endif -%}
