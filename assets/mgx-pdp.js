@@ -28,14 +28,13 @@
       return f[1] + String(Math.floor(c / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, f[2]) + f[3] + String(c % 100).padStart(2, '0') + f[4];
     }
     var unit = function (s) { return (s[S.k] || s.std).price; };
-    /* Shopify rounds the discount down to a whole cent on every bottle */
-    var sale = function (c) { return c - Math.floor(c * D.pct / 100); };
     var picks = function () { return S.picks[S.k].slice(0, S.n); };
     /* unfilled places count at this scent's price */
     function setTotal(n, full) {
       var l = S.picks[S.k].slice(0, n), sum = 0;
-      for (var i = 0; i < n; i++) { var c = unit(l[i] || D.scent); sum += full ? c : sale(c); }
-      return sum;
+      for (var i = 0; i < n; i++) sum += unit(l[i] || D.scent);
+      /* bundle price is a fixed share of the full price (D.r, from the section settings) */
+      return full || n === 1 ? sum : Math.round(sum * D.r[n]);
     }
     function text(key, v) { $$('[data-t="' + key + '"]').forEach(function (e) { if (e.textContent !== String(v)) e.textContent = v; }); }
 
@@ -56,7 +55,7 @@
       [3, 5].forEach(function (n) {
         var full = setTotal(n, true), now = setTotal(n);
         text('p' + n, money(now));
-        text('each' + n, money(Math.floor(now / n)));
+        text('each' + n, money(Math.round(now / n)));
         text('save' + n, money(full - now));
         text('sub' + n, int ? (D.t ? D.t.anyi : 'Any Intense scents') : (D.t ? D.t.any : 'Any scents'));
       });
@@ -79,7 +78,7 @@
       }
       text('qty', S.qty);
       text('cta', S.n === 1 ? (D.t ? D.t.atc : 'Add to cart') : left ? 'Choose ' + left + ' more scent' + (left > 1 ? 's' : '') : 'Add ' + S.n + ' to cart');
-      text('total', money(S.n === 1 ? (S.qty > 1 ? sale(one) : one) * S.qty : setTotal(S.n)));
+      text('total', money(S.n === 1 ? one * S.qty : setTotal(S.n)));
       stick();
     }
 

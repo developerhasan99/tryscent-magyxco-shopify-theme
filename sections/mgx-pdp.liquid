@@ -2,8 +2,8 @@
   MAGYX product page, template product.new-pdp. Every part under the buy box is a block, so it can be moved or hidden
   in Customize. All prices, notes, designer price and bottle come from the product; nothing is typed in here.
 
-  The bottle offers only SHOW the store's automatic discount ("30% OFF", minimum 2 items), they do not grant it.
-  If that discount changes in Shopify admin, change "Discount" and "Discount collections" in this section too.
+  The bottle offers only SHOW the store's bundle discount (Buy 2 get 1 free = 3 for $59.99, Buy 3 get 2 free = 5 for $94),
+  they do not grant it. If that discount changes in Shopify admin, change the bundle prices and collections in this section too.
 {%- endcomment -%}
 {%- liquid
   # Intense products open the same page with Intense preselected
@@ -78,20 +78,21 @@
   assign b1 = base_n | split: ',' | first | strip | downcase
   assign note_head = t1 | append: ', ' | append: h_1 | append: ' and ' | append: b1
 
-  # is this product inside the automatic discount?
+  # is this product inside the bundle discount?
   assign pct = 0
   assign dc = section.settings.discount_collections | remove: ' ' | split: ','
   for c in base.collections
     if dc contains c.handle
-      assign pct = section.settings.discount
+      assign pct = 1
       break
     endif
   endfor
-  # Shopify rounds the discount down to a whole cent on every bottle
-  assign off1 = cur.price | times: pct | divided_by: 100
-  assign sale = cur.price | minus: off1
-  assign p3 = sale | times: 3
-  assign p5 = sale | times: 5
+  # bundle price as a share of full price, so other currencies and Intense scale the same way
+  assign ref = section.settings.ref_price | plus: 0
+  assign r3 = section.settings.price_3 | plus: 0 | divided_by: 3.0 | divided_by: ref
+  assign r5 = section.settings.price_5 | plus: 0 | divided_by: 5.0 | divided_by: ref
+  assign p3 = cur.price | times: 3 | times: r3 | round
+  assign p5 = cur.price | times: 5 | times: r5 | round
   assign l3 = '3 for '
   assign l5 = '5 for '
   if request.locale.iso_code == 'es'
@@ -155,7 +156,7 @@
 
 <div class="mgxp" id="MgxPdp">
 <script type="application/json" data-pdp>
-{"scent":{%- render 'mgx-pdp-scent', product: base -%},"start":{% if start_int %}"int"{% else %}"std"{% endif %},"pct":{{ pct }},"orig":{{ orig_cents }},"h1":{{ h1 | json }},"money":{{ 123456 | money | strip_html | json }},"list":{{ base.url | append: '?section_id=mgx-pdp-scents' | json }},"t":{% if request.locale.iso_code == 'es' %}{"atc":"Añadir al carrito","b1":" frasco","bn":" frascos","any":"Cualquier aroma","anyi":"Cualquier aroma Intense","less":"% menos"}{% elsif request.locale.iso_code == 'fr' %}{"atc":"Ajouter au panier","b1":" flacon","bn":" flacons","any":"Tous les parfums","anyi":"Tous les parfums Intense","less":"% de moins"}{% else %}null{% endif %}}
+{"scent":{%- render 'mgx-pdp-scent', product: base -%},"start":{% if start_int %}"int"{% else %}"std"{% endif %},"r":{"3":{{ r3 }},"5":{{ r5 }}},"orig":{{ orig_cents }},"h1":{{ h1 | json }},"money":{{ 123456 | money | strip_html | json }},"list":{{ base.url | append: '?section_id=mgx-pdp-scents' | json }},"t":{% if request.locale.iso_code == 'es' %}{"atc":"Añadir al carrito","b1":" frasco","bn":" frascos","any":"Cualquier aroma","anyi":"Cualquier aroma Intense","less":"% menos"}{% elsif request.locale.iso_code == 'fr' %}{"atc":"Ajouter au panier","b1":" flacon","bn":" flacons","any":"Tous les parfums","anyi":"Tous les parfums Intense","less":"% de moins"}{% else %}null{% endif %}}
 </script>
 <div class="mp-pdpm">
   <nav class="mp-crumbs" aria-label="{% if request.locale.iso_code == 'es' %}Ruta de navegación{% elsif request.locale.iso_code == 'fr' %}Fil d’Ariane{% else %}Breadcrumb{% endif %}"><a href="{{ routes.root_url }}">{% if request.locale.iso_code == 'es' %}Inicio{% elsif request.locale.iso_code == 'fr' %}Accueil{% else %}Home{% endif %}</a> / {% if house != blank %}<a href="{{ routes.search_url }}?type=product&q={{ house | url_encode }}">{{ house | escape }}</a> / {% endif %}<span>{{ h1 | escape }}</span></nav>
@@ -269,17 +270,19 @@
               endif
               assign full = cur.price | times: n
               assign now = full
-              if n > 1
-                assign now = sale | times: n
+              if n == 3
+                assign now = p3
+              elsif n == 5
+                assign now = p5
               endif
-              assign each = now | divided_by: n
+              assign each = now | times: 1.0 | divided_by: n | round
               assign off = full | minus: now
             -%}
             <div class="mp-ogrp{% if n == 1 %} mp-on{% endif %}{% if n == 5 %} mp-pick{% endif %}" data-n="{{ n }}">
               <button type="button" class="mp-orow{% if n == 1 %} mp-on{% endif %}" data-act="popt" data-v="{{ n }}" role="radio" aria-checked="{% if n == 1 %}true{% else %}false{% endif %}">
                 <span class="mp-o-dot" aria-hidden="true"></span>
                 <span class="mp-o-t">
-                  {%- if n > 1 -%}<span class="mp-o-deal">{{ pct }}% off</span>{%- endif -%}
+                  {%- if n > 1 -%}<span class="mp-o-deal">{% if request.locale.iso_code == 'es' %}Compra {{ n | minus: 1 | divided_by: 2 | plus: 1 }} y llévate {{ n | divided_by: 2 }} gratis{% elsif request.locale.iso_code == 'fr' %}{{ n | minus: 1 | divided_by: 2 | plus: 1 }} achetés, {{ n | divided_by: 2 }} offert{% if n > 3 %}s{% endif %}{% else %}Buy {{ n | minus: 1 | divided_by: 2 | plus: 1 }} get {{ n | divided_by: 2 }} free{% endif %}</span>{%- endif -%}
                   <b>{{ n }} bottle{% if n > 1 %}s{% endif %}</b>
                   {%- if n == 5 -%}<span class="mp-o-flag">{% if request.locale.iso_code == 'es' %}Recomendado{% elsif request.locale.iso_code == 'fr' %}Recommandé{% else %}Recommended{% endif %}</span>{%- endif -%}
                   {%- if n > 1 -%}<span class="mp-o-pb"><span data-t="each{{ n }}">{{ each | money }}</span>{% if request.locale.iso_code == 'es' %}/frasco{% elsif request.locale.iso_code == 'fr' %}/flacon{% else %}/bottle{% endif %}</span>{%- endif -%}
@@ -332,10 +335,9 @@
           {%- if top != blank -%}
             <details><summary>{% if request.locale.iso_code == 'es' %}¿A qué huele {{ name | escape }}?{% elsif request.locale.iso_code == 'fr' %}Quelle est l’odeur de {{ name | escape }} ?{% else %}What does {{ name | escape }} smell like?{% endif %}</summary><p>{% if request.locale.iso_code == 'es' %}{% if m.scent_family.value != blank %}Pertenece a la familia {{ m.scent_family.value | escape }}. {% endif %}Se abre con {{ top | escape }}, pasa a un corazón de {{ heart | escape }} y se asienta en {{ base_n | escape }}. La sección de notas de esta página muestra cada una, en el orden en que las notarás en la piel.{% elsif request.locale.iso_code == 'fr' %}{% if m.scent_family.value != blank %}Il appartient à la famille {{ m.scent_family.value | escape }}. {% endif %}Il s’ouvre sur {{ top | escape }}, évolue vers un cœur de {{ heart | escape }} et se pose sur {{ base_n | escape }}. La section des notes de cette page les détaille, dans l’ordre où vous les sentirez sur la peau.{% else %}{% if m.scent_family.value != blank %}It sits in the {{ m.scent_family.value | escape }} family and is {{ made_for }}. {% endif %}It opens with {{ top | escape }}, moves into a heart of {{ heart | escape }}, and dries down to {{ base_n | escape }}. The notes section on this page shows each one, in the order you will meet them on skin.{% endif %}</p></details>
           {%- endif -%}
-          {%- assign s_off = std.price | times: pct | divided_by: 100 -%}
-          {%- assign s3 = std.price | minus: s_off | times: 3 -%}
-          {%- assign s5 = std.price | minus: s_off | times: 5 -%}
-          <details><summary>{% if request.locale.iso_code == 'es' %}¿Cuánto cuesta {{ h1 | escape }} y cuánto cuestan los sets?{% elsif request.locale.iso_code == 'fr' %}Combien coûte {{ h1 | escape }} et combien coûtent les lots ?{% else %}How much does {{ h1 | escape }} cost, and what do sets cost?{% endif %}</summary><p>{% if request.locale.iso_code == 'es' %}Un frasco Standard de 50 ml cuesta {{ std.price | money }}.{% if pct > 0 %} Compra 2 frascos o más y el {{ pct }} % se descuenta en tu carrito: 3 frascos Standard cuestan {{ s3 | money }} y 5 cuestan {{ s5 | money }}, con cualquier mezcla de aromas.{% endif %}{% if int != blank %} Intense cuesta {{ int.price | money }} el frasco.{% endif %}{% if orig_cents > 0 %} Como referencia, el precio del original que tenemos registrado es {{ orig_cents | money_without_trailing_zeros }}. Los precios de las tiendas varían.{% endif %}{% elsif request.locale.iso_code == 'fr' %}Un flacon Standard de 50 ml coûte {{ std.price | money }}.{% if pct > 0 %} Achetez 2 flacons ou plus et {{ pct }} % sont déduits dans votre panier : 3 flacons Standard coûtent {{ s3 | money }} et 5 coûtent {{ s5 | money }}, en mélangeant les parfums comme vous voulez.{% endif %}{% if int != blank %} Intense coûte {{ int.price | money }} le flacon.{% endif %}{% if orig_cents > 0 %} À titre de comparaison, le prix du parfum original que nous avons en dossier est de {{ orig_cents | money_without_trailing_zeros }}. Les prix des revendeurs varient.{% endif %}{% else %}One Standard 50 mL bottle is {{ std.price | money }}.{% if pct > 0 %} Buy 2 bottles or more and {{ pct }}% comes off in your cart: any 3 Standard bottles are {{ s3 | money }} and any 5 are {{ s5 | money }}, in any mix of scents.{% endif %}{% if int != blank %} Intense is {{ int.price | money }} as a single bottle.{% endif %}{% if orig_cents > 0 %} For comparison, the designer price we have on file for the original is {{ orig_cents | money_without_trailing_zeros }}. Retailers’ prices vary.{% endif %}{% endif %}</p></details>
+          {%- assign s3 = std.price | times: 3 | times: r3 | round -%}
+          {%- assign s5 = std.price | times: 5 | times: r5 | round -%}
+          <details><summary>{% if request.locale.iso_code == 'es' %}¿Cuánto cuesta {{ h1 | escape }} y cuánto cuestan los sets?{% elsif request.locale.iso_code == 'fr' %}Combien coûte {{ h1 | escape }} et combien coûtent les lots ?{% else %}How much does {{ h1 | escape }} cost, and what do sets cost?{% endif %}</summary><p>{% if request.locale.iso_code == 'es' %}Un frasco Standard de 50 ml cuesta {{ std.price | money }}.{% if pct > 0 %} Compra 2 y llévate 1 gratis: 3 frascos Standard cuestan {{ s3 | money }}. Compra 3 y llévate 2 gratis: 5 cuestan {{ s5 | money }}, con cualquier mezcla de aromas.{% endif %}{% if int != blank %} Intense cuesta {{ int.price | money }} el frasco.{% endif %}{% if orig_cents > 0 %} Como referencia, el precio del original que tenemos registrado es {{ orig_cents | money_without_trailing_zeros }}. Los precios de las tiendas varían.{% endif %}{% elsif request.locale.iso_code == 'fr' %}Un flacon Standard de 50 ml coûte {{ std.price | money }}.{% if pct > 0 %} 2 achetés, 1 offert : 3 flacons Standard coûtent {{ s3 | money }}. 3 achetés, 2 offerts : 5 coûtent {{ s5 | money }}, en mélangeant les parfums comme vous voulez.{% endif %}{% if int != blank %} Intense coûte {{ int.price | money }} le flacon.{% endif %}{% if orig_cents > 0 %} À titre de comparaison, le prix du parfum original que nous avons en dossier est de {{ orig_cents | money_without_trailing_zeros }}. Les prix des revendeurs varient.{% endif %}{% else %}One Standard 50 mL bottle is {{ std.price | money }}.{% if pct > 0 %} Buy 2 get 1 free: any 3 Standard bottles are {{ s3 | money }}. Buy 3 get 2 free: any 5 are {{ s5 | money }}, in any mix of scents.{% endif %}{% if int != blank %} Intense is {{ int.price | money }} as a single bottle.{% endif %}{% if orig_cents > 0 %} For comparison, the designer price we have on file for the original is {{ orig_cents | money_without_trailing_zeros }}. Retailers’ prices vary.{% endif %}{% endif %}</p></details>
           <details><summary>{% if request.locale.iso_code == 'es' %}¿Qué diferencia hay entre Standard e Intense?{% elsif request.locale.iso_code == 'fr' %}Quelle est la différence entre Standard et Intense ?{% else %}What is the difference between Standard and Intense?{% endif %}</summary><p>{% if request.locale.iso_code == 'es' %}Standard es nuestra intensidad base, con un 20 % de aceite de perfume según MAGYX. Intense es la versión más potente, con un 30 %{% if int != blank and int.price > std.price %}, por +{{ int.price | minus: std.price | money }} en un frasco{% endif %}.{% if int == blank %} {{ h1 | escape }} está disponible en Standard.{% endif %}{% elsif request.locale.iso_code == 'fr' %}Standard est notre intensité de base, à 20 % d’huile de parfum selon MAGYX. Intense est la version plus puissante, à 30 %{% if int != blank and int.price > std.price %}, pour +{{ int.price | minus: std.price | money }} sur un flacon{% endif %}.{% if int == blank %} {{ h1 | escape }} est disponible en Standard.{% endif %}{% else %}Standard is our core strength at 20% perfume oil, as stated by MAGYX. Intense is the stronger version at 30%{% if int != blank and int.price > std.price %}, for +{{ int.price | minus: std.price | money }} on a single bottle{% endif %}.{% if int == blank %} {{ h1 | escape }} is available in Standard.{% endif %}{% endif %}</p></details>
           <details><summary>{% if request.locale.iso_code == 'es' %}¿Cuánto dura?{% elsif request.locale.iso_code == 'fr' %}Combien de temps tient-il ?{% else %}How long does it last?{% endif %}</summary><p>{% if request.locale.iso_code == 'es' %}MAGYX indica más de 12 horas de duración. Es una cifra comunicada por la marca y no se ha probado de forma independiente. Cuánto dura un perfume depende de tu piel, del clima y de cuántas pulverizaciones uses, y los comentarios de compradores de esta página describen usos individuales. Si no dura como esperabas, se aplica la garantía de 60 días.{% elsif request.locale.iso_code == 'fr' %}MAGYX annonce plus de 12 heures de tenue. C’est un chiffre communiqué par la marque, non testé de façon indépendante. La tenue d’un parfum dépend de votre peau, de la météo et du nombre de vaporisations, et les commentaires d’acheteurs de cette page décrivent des usages individuels. Si la tenue ne vous convient pas, la garantie de 60 jours s’applique.{% else %}MAGYX states 12+ hours of longevity. That is a brand-reported figure and has not been independently tested. How long any perfume lasts depends on your skin, the weather and how many sprays you use, and the buyer comments on this page describe individual wear. If it does not last the way you hoped, the 60-day guarantee applies.{% endif %}</p></details>
           <details><summary>{% if request.locale.iso_code == 'es' %}¿De dónde viene el aceite de perfume y dónde se fabrica?{% elsif request.locale.iso_code == 'fr' %}D’où vient l’huile de parfum et où est-il fabriqué ?{% else %}Where does the perfume oil come from, and where is it made?{% endif %}</summary><p>{% if request.locale.iso_code == 'es' %}Nuestro aceite de perfume procede de Grasse (Francia) y Suiza, y cada frasco se fabrica en la UE. Cada frasco es de 50 ml{% if cc == 'US' %} (1,7 fl oz){% endif %}, y desarrollamos nuestras fórmulas para cumplir las normas IFRA.{% elsif request.locale.iso_code == 'fr' %}Notre huile de parfum provient de Grasse (France) et de Suisse, et chaque flacon est fabriqué dans l’UE. Chaque flacon fait 50 ml{% if cc == 'US' %} (1,7 fl oz){% endif %}, et nous développons nos formules pour respecter les normes IFRA.{% else %}Our perfume oil is sourced from Grasse, France and Switzerland, and every bottle is made in the EU. Each bottle is 50 mL{% if cc == 'US' %} (1.7 fl oz){% endif %}, and we develop our formulas to comply with IFRA standards.{% endif %}</p></details>
@@ -475,8 +477,10 @@
   "name": "MAGYX product page",
   "tag": "section",
   "settings": [
-    { "type": "header", "content": "Bottle offers", "info": "Shows the automatic cart discount from Shopify admin. It does not create a discount." },
-    { "type": "range", "id": "discount", "label": "Discount from 2 bottles", "min": 0, "max": 60, "step": 1, "unit": "%", "default": 30 },
+    { "type": "header", "content": "Bottle offers", "info": "Shows the bundle discount from Shopify admin. It does not create a discount. Prices are in USD; other currencies and Intense are scaled by the same ratio." },
+    { "type": "text", "id": "ref_price", "label": "Single bottle price (USD)", "default": "34.99" },
+    { "type": "text", "id": "price_3", "label": "Buy 2 get 1 free: price for 3 (USD)", "default": "59.99" },
+    { "type": "text", "id": "price_5", "label": "Buy 3 get 2 free: price for 5 (USD)", "default": "94" },
     { "type": "textarea", "id": "discount_collections", "label": "Discount collections", "info": "Collection handles the discount applies to, separated by commas. Products outside them show one bottle only.", "default": "best-sellers,autumn-scents-for-men,autumn-scents-for-women,best-sellers-for-men,best-sellers-for-women,singles-discount-scope,black-utique,armani-perfume-dupes,amber-perfume-dupes,arabian-perfume-alternatives,anniversary-gifts-for-her,intense" }
   ],
   "blocks": [
