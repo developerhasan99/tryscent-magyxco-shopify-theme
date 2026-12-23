@@ -37,7 +37,7 @@
   {%- assign mgx_from = mgx_from | strip -%}
   {%- assign mgx_fs = '' -%}
   {%- if mgx_from != blank or mgx_fs != blank -%}
-    <p class="mgx-ship-eta" style="margin:10px 0 0;font-size:14px;line-height:1.4">🚚 {% if mgx_from != blank %}Ships next day from {{ mgx_from | escape }}{% if mgx_fs != blank %} · {% endif %}{% endif %}{{ mgx_fs | escape }}</p>
+    <p class="mgx-ship-eta" style="margin:10px 0 0;font-size:14px;line-height:1.4;text-align:center">🚚 {% if mgx_from != blank %}Ships next day from {{ mgx_from | escape }}{% if mgx_fs != blank %} · {% endif %}{% endif %}{{ mgx_fs | escape }}</p>
   {%- endif -%}
 {%- endif -%}{%- endif -%}
 {%- if part == 'both' -%}</div><script>(function(){var bx=document.currentScript.previousElementSibling;if(!bx||!bx.classList.contains('mgx-bx'))return;var f=document.querySelector('section.product__info-container product-form:not(.mgx-cart-upsell)');if(f&&f.parentNode){bx.style.margin='10px 0 4px';f.insertAdjacentElement('afterend',bx);try{bx.style.order=getComputedStyle(f).order;}catch(e){}}})();</script>{%- endif -%}

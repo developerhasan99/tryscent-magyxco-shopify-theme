@@ -47,7 +47,6 @@
   endif
 -%}
 <div class="mgx-ts" data-mgx-ts>
-  {%- if pct > 0 -%}<p class="mgx-ts-fine">{{ t_disc }}</p>{%- endif -%}
   <ul class="mgx-ts-tri" aria-label="Shipping and guarantee">
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5M4 4v4.5h4.5"/></svg><span>{{ t_ret }}</span></li>
     {%- if free != blank -%}<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2zM13 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg><span>{{ t_ship }}</span></li>{%- endif -%}
