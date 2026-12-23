@@ -192,6 +192,14 @@
           if cmp_src != blank
             assign total = gn | plus: 1
           endif
+          # Shared perfume images (metaobject marketing_images/english), 20% EDP bottle only, never on Intense
+          assign shared = nil
+          if kind == 1
+            unless base.tags contains 'own_gallery' or base.tags contains 'Intense'
+              assign shared = shop.metaobjects['marketing_images']['english'].images.value
+              assign total = total | plus: shared.count
+            endunless
+          endif
         -%}
         <div data-gal="{{ gk }}"{% unless gon %} hidden{% endunless %}>
           <div class="mp-gstage">
@@ -207,6 +215,9 @@
                 {%- if forloop.first and cmp_src != blank -%}
                   <li class="mp-slide"><img src="{{ cmp_src }}" alt="{{ name | escape }} next to {{ orig | escape }}" width="1000" height="1000" loading="lazy" draggable="false"></li>
                 {%- endif -%}
+              {%- endfor -%}
+              {%- for im in shared -%}
+                <li class="mp-slide">{%- assign im_alt = im.alt | default: name -%}{{ im | image_url: width: 1080 | image_tag: widths: '360, 540, 720, 900, 1080', sizes: '(min-width: 821px) 580px, 100vw', loading: 'lazy', draggable: 'false', alt: im_alt }}</li>
               {%- endfor -%}
             </ul>
             {%- if no != blank -%}<span class="mp-gno">{{ h1 | escape }}</span>{%- endif -%}
@@ -226,6 +237,10 @@
                   <button type="button" data-act="gal" data-v="1" aria-label="Show photo 2" aria-pressed="false"><img src="{{ cmp_src }}" alt="" width="80" height="80" loading="lazy"></button>
                   {%- assign ti = ti | plus: 1 -%}
                 {%- endif -%}
+              {%- endfor -%}
+              {%- for im in shared -%}
+                <button type="button" data-act="gal" data-v="{{ ti }}" aria-label="Show photo {{ ti | plus: 1 }}" aria-pressed="false"><img src="{{ im | image_url: width: 160 }}" alt="" width="80" height="80" loading="lazy"></button>
+                {%- assign ti = ti | plus: 1 -%}
               {%- endfor -%}
             </div>
           {%- endif -%}
