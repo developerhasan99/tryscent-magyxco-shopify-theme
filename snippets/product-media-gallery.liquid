@@ -9,6 +9,26 @@
   # unless product.tags contains 'own_gallery'
   #   assign marketing_images = shop.metaobjects['marketing_images']['english'].images.value
   # endunless
+
+  # Intense template only: shared images from the metaobject intense_marketing_images, one entry per language.
+  # A language with no entry, or with an entry that has no images, uses the english entry.
+  assign marketing_images = nil
+  if template.suffix == 'intense-pdp'
+    unless product.tags contains 'own_gallery'
+      case request.locale.iso_code
+        when 'es'
+          assign intense_entry = 'spanish'
+        when 'fr'
+          assign intense_entry = 'french'
+        else
+          assign intense_entry = 'english'
+      endcase
+      assign marketing_images = shop.metaobjects['intense_marketing_images'][intense_entry].images.value
+      if marketing_images == blank
+        assign marketing_images = shop.metaobjects['intense_marketing_images']['english'].images.value
+      endif
+    endunless
+  endif
 %}
 
 <div class="sticky top-6">
