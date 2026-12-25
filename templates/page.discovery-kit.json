@@ -1,0 +1,449 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "magyx-discovery-kit",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "text": "“Beautiful strong and lasting fragrance! Compliment getter”",
+            "name": "Avril",
+            "label": "Scent no. 437",
+            "note": "Review from magyxco.nl"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "text": "“Good smelll and you smell it all day!”",
+            "name": "Gwn Vito",
+            "label": "Scent no. 247",
+            "note": "Review from magyxco.nl"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "text": "“Very nice. Smells good!”",
+            "name": "Gwn Vito",
+            "label": "Scent no. 275",
+            "note": "Review from magyxco.nl"
+          }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "text": "“Never had the original but i love this fragrance.”",
+            "name": "Nancy",
+            "label": "Scent no. 660",
+            "note": "Review from magyxco.nl"
+          }
+        },
+        "review_5": {
+          "type": "review",
+          "settings": {
+            "text": "“It really smells nice and like l said mixing it with my feminine perfumes really brings out a stronger scent”",
+            "name": "Shalene",
+            "label": "Scent no. 360",
+            "note": "Review from magyx.pl"
+          }
+        },
+        "review_6": {
+          "type": "review",
+          "settings": {
+            "text": "“Very nice scent!!!”",
+            "name": "Stella",
+            "label": "Scent no. 113",
+            "note": "Review from magyxco.nl"
+          }
+        },
+        "review_7": {
+          "type": "review",
+          "settings": {
+            "text": "“Longevity is great! Big  scent trail”",
+            "name": "Anonymous",
+            "label": "Scent no. 466",
+            "note": "Review from magyxco.nl"
+          }
+        },
+        "review_8": {
+          "type": "review",
+          "settings": {
+            "text": "“Smells very nice, great longevity”",
+            "name": "Anonymous",
+            "label": "Scent no. 318",
+            "note": "Review from magyxco.nl"
+          }
+        },
+        "scent_437": {
+          "type": "scent",
+          "settings": {
+            "name": "Floral Amber - No. 437",
+            "gender": "her",
+            "product": "paradoxe-dupe-no-437",
+            "price_product": "smells-like-paradoxe-intense-30-edp-no-437",
+            "top": "Pear, Tangerine, Bergamot",
+            "middle": "Orange blossom, Neroli, Jasmine sambac",
+            "base": "Vanilla, Amber, White musk, Benzoin"
+          }
+        },
+        "scent_469": {
+          "type": "scent",
+          "settings": {
+            "name": "Pink Mirage - No. 469",
+            "gender": "her",
+            "product": "born-in-roma-dupe-no-469",
+            "price_product": "smells-like-born-in-roma-intense-30-edp-no-469",
+            "top": "Blackcurrant, Pink Pepper, Bergamot",
+            "middle": "Jasmine, Jasmine sambac, Jasmine tea",
+            "base": "Vanilla, Cashmeran, Guaiac Wood"
+          }
+        },
+        "scent_034": {
+          "type": "scent",
+          "settings": {
+            "name": "Floral Lavender - No. 034",
+            "gender": "her",
+            "product": "libre-dupe-no-34",
+            "price_product": "smells-like-libre-no-034",
+            "top": "Lavender, Mandarin, Blackcurrant, Petitgrain",
+            "middle": "Lavender, Orange blossom, Jasmine",
+            "base": "Vanilla, Musk, Cedar, Ambergris"
+          }
+        },
+        "scent_132": {
+          "type": "scent",
+          "settings": {
+            "name": "Berry Vanilla - No. 132",
+            "gender": "her",
+            "product": "black-opium-dupe-no-132",
+            "price_product": "smells-like-black-opium-intense-30-edp-no-132",
+            "top": "Pear, Pink pepper, Orange blossom",
+            "middle": "Coffee, Jasmine, Bitter almond, Licorice",
+            "base": "Vanilla, Patchouli, Cashmere wood, Cedar"
+          }
+        },
+        "scent_388": {
+          "type": "scent",
+          "settings": {
+            "name": "Caramel Tonka - No. 388",
+            "gender": "him",
+            "designer": "Scandal Pour Homme",
+            "top": "Mandarin, Clary sage",
+            "middle": "Caramel, Tonka bean",
+            "base": "Vetiver"
+          }
+        },
+        "scent_275": {
+          "type": "scent",
+          "settings": {
+            "name": "Cinnamon Leather - No. 275",
+            "gender": "him",
+            "product": "1-million-dupe-no-275",
+            "price_product": "smells-like-one-million-intense-30-edp-no-275",
+            "top": "Mandarin, Grapefruit, Mint",
+            "middle": "Cinnamon, Spicy notes, Rose",
+            "base": "Amber, Leather, Woody notes, Patchouli"
+          }
+        },
+        "scent_366": {
+          "type": "scent",
+          "settings": {
+            "name": "Spiced Woods - No. 366",
+            "gender": "him",
+            "product": "sauvage-elixir-dupe-no-366",
+            "price_product": "smells-like-sauvage-elixir-intense-30-edp-no-366",
+            "top": "Nutmeg, Cinnamon, Cardamom, Grapefruit",
+            "middle": "Lavender",
+            "base": "Licorice, Sandalwood, Amber, Patchouli, Vetiver"
+          }
+        },
+        "scent_247": {
+          "type": "scent",
+          "settings": {
+            "name": "Lavender Mint - No. 247",
+            "gender": "him",
+            "product": "le-male-dupe-no-247",
+            "price_product": "smells-like-le-male-intense-30-edp-no-247",
+            "top": "Lavender, Mint, Cardamom, Bergamot, Artemisia",
+            "middle": "Cinnamon, Orange blossom, Caraway",
+            "base": "Vanilla, Tonka bean, Amber, Sandalwood, Cedar"
+          }
+        },
+        "scent_228": {
+          "type": "scent",
+          "settings": {
+            "name": "Marine Grapefruit - No. 228",
+            "gender": "him",
+            "product": "invictus-dupe-no-228",
+            "price_product": "smells-like-invictus-intense-30-edp-no-228",
+            "top": "Sea notes, Grapefruit, Mandarin",
+            "middle": "Bay leaf, Jasmine",
+            "base": "Ambergris, Guaiac wood, Oakmoss, Patchouli"
+          }
+        },
+        "scent_288": {
+          "type": "scent",
+          "settings": {
+            "name": "Pineapple Smoke - No. 288",
+            "gender": "him",
+            "product": "creed-aventus-dupe",
+            "price_product": "smells-like-aventus-for-him-intense-30-edp-no-288",
+            "top": "Bergamot, Blackcurrant, Apple, Lemon, Pink pepper",
+            "middle": "Pineapple, Patchouli, Jasmine",
+            "base": "Birch, Musk, Oakmoss, Cedar, Ambroxan"
+          }
+        },
+        "faq_1": {
+          "type": "question",
+          "settings": {
+            "question": "What's in the sample kit?",
+            "answer": "10 MagyX scents in 3 ml vials. Each one is inspired by a famous designer perfume, and you'll find all the notes in the table above.",
+            "show": "always"
+          }
+        },
+        "faq_2_on": {
+          "type": "question",
+          "settings": {
+            "question": "How does the discount code work?",
+            "answer": "You'll find the code in your order confirmation. It's worth the full price of the kit, {kit}, and comes off your whole next order, not just one bottle. It works on orders of {min} or more, for 30 days, once per customer.",
+            "show": "offer_on"
+          }
+        },
+        "faq_2_off": {
+          "type": "question",
+          "settings": {
+            "question": "Is the kit for women or for men?",
+            "answer": "Both. The box holds 4 scents for her and 6 for him, and each one is marked in the table. Try them together and share the favourites.",
+            "show": "offer_off"
+          }
+        },
+        "faq_3": {
+          "type": "question",
+          "settings": {
+            "question": "Are these the same perfumes as the designer originals?",
+            "answer": "No. Every MagyX perfume is its own composition, inspired by a specific scent and made with perfume oils from Grasse. The scent similarity is 95%.",
+            "show": "always"
+          }
+        },
+        "faq_4": {
+          "type": "question",
+          "settings": {
+            "question": "How long do they last?",
+            "answer": "12+ hours. They're 30% Eau de Parfum, and an eau de toilette (EDT) holds far less perfume oil.",
+            "show": "always"
+          }
+        },
+        "faq_5": {
+          "type": "question",
+          "settings": {
+            "question": "Is the first spray strong?",
+            "answer": "Yes, like most perfumes with a high concentration. After a few minutes on your skin the heart notes come through, and later the base notes. The whole scent lasts 12+ hours.",
+            "show": "always"
+          }
+        },
+        "faq_6": {
+          "type": "question",
+          "settings": {
+            "question": "What if I don't like any of the scents?",
+            "answer": "Then you know before you pay for a full bottle, and that's exactly what the kit is for. When you order a full bottle later, our 60-day money-back guarantee applies. Within 60 days of that bottle's delivery, you can get your money back for each eligible bottle, or exchange up to 2 bottles for other scents and pay only the shipping. Each customer can use the guarantee once.",
+            "show": "always"
+          }
+        },
+        "faq_7": {
+          "type": "question",
+          "settings": {
+            "question": "How fast do you ship?",
+            "answer": "Within 1 working day. You'll see the shipping cost at checkout, and orders from {store_free_shipping} ship free.",
+            "show": "always",
+            "answer_no_free": "Within 1 working day. You'll see the shipping cost at checkout."
+          }
+        },
+        "faq_8": {
+          "type": "question",
+          "settings": {
+            "question": "Are MagyX perfumes vegan and cruelty-free?",
+            "answer": "Yes, both. Every perfume is made in the EU.",
+            "show": "always"
+          }
+        },
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Order your sample kit.",
+            "text": "10 scents in 3 ml vials, delivered to your door.",
+            "show": "always"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Spray on skin, not on paper.",
+            "text": "A perfume only shows its true character on your own skin.",
+            "show": "always"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Let the scent settle.",
+            "text": "The opening is intense. The heart of the scent comes through after a few minutes.",
+            "show": "always"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Wear your favourites for a full day.",
+            "text": "See which one still has you smelling your wrist in the evening.",
+            "show": "always"
+          }
+        },
+        "step_5_on": {
+          "type": "step",
+          "settings": {
+            "title": "Use your discount code.",
+            "text": "The code is worth the full price of the kit, {kit}, for 30 days on your next order of {min} or more. Pick your favourite as a full bottle of 30% Eau de Parfum and we'll take {kit} off the bill. For now, No. 388 is only available in the kit.",
+            "show": "offer_on"
+          }
+        },
+        "step_5_off": {
+          "type": "step",
+          "settings": {
+            "title": "Order your number one.",
+            "text": "Pick your favourite as a full bottle of 30% Eau de Parfum. You've already worn it on your own skin, so you know exactly what you're getting. For now, No. 388 is only available in the kit.",
+            "show": "offer_off"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4",
+        "review_5",
+        "review_6",
+        "review_7",
+        "review_8",
+        "scent_437",
+        "scent_469",
+        "scent_034",
+        "scent_132",
+        "scent_388",
+        "scent_275",
+        "scent_366",
+        "scent_247",
+        "scent_228",
+        "scent_288",
+        "faq_1",
+        "faq_2_on",
+        "faq_2_off",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_7",
+        "faq_8",
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5_on",
+        "step_5_off"
+      ],
+      "settings": {
+        "kit_product": "magyx-discovery-kit",
+        "font_body": "figtree_n4",
+        "font_heading": "figtree_n8",
+        "offer_on": false,
+        "rating_line": "{score} based on {count} reviews of the MagyX stores",
+        "hero_img_alt": "MagyX Discovery Kit, open box with the sample vials",
+        "hero_title": "Find out why real perfume smells better",
+        "hero_lead_1": "Try 10 MagyX scents inspired by famous designer perfumes. 30% Eau de Parfum, made with perfume oils from Grasse.",
+        "hero_lead_2": "95% scent similarity. Made in the EU to IFRA standards.",
+        "hero_box_off_title": "Your full bottle comes with a 60-day money-back guarantee",
+        "hero_box_off_text": "Test all 10 scents on your own skin first. If your full bottle then doesn't meet your expectations, you have 60 days from the day it's delivered to get your money back or exchange up to 2 bottles. Once per customer.",
+        "hero_box_on_title": "Get {kit} back as a discount code on your next order of {min} or more",
+        "hero_box_on_text": "Your order confirmation comes with a discount code worth the full price of the kit, {kit}. You have 30 days to use it on your next order.",
+        "button": "Order your sample kit",
+        "trust_1": "30% EDP that lasts 12+ hours",
+        "trust_2": "Perfume oils from Grasse, France",
+        "trust_3": "Vegan & cruelty-free",
+        "trust_4": "No phthalates or parabens",
+        "reviews_title": "What verified buyers say",
+        "reviews_sub": "Selected reviews",
+        "review_source": "Review on Judge.me",
+        "review_label": "Judge.me",
+        "review_prev": "Previous review",
+        "review_next": "Next review",
+        "review_dot": "Go to review",
+        "stars_label": "5 out of 5 stars",
+        "labels_title": "What most perfume labels don't tell you",
+        "labels_img_alt": "Bright perfume shop with a glass counter and lit shelves of bottles",
+        "labels_1_title": "One word, “parfum”, can cover dozens of ingredients",
+        "labels_1_text": "The whole scent blend may be listed simply as “parfum”. Only certain allergens have to be named, so you never see the rest.",
+        "labels_2_title": "You can't tell how much oil is inside",
+        "labels_2_text": "No law sets the strength of an “Eau de Parfum”. Two bottles with the same words on the front can hold very different amounts of oil.",
+        "labels_3_title": "“Clean” on a label has no single definition",
+        "labels_3_text": "Every brand decides for itself what “clean” means. Look for specifics instead: what exactly has been left out of the bottle.",
+        "pay_title": "What you actually pay for at MagyX",
+        "pay_sub": "You get the specifics before you buy.",
+        "pay_img_alt": "MagyX perfume bottles",
+        "pay_1_title": "30% Eau de Parfum in every one of the 10 vials.",
+        "pay_1_text": "That's far more perfume oil than an eau de toilette (EDT), and the reason the scents in your kit last 12+ hours.",
+        "pay_2_title": "No phthalates and no parabens.",
+        "pay_2_text": "Just the premium scent itself.",
+        "pay_3_title": "Made in the EU to IFRA standards.",
+        "pay_3_text": "Vegan and cruelty-free.",
+        "kit_title": "MagyX Discovery Kit",
+        "kit_pay": "Pay {kit} instead of {designer_total} for full bottles",
+        "kit_pay_sub": "Find your favourite before you buy a full bottle!",
+        "prices_title": "Compare the scent, then compare the bill",
+        "prices_text": "The notes tell you what each sample smells like. Next to the MagyX price you'll see what the designer perfume that inspired it costs.",
+        "prices_text_no_designer": "The notes tell you what each sample smells like.",
+        "table_head": "In your sample kit",
+        "badge_her": "For her",
+        "badge_him": "For him",
+        "inspired_by": "inspired by {designer}",
+        "designer_price": "Designer price ({size})",
+        "notes": "Scent notes",
+        "top": "Top notes:",
+        "middle": "Heart notes:",
+        "base": "Base notes:",
+        "total_designer": "Total for full-size designer perfumes: {designer_total}",
+        "total_designer_partial": "Total for full-size designer perfumes ({n} of 10): {designer_total}",
+        "total_kit": "MagyX Discovery Kit: {kit}",
+        "buy_img_alt": "MagyX Discovery Kit, closed box",
+        "buy_1": "10 × 3 ml vials, 30% EDP, lasts 12+ hours",
+        "buy_2": "No phthalates, no parabens, fully vegan.",
+        "buy_3": "95% scent similarity. Perfume oils from Grasse, France",
+        "sum_1": "You don't pay {designer_total} for designer bottles",
+        "sum_2": "You don't pay {magyx_total} for MagyX 30% EDP bottles",
+        "sum_pay_off": "You only pay {kit}!",
+        "sum_pay_on": "You only pay {kit} and get {kit} back on your next order of {min} or more!",
+        "faq_title": "Frequently asked questions",
+        "steps_title": "Find your scent before you commit to a full bottle",
+        "steps_sub": "10 scents, from fresh to sweet and spicy.",
+        "close_title": "Perfume oils from Grasse, made in the EU",
+        "close_text_1": "Every MagyX perfume is made in the EU to IFRA standards, with perfume oils from Grasse. They're vegan, cruelty-free and made without phthalates or parabens. All 10 scents in the kit are 30% Eau de Parfum. They last 12+ hours on your skin.",
+        "close_text_2": "How close do they get to the originals? Order the kit and find out on your own skin, over a full day.",
+        "badge_delivery": "Ships within 1 working day",
+        "badge_guarantee": "60-day money-back guarantee on full bottles",
+        "badge_carrier": "Secure shipping with FedEx & UPS",
+        "free_shipping": "US=$75; GB=£79; CA=C$79; AU=A$79; NZ=NZ$89"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

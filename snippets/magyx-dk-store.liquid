@@ -1,0 +1,15 @@
+{%- comment -%}
+  magyx-dk-store: the parts of sections/magyx-discovery-kit.liquid that differ per store. This file is for magyx.co.
+  It only calls this store's own snippets, which are not changed.
+  part: 'designer' (product) | 'payment' | 'badges' (product, delivery_text, carrier_text, guarantee_text)
+{%- endcomment -%}
+{%- case part -%}
+  {%- when 'designer' -%}
+    {%- render 'pm-designer-short', product: product -%}
+  {%- when 'payment' -%}
+    {% render 'mgx-payment-icons' %}
+  {%- when 'badges' -%}
+    {%- capture dk_badges -%}{% render 'mgx-shipping-badges', product: product, delivery_text: delivery_text, carrier_text: carrier_text, guarantee_text: guarantee_text %}{%- endcapture -%}
+    {%- comment -%} the seal's English alt text repeats the text next to it {%- endcomment -%}
+    {{ dk_badges | replace: 'alt="60-day money-back guarantee"', 'alt=""' }}
+{%- endcase -%}
