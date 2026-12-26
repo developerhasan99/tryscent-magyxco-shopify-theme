@@ -35,6 +35,12 @@
     {%- if routes.root_url == '/' %}
     <link rel="alternate" hreflang="es-US" href="{{ es_root }}">
     {%- endif -%}
+    {%- elsif template.name == 'article' and routes.root_url == '/es' or template.name == 'article' and routes.root_url == '/fr' -%}
+    {%- comment -%} DUPCLEAN-1226 step 4: translated es/fr articles = self-canonical with the locale folder {%- endcomment -%}
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- elsif routes.root_url == '/en-us' and template.name == 'product' or routes.root_url == '/en-us' and template.name == 'collection' -%}
+    {%- comment -%} DUPCLEAN-1226 step 1: /en-us/ products+collections are exact copies of root = canonical to root {%- endcomment -%}
+    <link rel="canonical" href="{{ canonical_url | replace: 'magyx.co/en-us/', 'magyx.co/' }}">
     {%- elsif template.name == 'article' and routes.root_url != '/' -%}
     {%- comment -%} DUPE-CONSOLIDATE-1 (22 Dec): market-folder copies of blog articles = canonical to the root article, no hreflang (cross-market duplicate content) {%- endcomment -%}
     <link rel="canonical" href="{{ shop.url }}{{ article.url | remove_first: routes.root_url }}">
