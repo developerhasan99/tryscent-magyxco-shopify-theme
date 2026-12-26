@@ -106,6 +106,11 @@
       {%- assign mgx_full = mgx_out -%}
       {%- assign mgx_last = mgx_full | split: ' ' | last -%}
       {%- if mgx_last == '–' or mgx_last == '|' or mgx_last == '-' -%}{%- assign mgx_full = mgx_full | split: ' ' | pop | join: ' ' -%}{%- endif -%}
+      {%- comment -%} TITLETRIM-1226: never end on a scent number fragment ("No." / "n°" / "Nº") or a trailing colon {%- endcomment -%}
+      {%- assign mgx_last = mgx_full | split: ' ' | last -%}
+      {%- if mgx_last == 'No.' or mgx_last == 'n°' or mgx_last == 'N°' or mgx_last == 'Nº' or mgx_last == 'No' or mgx_last == ':' -%}{%- assign mgx_full = mgx_full | split: ' ' | pop | join: ' ' -%}{%- assign mgx_last = mgx_full | split: ' ' | last -%}{%- endif -%}
+      {%- if mgx_last == 'MAGYX' or mgx_last == ':' or mgx_last == '–' or mgx_last == '|' -%}{%- assign mgx_l2 = mgx_full | split: ' ' | pop | join: ' ' -%}{%- if mgx_l2.size >= 25 -%}{%- assign mgx_full = mgx_l2 -%}{%- endif -%}{%- endif -%}
+      {%- assign mgx_full = mgx_full | strip | remove_last: ' :' | remove_last: ':' -%}
     {%- endif -%}
     <title>{{ mgx_full }}</title>
 
