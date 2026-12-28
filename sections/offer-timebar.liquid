@@ -4,7 +4,7 @@
   Classic: offer panel + countdown panel.
   Minimal: one-line offer bar (legacy goal line retained only in minimal style).
   Countdown deadline priority:
-  1. Section setting: Countdown End Date & Time.
+  1. Section setting: Countdown End Date & Time. Once it has passed, the countdown and its label are hidden.
   2. Shared Theme setting: mgxSaleCountdown.
   3. Midnight fallback.
 {%- endcomment -%}
@@ -219,6 +219,22 @@
     display: none;
   }
 
+  /* Countdown over: label and clock go; their box goes too when no Ribbon line or badges are left in it. */
+  #shopify-section-{{ section.id }} .mgx-tb__ends[hidden],
+  #shopify-section-{{ section.id }} .mgx-tb__clock[hidden] {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .mgx-tb__timer:has(.mgx-tb__clock[hidden]):not(:has(.tb-ribbon:not([hidden]), .mgx-tb__badges)) {
+    display: none;
+  }
+
+  @media screen and (max-width: 767px) {
+    #shopify-section-{{ section.id }} .mgx-tb__timer:has(.mgx-tb__clock[hidden]):not(:has(.tb-ribbon:not([hidden]))) {
+      display: none;
+    }
+  }
+
   @media screen and (min-width: 768px) {
     #shopify-section-{{ section.id }} .mgx-tb {
       flex-direction: row;
@@ -231,6 +247,13 @@
       text-align: right;
       padding: 10px 44px 10px 24px;
       clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
+    }
+
+    #shopify-section-{{ section.id }} .mgx-tb:has(.mgx-tb__clock[hidden]):not(:has(.tb-ribbon:not([hidden]), .mgx-tb__badges)) .mgx-tb__offer {
+      justify-content: center;
+      padding: 10px 24px;
+      text-align: center;
+      clip-path: none;
     }
 
     #shopify-section-{{ section.id }} .mgx-tb__eyebrow {
@@ -288,8 +311,8 @@
           <span class="pm-timebar__text">{{ tb_prepend }}</span>
 
           {%- if section.settings.enable_timer -%}
-            <span class="pm-timebar__sep" aria-hidden="true">&middot;</span>
-            <span class="pm-timebar__ends">
+            <span class="pm-timebar__sep" aria-hidden="true" hidden>&middot;</span>
+            <span class="pm-timebar__ends" hidden>
               {{ tb_countdown_label }}
               <span class="pm-timebar__clock" data-pm-countdown>00:00:00</span>
             </span>
@@ -333,9 +356,9 @@
 
           <div class="mgx-tb__timer">
 
-            <div class="mgx-tb__ends">{{ tb_countdown_label }}</div>
+            <div class="mgx-tb__ends" hidden>{{ tb_countdown_label }}</div>
 
-            <div class="mgx-tb__clock" data-mgx-countdown role="timer" aria-live="off">
+            <div class="mgx-tb__clock" data-mgx-countdown role="timer" aria-live="off" hidden>
 
               {%- if tb_countdown_end != blank or settings.sale_countdown_end != blank -%}
                 <div class="mgx-tb__unit">
@@ -485,20 +508,30 @@
   var customEnd = {{ tb_countdown_end | json }};
 
   /*
+   * The typed date in the visitor's local time: 2026-12-25 23:59:59, 2026-12-25T23:59:59 or 2026/12/25 23:59:59.
+   * Read by hand, because Safari cannot parse every form. NaN = not a date.
+   */
+  function parseEnd(text) {
+    var p = /^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})(?:[T\s]+([01]?\d|2[0-4]):([0-5]\d)(?::([0-5]\d))?)?$/i.exec(text);
+
+    if (!p) return Date.parse(text);
+
+    var date = new Date(p[1], p[2] - 1, p[3]);
+
+    if (date.getMonth() !== p[2] - 1) return NaN;
+
+    return date.setHours(p[4] || 0, p[5] || 0, p[6] || 0);
+  }
+
+  /*
    * Deadline priority:
-   * 1. Countdown End Date & Time in this section.
+   * 1. Countdown End Date & Time in this section, also when it has passed.
    * 2. Shared Theme countdown.
    * 3. Midnight fallback.
    */
   function getDeadline() {
 
-    if (customEnd) {
-      var customTimestamp = Date.parse(customEnd);
-
-      if (!isNaN(customTimestamp)) {
-        return customTimestamp;
-      }
-    }
+    if (customEnd) return parseEnd(customEnd);
 
     if (
       window.mgxSaleCountdown &&
@@ -517,27 +550,44 @@
     return String(number).padStart(2, '0');
   }
 
+  /*
+   * Shows the parts and draws the time left every second. A typed date that has passed or cannot be read
+   * hides them and stops. The shared and midnight countdowns start again, so they are never hidden.
+   */
+  function run(parts, draw) {
+    var timer = setInterval(tick, 1000);
+
+    function tick() {
+      var remaining = Math.max(
+        0,
+        Math.floor((getDeadline() - Date.now()) / 1000)
+      );
+      var over = Boolean(customEnd) && !(remaining > 0);
+
+      if (over) clearInterval(timer);
+      else draw(remaining);
+
+      parts.forEach(function (selector) {
+        root.querySelector(selector).hidden = over;
+      });
+    }
+
+    tick();
+  }
+
   /* Minimal countdown */
   var minimalClock = root.querySelector('[data-pm-countdown]');
 
   if (minimalClock) {
 
-    function tickMinimal() {
-      var remaining = Math.max(
-        0,
-        Math.floor((getDeadline() - Date.now()) / 1000)
-      );
-
+    run(['.pm-timebar__sep', '.pm-timebar__ends'], function (remaining) {
       var hours = Math.floor(remaining / 3600);
       var minutes = Math.floor((remaining % 3600) / 60);
       var seconds = remaining % 60;
 
       minimalClock.textContent =
         pad(hours) + ':' + pad(minutes) + ':' + pad(seconds);
-    }
-
-    tickMinimal();
-    setInterval(tickMinimal, 1000);
+    });
   }
 
   /* Classic countdown */
@@ -551,13 +601,7 @@
       cells[element.dataset.unit] = element;
     });
 
-    function tickClassic() {
-
-      var remaining = Math.max(
-        0,
-        Math.floor((getDeadline() - Date.now()) / 1000)
-      );
-
+    run(['.mgx-tb__ends', '.mgx-tb__clock'], function (remaining) {
       var days = Math.floor(remaining / 86400);
       var hours = Math.floor(remaining / 3600);
 
@@ -581,10 +625,7 @@
           cells[key].textContent = value;
         }
       });
-    }
-
-    tickClassic();
-    setInterval(tickClassic, 1000);
+    });
   }
 
 })();
