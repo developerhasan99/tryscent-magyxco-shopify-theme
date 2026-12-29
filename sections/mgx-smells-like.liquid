@@ -1,3 +1,7 @@
+{%- comment -%}OIL21-9 (Ronnie card 29 Dec 13:36Z): 21% on these 9 smells-like pages, CA/IE/US only{%- endcomment -%}
+{%- assign mgx_o21_pages = 'smells-like-sauvage-elixir,smells-like-bleu-de-chanel,smells-like-invictus,smells-like-ultra-male,smells-like-green-irish-tweed,smells-like-bitter-peach,smells-like-kirke,best-perfume-dupes-2026,magyx-discovery-kit' | split: ',' -%}
+{%- assign mgx_o21 = false -%}{%- if mgx_o21_pages contains page.handle -%}{%- case localization.country.iso_code -%}{%- when 'CA','IE','US' -%}{%- assign mgx_o21 = true -%}{%- endcase -%}{%- endif -%}
+{%- capture mgx_o21_out -%}
 {%- comment -%}
   mgx-smells-like: shopper-first layout for /pages/smells-like-* (30 Nov 2026).
   Driven by the page metafield custom.product (product_reference). Everything else comes
@@ -379,6 +383,8 @@
 </script>
 {%- endif -%}
 
+{%- endcapture -%}
+{%- if mgx_o21 -%}{{ mgx_o21_out | replace: '20% perfume oil', '21% perfume oil' | replace: '20% oil', '21% oil' | replace: 'EDP 20%', 'EDP 21%' | replace: '(20%', '(21%' | replace: ' 20% ', ' 21% ' }}{%- else -%}{{ mgx_o21_out }}{%- endif -%}
 {% schema %}
 {
   "name": "MAGYX smells-like",
