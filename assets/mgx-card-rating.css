@@ -1,0 +1,45 @@
+/* Product card rating (snippets/mgx-card-rating.liquid): gold stars filled to the average + muted "(count)" */
+.mgx-card-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--pm-muted, #6b6b6b);
+}
+
+.mgx-card-rating__stars {
+  --mgx-rating-pct: 0%;
+  display: inline-block;
+  font-family: Times, "Times New Roman", serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.mgx-card-rating__stars::before {
+  content: "\2605\2605\2605\2605\2605";
+  background: linear-gradient(90deg, var(--pm-gold, #e5a00d) var(--mgx-rating-pct), var(--pm-line, #dcdcdc) var(--mgx-rating-pct));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (forced-colors: active) {
+  .mgx-card-rating__stars::before {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+@media (min-width: 990px) {
+  .mgx-card-rating {
+    font-size: 12px;
+  }
+
+  .mgx-card-rating__stars {
+    font-size: 14px;
+  }
+}

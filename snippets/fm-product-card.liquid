@@ -6,10 +6,7 @@
   Accepts:
   - product: {Object} product
   - lazy: {Boolean} true adds loading="lazy" to the image (optional; default eager, as before)
-  - show_rating: {Boolean} Judge.me stars + "(count)" under the title, from the metafields Judge.me syncs
-    (reviews.rating / reviews.rating_count). Off unless the caller passes true; products without reviews show
-    nothing. Rendered in Liquid (no Judge.me JS), so pages the infinite scroll appends carry them too.
-    Port of the tryscent.eu card (mgx-card-rating). Styles: assets/pm-card.css section 10.
+  Judge.me stars + "(count)" sit above the title (snippets/mgx-card-rating.liquid); products without reviews show nothing.
 
   Contract kept for the price-test app: the outer element stays an <a>, the price span keeps .ab-current-price,
   and no .product-card-wrapper[data-variant-id] is added here.
@@ -105,33 +102,8 @@
   </div>
 
   <div class="pm-card__body">
+    {%- render 'mgx-card-rating', product: product -%}
     <h3 class="pm-card__title">{{ product.title | escape }}</h3>
-    {%- if show_rating and product.metafields.reviews.rating.value != blank -%}
-      {%- liquid
-        assign pm_rating_count = product.metafields.reviews.rating_count | append: '' | plus: 0
-        assign pm_rating_val = product.metafields.reviews.rating.value.rating | append: '' | plus: 0
-        assign pm_rating_max = product.metafields.reviews.rating.value.scale_max | append: '' | plus: 0
-        if pm_rating_max <= 0
-          assign pm_rating_max = 5
-        endif
-        assign pm_rating_max_label = pm_rating_max | round
-        assign pm_rating_pct = pm_rating_val | times: 100.0 | divided_by: pm_rating_max | round: 1 | at_least: 0 | at_most: 100
-      -%}
-      {%- if pm_rating_count > 0 and pm_rating_val > 0 -%}
-        <div class="pm-card__rating">
-          <span
-            class="pm-card__stars"
-            role="img"
-            aria-label="{{ 'accessibility.star_reviews_info' | t: rating_value: pm_rating_val, rating_max: pm_rating_max_label }}"
-            style="--pm-rating-pct: {{ pm_rating_pct }}%;"
-          ></span>
-          <span class="pm-card__rating-count">
-            <span aria-hidden="true">({{ pm_rating_count }})</span>
-            <span class="visually-hidden">{{ pm_rating_count }} {{ 'accessibility.total_reviews' | t }}</span>
-          </span>
-        </div>
-      {%- endif -%}
-    {%- endif -%}
     <span class="pm-card__rule" aria-hidden="true"></span>
     {%- if pm_show_insp -%}
       <p class="pm-card__meta pm-dmeta">
